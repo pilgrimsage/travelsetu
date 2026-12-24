@@ -1,0 +1,343 @@
+[
+  {
+    "name": "Bhutan classic",
+    "kind": "master",
+    "destination": "Bhutan",
+    "nights": 5,
+    "hotel_category": "3 Star",
+    "design": "journal",
+    "content": {
+      "title": "Magical Bhutan",
+      "route": "Phuentsholing, Thimphu, Punakha and Paro",
+      "days": [
+        {
+          "title": "{{PICKUP}} to Phuentsholing",
+          "drive": "About 170 km, 5 to 6 hours",
+          "lines": [
+            "Meet your driver at {{PICKUP}} and drive through the tea gardens of the Dooars.",
+            "Lunch: on the way, on your own account.",
+            "Cross the border on foot at the pedestrian terminal and check in at Phuentsholing.",
+            "Tip: keep your passport or voter ID in your hand bag for the border.",
+            "Overnight: Phuentsholing. Meals: dinner."
+          ]
+        },
+        {
+          "title": "Phuentsholing to Thimphu",
+          "drive": "About 150 km, 5 hours",
+          "lines": [
+            "Morning: permits at the immigration office with your guide.",
+            "Drive up into the hills with a stop at Gedu and at the Chuzom confluence.",
+            "Evening: a walk around the clock tower square.",
+            "Overnight: Thimphu. Meals: breakfast and dinner."
+          ]
+        },
+        {
+          "title": "Day trip to Punakha",
+          "drive": "About 75 km each way, 3 hours",
+          "lines": [
+            "Stop at Dochula Pass, 3,100 m, with its 108 memorial chortens.",
+            "Punakha Dzong, where the Pho Chhu and Mo Chhu rivers meet.",
+            "Walk across the long suspension bridge.",
+            "Overnight: Thimphu. Meals: breakfast and dinner."
+          ]
+        },
+        {
+          "title": "Thimphu sights and drive to Paro",
+          "drive": "About 55 km, 1.5 hours",
+          "lines": [
+            "Morning: Buddha Dordenma, the Memorial Chorten and the takin reserve.",
+            "Lunch: in Thimphu, on your own account.",
+            "Afternoon: drive to Paro and visit Rinpung Dzong.",
+            "Overnight: Paro. Meals: breakfast and dinner."
+          ]
+        },
+        {
+          "title": "Hike to the Tiger's Nest",
+          "drive": "",
+          "lines": [
+            "Early start for the walk to Taktsang Monastery, 3,120 m. Plan 5 to 6 hours for the round trip.",
+            "Lunch: at the cafeteria viewpoint, on your own account.",
+            "Evening: free time, or a hot stone bath at extra cost.",
+            "Tip: wear shoes with grip and carry water.",
+            "Overnight: Paro. Meals: breakfast and dinner."
+          ]
+        },
+        {
+          "title": "Paro to {{DROP}}",
+          "drive": "About 300 km, 8 hours",
+          "lines": [
+            "Early breakfast and drive back to the border.",
+            "Exit formalities at Phuentsholing and drive on to {{DROP}}.",
+            "The tour ends here."
+          ]
+        }
+      ],
+      "hotels": [
+        {
+          "town": "Phuentsholing",
+          "nights": 1,
+          "options": {
+            "3 Star": "To be confirmed, 3 star",
+            "4 Star": "To be confirmed, 4 star"
+          }
+        },
+        {
+          "town": "Thimphu",
+          "nights": 2,
+          "options": {
+            "3 Star": "To be confirmed, 3 star",
+            "4 Star": "To be confirmed, 4 star"
+          }
+        },
+        {
+          "town": "Paro",
+          "nights": 2,
+          "options": {
+            "3 Star": "To be confirmed, 3 star",
+            "4 Star": "To be confirmed, 4 star"
+          }
+        }
+      ],
+      "included": [
+        "Stay on twin sharing for 5 nights.",
+        "Breakfast and dinner at the hotel.",
+        "Private vehicle for transfers and sightseeing.",
+        "Pickup from {{PICKUP}} and drop at {{DROP}}.",
+        "Licensed English or Hindi speaking guide in Bhutan.",
+        "Permits and the Sustainable Development Fee."
+      ],
+      "excluded": [
+        "GST, unless the quote says it is included.",
+        "Flights or trains, unless listed above.",
+        "Lunch, drinks and anything not listed as included.",
+        "Tips, laundry and personal spending.",
+        "Costs caused by weather, strikes, road closures or illness."
+      ],
+      "notes": [
+        "Hotels, vehicle and price are held only after the advance is received.",
+        "Please carry the same ID you gave us for the booking.",
+        "Check-in is usually from 2 PM and check-out by 11 AM.",
+        "The order of sightseeing can change with weather and road conditions."
+      ]
+    }
+  },
+  {
+    "name": "Kerala backwaters",
+    "kind": "master",
+    "destination": "Kerala",
+    "nights": 4,
+    "hotel_category": "4 Star",
+    "design": "journal",
+    "content": {
+      "title": "Slow Kerala",
+      "route": "Munnar, Thekkady and Alleppey",
+      "days": [
+        {
+          "title": "{{PICKUP}} to Munnar",
+          "drive": "About 130 km, 4 hours",
+          "lines": [
+            "Meet your driver at {{PICKUP}} and drive up to the tea hills.",
+            "Stop at Cheeyappara and Valara waterfalls.",
+            "Overnight: Munnar. Meals: dinner."
+          ]
+        },
+        {
+          "title": "Munnar tea country",
+          "drive": "",
+          "lines": [
+            "Morning: tea museum and a walk between the tea rows.",
+            "Afternoon: Mattupetty Dam, Echo Point and Eravikulam National Park when it is open.",
+            "Overnight: Munnar. Meals: breakfast and dinner."
+          ]
+        },
+        {
+          "title": "Munnar to Thekkady",
+          "drive": "About 90 km, 3 hours",
+          "lines": [
+            "Morning: drive through cardamom hills.",
+            "Afternoon: spice garden walk and a Kathakali show, tickets at extra cost.",
+            "Overnight: Thekkady. Meals: breakfast and dinner."
+          ]
+        },
+        {
+          "title": "Thekkady to Alleppey houseboat",
+          "drive": "About 140 km, 4 hours",
+          "lines": [
+            "Board your private houseboat at noon.",
+            "Afternoon: cruise past villages and paddy fields.",
+            "Overnight: on the houseboat. Meals: all meals on board."
+          ]
+        },
+        {
+          "title": "Alleppey to {{DROP}}",
+          "drive": "About 85 km, 2 hours",
+          "lines": [
+            "Breakfast on board and check-out at 9 AM.",
+            "Drive to {{DROP}}. The tour ends here."
+          ]
+        }
+      ],
+      "hotels": [
+        {
+          "town": "Munnar",
+          "nights": 2,
+          "options": {
+            "3 Star": "To be confirmed, 3 star",
+            "4 Star": "To be confirmed, 4 star"
+          }
+        },
+        {
+          "town": "Thekkady",
+          "nights": 1,
+          "options": {
+            "3 Star": "To be confirmed, 3 star",
+            "4 Star": "To be confirmed, 4 star"
+          }
+        },
+        {
+          "town": "Alleppey",
+          "nights": 1,
+          "options": {
+            "3 Star": "Deluxe houseboat",
+            "4 Star": "Premium houseboat"
+          }
+        }
+      ],
+      "included": [
+        "Stay on twin sharing for 4 nights, one on a private houseboat.",
+        "Breakfast and dinner, and all meals on the houseboat.",
+        "Private air-conditioned car with driver.",
+        "Tolls, parking and driver allowance."
+      ],
+      "excluded": [
+        "GST, unless the quote says it is included.",
+        "Flights or trains, unless listed above.",
+        "Lunch, drinks and anything not listed as included.",
+        "Tips, laundry and personal spending.",
+        "Costs caused by weather, strikes, road closures or illness."
+      ],
+      "notes": [
+        "Hotels, vehicle and price are held only after the advance is received.",
+        "Please carry the same ID you gave us for the booking.",
+        "Check-in is usually from 2 PM and check-out by 11 AM.",
+        "The order of sightseeing can change with weather and road conditions."
+      ]
+    }
+  },
+  {
+    "name": "Bali family escape",
+    "kind": "master",
+    "destination": "Bali",
+    "nights": 6,
+    "hotel_category": "4 Star",
+    "design": "magazine",
+    "content": {
+      "title": "Bali with the family",
+      "route": "Sanur and Ubud",
+      "days": [
+        {
+          "title": "Arrive at {{PICKUP}}",
+          "drive": "",
+          "lines": [
+            "Our driver meets you at {{PICKUP}} with a name board.",
+            "Transfer to Sanur and a free evening on the calm beach.",
+            "Overnight: Sanur. Meals: none."
+          ]
+        },
+        {
+          "title": "Easy day in Sanur",
+          "drive": "",
+          "lines": [
+            "Morning: free time on the beach, good for small children.",
+            "Afternoon: Turtle Conservation Centre.",
+            "Overnight: Sanur. Meals: breakfast."
+          ]
+        },
+        {
+          "title": "Snorkelling at Nusa Lembongan",
+          "drive": "30 minutes by boat",
+          "lines": [
+            "Boat trip with snorkelling gear and life jackets for all ages.",
+            "Lunch: on the island, included.",
+            "Overnight: Sanur. Meals: breakfast and lunch."
+          ]
+        },
+        {
+          "title": "Sanur to Ubud",
+          "drive": "About 25 km, 1 hour",
+          "lines": [
+            "Morning: Bali Bird Park.",
+            "Afternoon: Tegalalang rice terraces and check-in at Ubud.",
+            "Overnight: Ubud. Meals: breakfast."
+          ]
+        },
+        {
+          "title": "Ubud day out",
+          "drive": "",
+          "lines": [
+            "Morning: Sacred Monkey Forest. Keep food and glasses in your bag.",
+            "Afternoon: a family cooking class or a free afternoon at the pool.",
+            "Overnight: Ubud. Meals: breakfast."
+          ]
+        },
+        {
+          "title": "Volcano views at Kintamani",
+          "drive": "About 35 km, 1.5 hours",
+          "lines": [
+            "Breakfast with a view of Mount Batur.",
+            "Afternoon: hot springs, tickets at extra cost.",
+            "Overnight: Ubud. Meals: breakfast."
+          ]
+        },
+        {
+          "title": "Drop at {{DROP}}",
+          "drive": "About 40 km, 1.5 hours",
+          "lines": [
+            "Free time until your transfer to {{DROP}}.",
+            "The tour ends here."
+          ]
+        }
+      ],
+      "hotels": [
+        {
+          "town": "Sanur",
+          "nights": 3,
+          "options": {
+            "3 Star": "To be confirmed, 3 star",
+            "4 Star": "To be confirmed, 4 star",
+            "5 Star": "To be confirmed, 5 star"
+          }
+        },
+        {
+          "town": "Ubud",
+          "nights": 3,
+          "options": {
+            "3 Star": "To be confirmed, 3 star",
+            "4 Star": "To be confirmed, 4 star",
+            "5 Star": "To be confirmed, 5 star"
+          }
+        }
+      ],
+      "included": [
+        "Stay on twin sharing for 6 nights with breakfast.",
+        "All transfers and day trips in a private car.",
+        "English speaking driver guide.",
+        "Snorkelling trip with lunch.",
+        "Entry tickets for the places named in the plan."
+      ],
+      "excluded": [
+        "GST, unless the quote says it is included.",
+        "Flights or trains, unless listed above.",
+        "Lunch, drinks and anything not listed as included.",
+        "Tips, laundry and personal spending.",
+        "Costs caused by weather, strikes, road closures or illness."
+      ],
+      "notes": [
+        "Passports must be valid for six months after your travel date.",
+        "Indian passport holders can get a visa on arrival or online. The fee is paid by the traveller.",
+        "Hotels, vehicle and price are held only after the advance is received.",
+        "Boat trips depend on the sea on the day."
+      ]
+    }
+  }
+]

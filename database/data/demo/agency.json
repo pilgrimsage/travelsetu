@@ -1,0 +1,3090 @@
+{
+ "leads": [
+  {
+   "no": 8,
+   "at": 0,
+   "time": "09:40",
+   "channel": "whatsapp",
+   "source": "Organic, WhatsApp",
+   "name": "Ritu Agarwal",
+   "email": "ritu.agarwal@example.com",
+   "phone": "+91 55500 10001",
+   "language": "Hinglish",
+   "destination": "Bhutan: Phuentsholing, Thimphu",
+   "travel": 105,
+   "flexibility": "Fixed",
+   "nights": 5,
+   "adults": 4,
+   "children": 2,
+   "type": "Family",
+   "hotel": "3 Star",
+   "pickup": "Bagdogra Airport",
+   "drop": "Bagdogra Airport",
+   "status": "new",
+   "agent": "arjun",
+   "reply_minutes": 1,
+   "notes": "4 adults, 2 kids. Budget and hotel missing."
+  },
+  {
+   "no": 4,
+   "at": 0,
+   "time": "09:12",
+   "channel": "whatsapp",
+   "source": "Google, Manali search",
+   "name": "Priya Nair",
+   "email": "priya.nair@example.com",
+   "phone": "+91 55500 10038",
+   "language": "Hinglish",
+   "destination": "Manali",
+   "travel": 149,
+   "flexibility": "Fixed",
+   "nights": 4,
+   "adults": 4,
+   "children": 0,
+   "type": "Family",
+   "pickup": "Chandigarh",
+   "drop": "Chandigarh",
+   "status": "new",
+   "agent": "arjun",
+   "reply_minutes": 1,
+   "notes": "Asked for price only. Hotel and budget not given yet.",
+   "campaign": "Manali snow package, search",
+   "labels": [
+    "b2b"
+   ]
+  },
+  {
+   "no": 9,
+   "at": -6,
+   "time": "10:30",
+   "channel": "instagram",
+   "source": "Instagram, Honeymoon reels",
+   "name": "Deepika Rao",
+   "email": "deepika.rao@example.com",
+   "phone": "+91 55500 10075",
+   "language": "English",
+   "destination": "Bali",
+   "travel": 112,
+   "flexibility": "Fixed",
+   "nights": 6,
+   "adults": 2,
+   "children": 0,
+   "type": "Honeymoon",
+   "hotel": "Resort",
+   "pickup": "Bali Airport",
+   "drop": "Bali Airport",
+   "budget": 175000,
+   "status": "info_pending",
+   "agent": "sara",
+   "reply_minutes": 1,
+   "notes": "Wedding on {{+107|j F}}. Needs dates after that.",
+   "campaign": "Honeymoon reels, retargeting"
+  },
+  {
+   "no": 10,
+   "at": -11,
+   "time": "18:20",
+   "channel": "email",
+   "source": "Organic, Email",
+   "name": "Karan Malhotra",
+   "email": "karan.malhotra@example.com",
+   "phone": "+91 55500 10112",
+   "language": "English",
+   "destination": "Thailand: Phuket, Krabi",
+   "travel": 78,
+   "flexibility": "Fixed",
+   "nights": 6,
+   "adults": 2,
+   "children": 0,
+   "type": "Private",
+   "hotel": "4 Star",
+   "pickup": "Phuket Airport",
+   "drop": "Krabi Airport",
+   "budget": 120000,
+   "status": "itinerary_sent",
+   "quoted": 236000,
+   "agent": "arjun",
+   "reply_minutes": 20,
+   "notes": "Quote lapses in 2 days, hotel hold ends."
+  },
+  {
+   "no": 7,
+   "at": -14,
+   "time": "11:00",
+   "channel": "email",
+   "source": "Referral, Vikram Mehta",
+   "name": "Kunal Shah",
+   "company": "Nexo Technologies",
+   "email": "kunal.shah@example.com",
+   "phone": "+91 55500 10149",
+   "language": "English",
+   "destination": "Goa offsite",
+   "travel": 86,
+   "flexibility": "Fixed",
+   "nights": 3,
+   "adults": 18,
+   "children": 0,
+   "type": "Corporate",
+   "hotel": "4 Star",
+   "pickup": "Goa Airport",
+   "drop": "Goa Airport",
+   "budget": 50000,
+   "status": "itinerary_sent",
+   "quoted": 945000,
+   "agent": "maya",
+   "reply_minutes": 30,
+   "notes": "Company offsite for 18. Only 6 names sent so far.",
+   "labels": [
+    "b2b",
+    "high_value"
+   ]
+  },
+  {
+   "no": 5,
+   "at": -16,
+   "time": "08:30",
+   "channel": "email",
+   "source": "Meta ad, Bhutan",
+   "name": "Rahul Verma",
+   "email": "rahul.verma@example.com",
+   "phone": "+91 55500 10186",
+   "language": "English",
+   "destination": "Bhutan: Thimphu, Paro",
+   "travel": 76,
+   "flexibility": "Fixed",
+   "nights": 5,
+   "adults": 2,
+   "children": 0,
+   "type": "Private",
+   "hotel": "3 Star",
+   "pickup": "Bagdogra Airport",
+   "drop": "Bagdogra Airport",
+   "budget": 55000,
+   "status": "info_pending",
+   "agent": "maya",
+   "reply_minutes": 12,
+   "notes": "Confirming hotel category before itinerary.",
+   "campaign": "Bhutan, Kolkata 25 to 45"
+  },
+  {
+   "no": 11,
+   "at": -18,
+   "time": "15:05",
+   "channel": "facebook",
+   "source": "Facebook ad, Bhutan",
+   "name": "Sunita Mehra",
+   "email": "sunita.mehra@example.com",
+   "phone": "+91 55500 10223",
+   "language": "Hinglish",
+   "destination": "Sikkim: Gangtok, Nathula",
+   "travel": 69,
+   "flexibility": "Fixed",
+   "nights": 5,
+   "adults": 3,
+   "children": 1,
+   "type": "Family",
+   "hotel": "3 Star",
+   "pickup": "NJP Station",
+   "drop": "NJP Station",
+   "budget": 22500,
+   "status": "negotiating",
+   "quoted": 96000,
+   "agent": "maya",
+   "reply_minutes": 1,
+   "notes": "Quote already expired. Needs a fresh price.",
+   "campaign": "Bhutan, Kolkata 25 to 45"
+  },
+  {
+   "no": 6,
+   "at": -21,
+   "time": "16:45",
+   "channel": "email",
+   "source": "Referral, Vikram Mehta",
+   "name": "David Mensah",
+   "email": "david.mensah@example.com",
+   "phone": "+91 55500 10260",
+   "language": "English",
+   "destination": "Kenya safari: Masai Mara",
+   "travel": 102,
+   "flexibility": "Fixed",
+   "nights": 7,
+   "adults": 12,
+   "children": 0,
+   "type": "Group",
+   "hotel": "Resort",
+   "pickup": "Nairobi Airport",
+   "drop": "Nairobi Airport",
+   "budget": 150000,
+   "status": "negotiating",
+   "quoted": 1830000,
+   "agent": "sara",
+   "reply_minutes": 25,
+   "notes": "Group of 12. Wants a human call, not AI.",
+   "labels": [
+    "b2c"
+   ]
+  },
+  {
+   "no": 17,
+   "at": -23,
+   "time": "14:20",
+   "channel": "facebook",
+   "source": "Meta ad, Bhutan",
+   "name": "Sanjay Bose",
+   "email": "sanjay.bose@example.com",
+   "phone": "+91 55500 10297",
+   "language": "Hinglish",
+   "destination": "Bhutan: Thimphu, Paro",
+   "travel": 81,
+   "flexibility": "Fixed",
+   "nights": 5,
+   "adults": 3,
+   "children": 1,
+   "type": "Family",
+   "hotel": "3 Star",
+   "pickup": "Bagdogra Airport",
+   "drop": "Bagdogra Airport",
+   "budget": 25000,
+   "status": "lost",
+   "lost": "Booked elsewhere",
+   "agent": "maya",
+   "reply_minutes": 1,
+   "notes": "Booked with a local agent in Siliguri.",
+   "campaign": "Bhutan, Kolkata 25 to 45",
+   "labels": [
+    "b2b"
+   ]
+  },
+  {
+   "no": 1,
+   "at": -24,
+   "time": "10:05",
+   "channel": "whatsapp",
+   "source": "Repeat customer",
+   "name": "Vikram Mehta",
+   "email": "vikram.mehta@example.com",
+   "phone": "+91 55500 10334",
+   "language": "English",
+   "destination": "Dubai + Maldives",
+   "travel": 145,
+   "flexibility": "Fixed",
+   "nights": 9,
+   "adults": 2,
+   "children": 0,
+   "type": "Private",
+   "hotel": "5 Star",
+   "pickup": "Dubai Airport",
+   "drop": "Male Airport",
+   "budget": 400000,
+   "status": "won",
+   "quoted": 820000,
+   "booked": 820000,
+   "agent": "maya",
+   "reply_minutes": 1,
+   "notes": "Anniversary trip. Maldives half must be an overwater villa."
+  },
+  {
+   "no": 12,
+   "at": -25,
+   "time": "11:29",
+   "channel": "email",
+   "source": "Organic, Email",
+   "name": "Pradeep Basfor",
+   "email": "pradeep.basfor@example.com",
+   "phone": "+91 55500 10371",
+   "language": "English",
+   "destination": "Nepal: Kathmandu, Pokhara",
+   "travel": 54,
+   "flexibility": "Fixed",
+   "nights": 6,
+   "adults": 6,
+   "children": 0,
+   "type": "Group",
+   "hotel": "3 Star",
+   "pickup": "Siliguri",
+   "drop": "Siliguri",
+   "budget": 35000,
+   "status": "negotiating",
+   "quoted": 204000,
+   "agent": "arjun",
+   "reply_minutes": 15,
+   "notes": "Friends group of 6. Said yes, payment link sent, advance not in yet, so not won."
+  },
+  {
+   "no": 16,
+   "at": -26,
+   "time": "21:05",
+   "channel": "instagram",
+   "source": "Instagram, Honeymoon reels",
+   "name": "Neha Gupta",
+   "email": "neha.gupta@example.com",
+   "phone": "+91 55500 10408",
+   "language": "English",
+   "destination": "Maldives",
+   "travel": 42,
+   "flexibility": "Fixed",
+   "nights": 4,
+   "adults": 2,
+   "children": 0,
+   "type": "Honeymoon",
+   "hotel": "Resort",
+   "pickup": "Male Airport",
+   "drop": "Male Airport",
+   "budget": 125000,
+   "status": "lost",
+   "lost": "Price too high",
+   "quoted": 310000,
+   "agent": "sara",
+   "reply_minutes": 2,
+   "notes": "Found a cheaper Maldives deal.",
+   "campaign": "Honeymoon reels, retargeting",
+   "labels": [
+    "high_value"
+   ]
+  },
+  {
+   "no": 15,
+   "at": -31,
+   "time": "13:50",
+   "channel": "website",
+   "source": "Website form",
+   "name": "Kabir Roy",
+   "email": "kabir.roy@example.com",
+   "phone": "+91 55500 10445",
+   "language": "English",
+   "destination": "Ladakh: Leh, Nubra, Pangong",
+   "travel": -4,
+   "flexibility": "Fixed",
+   "nights": 8,
+   "adults": 1,
+   "children": 0,
+   "type": "Solo",
+   "hotel": "Homestay",
+   "pickup": "Leh Airport",
+   "drop": "Leh Airport",
+   "budget": 90000,
+   "status": "won",
+   "quoted": 88000,
+   "booked": 88000,
+   "agent": "arjun",
+   "reply_minutes": 5,
+   "notes": "On tour in Ladakh right now. Returns {{+4|j F}}."
+  },
+  {
+   "no": 2,
+   "at": -35,
+   "time": "19:40",
+   "channel": "whatsapp",
+   "source": "Referral, Meera Joshi",
+   "name": "Rohit Das",
+   "email": "rohit.das@example.com",
+   "phone": "+91 55500 10482",
+   "language": "English",
+   "destination": "Bhutan: Thimphu, Paro, Punakha",
+   "travel": 7,
+   "flexibility": "Fixed",
+   "nights": 5,
+   "adults": 2,
+   "children": 0,
+   "type": "Family",
+   "hotel": "3 Star Premium",
+   "pickup": "Bagdogra Airport",
+   "drop": "Bagdogra Airport",
+   "budget": 60000,
+   "status": "won",
+   "quoted": 118000,
+   "booked": 118000,
+   "agent": "sara",
+   "reply_minutes": 2,
+   "notes": "First trip abroad. Wants a slow Punakha day."
+  },
+  {
+   "no": 20,
+   "at": -36,
+   "time": "10:25",
+   "channel": "facebook",
+   "source": "Facebook, Char Dham seniors",
+   "name": "Lakshmi Iyer",
+   "email": "lakshmi.iyer@example.com",
+   "phone": "+91 55500 10519",
+   "language": "English",
+   "destination": "Char Dham: Kedarnath, Badrinath",
+   "travel": 51,
+   "flexibility": "Fixed",
+   "nights": 9,
+   "adults": 8,
+   "children": 0,
+   "type": "Group",
+   "hotel": "3 Star",
+   "pickup": "Dehradun Airport",
+   "drop": "Dehradun Airport",
+   "budget": 60000,
+   "status": "won",
+   "quoted": 472000,
+   "booked": 472000,
+   "agent": "maya",
+   "reply_minutes": 3,
+   "notes": "8 senior citizens. Needs ground-floor rooms."
+  },
+  {
+   "no": 3,
+   "at": -38,
+   "time": "12:10",
+   "channel": "instagram",
+   "source": "Instagram, Honeymoon reels",
+   "name": "Aisha Khan",
+   "email": "aisha.khan@example.com",
+   "phone": "+91 55500 10556",
+   "language": "English",
+   "destination": "Santorini + Athens",
+   "travel": 50,
+   "flexibility": "Fixed",
+   "nights": 7,
+   "adults": 2,
+   "children": 0,
+   "type": "Honeymoon",
+   "hotel": "4 Star",
+   "pickup": "Athens Airport",
+   "drop": "Athens Airport",
+   "budget": 250000,
+   "status": "negotiating",
+   "quoted": 510000,
+   "agent": "sara",
+   "reply_minutes": 3,
+   "notes": "Caldera view room is the one must-have.",
+   "campaign": "Honeymoon reels, retargeting"
+  },
+  {
+   "no": 19,
+   "at": -42,
+   "time": "12:40",
+   "channel": "whatsapp",
+   "source": "Meta, Dubai luxury",
+   "name": "Farhan Ali",
+   "email": "farhan.ali@example.com",
+   "phone": "+91 55500 10593",
+   "language": "Hinglish",
+   "destination": "Dubai family trip",
+   "travel": 10,
+   "flexibility": "Fixed",
+   "nights": 5,
+   "adults": 2,
+   "children": 2,
+   "type": "Family",
+   "hotel": "4 Star",
+   "pickup": "Dubai Airport",
+   "drop": "Dubai Airport",
+   "budget": 75000,
+   "status": "won",
+   "quoted": 295000,
+   "booked": 295000,
+   "agent": "sara",
+   "reply_minutes": 1,
+   "notes": "One traveller dropped out, refund due."
+  },
+  {
+   "no": 13,
+   "at": -46,
+   "time": "17:10",
+   "channel": "whatsapp",
+   "source": "Repeat customer",
+   "name": "Meera Joshi",
+   "email": "meera.joshi@example.com",
+   "phone": "+91 55500 10630",
+   "language": "English",
+   "destination": "Kerala: Munnar, Alleppey",
+   "travel": 15,
+   "flexibility": "Fixed",
+   "nights": 4,
+   "adults": 2,
+   "children": 1,
+   "type": "Family",
+   "hotel": "4 Star",
+   "pickup": "Kochi Airport",
+   "drop": "Kochi Airport",
+   "budget": 50000,
+   "status": "won",
+   "quoted": 148000,
+   "booked": 148000,
+   "agent": "sara",
+   "reply_minutes": 2,
+   "notes": "Third trip with us. Referred Rohit Das."
+  },
+  {
+   "no": 18,
+   "at": -51,
+   "time": "09:55",
+   "channel": "email",
+   "source": "Organic, Email",
+   "name": "Anita Sharma",
+   "email": "anita.sharma@example.com",
+   "phone": "+91 55500 10667",
+   "language": "English",
+   "destination": "Switzerland: Lucerne, Interlaken",
+   "travel": 56,
+   "flexibility": "Fixed",
+   "nights": 7,
+   "adults": 2,
+   "children": 0,
+   "type": "Private",
+   "hotel": "4 Star",
+   "pickup": "Zurich Airport",
+   "drop": "Zurich Airport",
+   "budget": 325000,
+   "status": "dormant",
+   "lost": "Went quiet",
+   "quoted": 690000,
+   "agent": "arjun",
+   "reply_minutes": 40,
+   "notes": "Quiet for 32 days after Switzerland quote. Try one more nudge."
+  },
+  {
+   "no": 14,
+   "at": -59,
+   "time": "20:15",
+   "channel": "whatsapp",
+   "source": "Repeat customer",
+   "name": "Imran Sheikh",
+   "email": "imran.sheikh@example.com",
+   "phone": "+91 55500 10704",
+   "language": "English",
+   "destination": "Dubai city break",
+   "travel": -18,
+   "flexibility": "Fixed",
+   "nights": 4,
+   "adults": 2,
+   "children": 0,
+   "type": "Private",
+   "hotel": "4 Star",
+   "pickup": "Dubai Airport",
+   "drop": "Dubai Airport",
+   "budget": 90000,
+   "status": "won",
+   "quoted": 176000,
+   "booked": 176000,
+   "agent": "maya",
+   "reply_minutes": 2,
+   "notes": "Back from Dubai. Left a 4-star review, pickup ran late."
+  }
+ ],
+ "conversations": [
+  {
+   "lead": 1,
+   "channel": "whatsapp",
+   "unread": 1,
+   "messages": [
+    {
+     "at": -14,
+     "time": "10:05",
+     "by": "traveller",
+     "text": "Looking for Dubai + Maldives, 10 days, around {{+145|j F}}. 2 of us."
+    },
+    {
+     "at": -14,
+     "time": "10:06",
+     "by": "ai",
+     "text": "Lovely combination! Shall I plan 4 nights Dubai and 5 nights Maldives?"
+    },
+    {
+     "at": -14,
+     "time": "10:12",
+     "by": "traveller",
+     "text": "Yes. Maldives must be an overwater villa. And 5 star in Dubai."
+    },
+    {
+     "at": -14,
+     "time": "18:30",
+     "by": "traveller",
+     "text": "Approved. Sending the advance today."
+    },
+    {
+     "at": 0,
+     "time": "11:40",
+     "by": "traveller",
+     "text": "Any update on the Maldives villa?"
+    }
+   ]
+  },
+  {
+   "lead": 2,
+   "channel": "whatsapp",
+   "unread": 1,
+   "messages": [
+    {
+     "at": -35,
+     "time": "19:40",
+     "by": "traveller",
+     "text": "Meera said you planned her Kerala trip. We want Bhutan, 6 days."
+    },
+    {
+     "at": -35,
+     "time": "19:42",
+     "by": "ai",
+     "text": "Thank you! 5 nights covering Thimphu, Paro and Punakha suits you well."
+    },
+    {
+     "at": -6,
+     "time": "10:15",
+     "by": "traveller",
+     "text": "Booked. Paid the full amount."
+    },
+    {
+     "at": -1,
+     "time": "20:20",
+     "by": "traveller",
+     "text": "Our train ticket still shows waitlist. What if it does not confirm?"
+    }
+   ]
+  },
+  {
+   "lead": 3,
+   "channel": "instagram",
+   "messages": [
+    {
+     "at": -38,
+     "time": "12:10",
+     "by": "traveller",
+     "text": "Santorini for our honeymoon in {{+51|F}}. 8 days."
+    },
+    {
+     "at": -38,
+     "time": "12:13",
+     "by": "ai",
+     "text": "Congratulations! 5 nights Oia and 2 nights Athens works beautifully."
+    },
+    {
+     "at": -3,
+     "time": "16:30",
+     "by": "traveller",
+     "text": "We love it. Can the room have a caldera view for sure? Will send the advance after that."
+    }
+   ]
+  },
+  {
+   "lead": 4,
+   "channel": "whatsapp",
+   "messages": [
+    {
+     "at": 0,
+     "time": "09:12",
+     "by": "traveller",
+     "text": "Manali ka package kitne ka hai? Hum 4 log hai, {{+142|F}} me jaana hai."
+    },
+    {
+     "at": 0,
+     "time": "09:13",
+     "by": "ai",
+     "text": "Namaste Priya ji! {{+142|F}} me Manali bahut sundar hota hai. 4 logon ke liye aapka budget per person kya hai, aur hotel kaunsa chahiye?"
+    }
+   ]
+  },
+  {
+   "lead": 5,
+   "channel": "email",
+   "unread": 1,
+   "messages": [
+    {
+     "at": -16,
+     "time": "08:30",
+     "by": "traveller",
+     "text": "Hi, planning a Bhutan trip for 2 adults around {{+76|j F}}, 6 days. Budget about ₹55,000 per person excluding flights."
+    },
+    {
+     "at": -16,
+     "time": "08:42",
+     "by": "ai",
+     "text": "A 5-night plan fits your dates beautifully. Would you prefer 3 Star or 3 Star Premium hotels?"
+    },
+    {
+     "at": 0,
+     "time": "07:50",
+     "by": "traveller",
+     "text": "Deluxe is fine. Please share the itinerary and final cost."
+    }
+   ]
+  },
+  {
+   "lead": 6,
+   "channel": "email",
+   "unread": 1,
+   "messages": [
+    {
+     "at": -21,
+     "time": "16:45",
+     "by": "traveller",
+     "text": "Vikram Mehta recommended you. Kenya safari for a group of 12 in {{+112|F}}."
+    },
+    {
+     "at": -21,
+     "time": "17:10",
+     "by": "user",
+     "text": "Thank you, David. I will build a 7-night Masai Mara plan with all meals."
+    },
+    {
+     "at": -1,
+     "time": "18:05",
+     "by": "traveller",
+     "text": "Price looks close. I would rather speak to someone than chat. Can we call?"
+    }
+   ]
+  },
+  {
+   "lead": 6,
+   "channel": "phone",
+   "unread": 1,
+   "messages": [
+    {
+     "at": 0,
+     "time": "08:15",
+     "by": "traveller",
+     "text": "Callback requested, missed call from +91 55500 10186"
+    },
+    {
+     "at": 0,
+     "time": "08:20",
+     "by": "ai",
+     "text": "Hello David, sorry we missed you. Sara is free at 11:00 AM or 3:30 PM today, which suits?"
+    },
+    {
+     "at": 0,
+     "time": "08:34",
+     "by": "traveller",
+     "text": "3:30 PM works. Please call this number."
+    }
+   ]
+  },
+  {
+   "lead": 7,
+   "channel": "email",
+   "messages": [
+    {
+     "at": -14,
+     "time": "11:00",
+     "by": "traveller",
+     "text": "Nexo Technologies here. Goa offsite for 18 people, {{+86|j M}} to {{+89|j M}}. Need a conference room."
+    },
+    {
+     "at": -14,
+     "time": "11:30",
+     "by": "user",
+     "text": "Happy to help, Kunal. Please share the traveller names and your company GST number."
+    },
+    {
+     "at": -2,
+     "time": "15:15",
+     "by": "traveller",
+     "text": "Sending 6 names now. The rest by next week."
+    }
+   ]
+  },
+  {
+   "lead": 8,
+   "channel": "whatsapp",
+   "messages": [
+    {
+     "at": 0,
+     "time": "09:40",
+     "by": "traveller",
+     "text": "Bhaiya Bhutan ka package chahiye. Hum 4 bade aur 2 bacche hain, {{+112|F}} mein."
+    },
+    {
+     "at": 0,
+     "time": "09:41",
+     "by": "ai",
+     "text": "Namaste Ritu ji! {{+112|F}} mein Bhutan bahut sundar hota hai. Aapka budget aur hotel category bata dijiye?"
+    }
+   ]
+  },
+  {
+   "lead": 9,
+   "channel": "instagram",
+   "messages": [
+    {
+     "at": -6,
+     "time": "10:30",
+     "by": "traveller",
+     "text": "Loved your honeymoon reel! Bali for 6 nights, after our wedding."
+    },
+    {
+     "at": -6,
+     "time": "10:31",
+     "by": "ai",
+     "text": "Congratulations! When is the wedding, so we can plan dates right after?"
+    },
+    {
+     "at": -2,
+     "time": "21:00",
+     "by": "traveller",
+     "text": "Wedding is {{+107|j F}}. Private pool villa please."
+    }
+   ]
+  },
+  {
+   "lead": 10,
+   "channel": "email",
+   "draft": "Hi Karan, following up on the Thailand plan, the hotel hold ends on {{+2|j F}}. Shall I lock it in?",
+   "messages": [
+    {
+     "at": -11,
+     "time": "18:20",
+     "by": "traveller",
+     "text": "Hi, Thailand for 2, Phuket and Krabi, mid {{+81|F}}."
+    },
+    {
+     "at": -11,
+     "time": "18:40",
+     "by": "ai",
+     "text": "A 6-night plan with an island hopping day works well. Sharing the itinerary now."
+    },
+    {
+     "at": -4,
+     "time": "11:10",
+     "by": "traveller",
+     "text": "Looks good. Let me check with my wife."
+    }
+   ]
+  },
+  {
+   "lead": 11,
+   "channel": "facebook",
+   "messages": [
+    {
+     "at": -18,
+     "time": "15:05",
+     "by": "traveller",
+     "text": "Gangtok aur Nathula ke liye budget options bataiye. 3 bade aur 1 baccha."
+    },
+    {
+     "at": -18,
+     "time": "15:06",
+     "by": "ai",
+     "text": "Namaste Sunita ji! 5 nights ka plan ₹96,000 total me ho jayega, Nathula permit sabke liye included."
+    },
+    {
+     "at": -7,
+     "time": "20:45",
+     "by": "traveller",
+     "text": "Thoda sochke batati hoon."
+    }
+   ]
+  },
+  {
+   "lead": 12,
+   "channel": "email",
+   "unread": 1,
+   "messages": [
+    {
+     "at": -25,
+     "time": "11:29",
+     "by": "traveller",
+     "text": "Group of 6 friends for Nepal in {{+51|F}}. Kathmandu and Pokhara."
+    },
+    {
+     "at": -25,
+     "time": "11:44",
+     "by": "user",
+     "text": "Great plan, Pradeep. 6 nights with paragliding in Pokhara. Sharing the itinerary."
+    },
+    {
+     "at": -1,
+     "time": "21:30",
+     "by": "traveller",
+     "text": "Collecting money from everyone. Will pay by weekend."
+    }
+   ]
+  },
+  {
+   "lead": 13,
+   "channel": "whatsapp",
+   "messages": [
+    {
+     "at": -46,
+     "time": "17:10",
+     "by": "traveller",
+     "text": "Third trip with you! Kerala this time, Munnar and a houseboat."
+    },
+    {
+     "at": -46,
+     "time": "17:12",
+     "by": "ai",
+     "text": "Welcome back, Meera! 4 nights with a houseboat night in Alleppey."
+    },
+    {
+     "at": -2,
+     "time": "18:00",
+     "by": "traveller",
+     "text": "Please send the houseboat voucher when ready."
+    }
+   ]
+  },
+  {
+   "lead": 14,
+   "channel": "whatsapp",
+   "messages": [
+    {
+     "at": -59,
+     "time": "20:15",
+     "by": "traveller",
+     "text": "Dubai city break for 2 in {{-11|F}} please."
+    },
+    {
+     "at": -59,
+     "time": "20:17",
+     "by": "ai",
+     "text": "Done! 4 nights with a desert safari. Sharing the plan."
+    },
+    {
+     "at": -13,
+     "time": "10:00",
+     "by": "traveller",
+     "text": "Back home. Great trip, but the airport pickup was 20 minutes late."
+    },
+    {
+     "at": -8,
+     "time": "11:30",
+     "by": "user",
+     "text": "Sorry about that, Imran. We have refunded ₹2,000 for the delay."
+    }
+   ]
+  },
+  {
+   "lead": 15,
+   "channel": "website",
+   "unread": 1,
+   "messages": [
+    {
+     "at": -31,
+     "time": "13:50",
+     "by": "traveller",
+     "text": "Website form: Solo Ladakh bike trip, 8 nights from {{-4|j F}}."
+    },
+    {
+     "at": -31,
+     "time": "14:00",
+     "by": "user",
+     "text": "Hi Kabir! Leh, Nubra and Pangong with a backup SUV. Inner Line Permit included."
+    },
+    {
+     "at": -1,
+     "time": "19:30",
+     "by": "traveller",
+     "text": "Reached Nubra. Everything is perfect so far!"
+    }
+   ]
+  },
+  {
+   "lead": 16,
+   "channel": "instagram",
+   "messages": [
+    {
+     "at": -26,
+     "time": "21:05",
+     "by": "traveller",
+     "text": "Maldives water villa for our honeymoon in {{+51|F}}."
+    },
+    {
+     "at": -26,
+     "time": "21:07",
+     "by": "ai",
+     "text": "Beautiful choice! 4 nights all-inclusive comes to ₹3,10,000 for both."
+    },
+    {
+     "at": -17,
+     "time": "12:20",
+     "by": "traveller",
+     "text": "We found a cheaper deal elsewhere. Thank you though."
+    }
+   ]
+  },
+  {
+   "lead": 17,
+   "channel": "facebook",
+   "messages": [
+    {
+     "at": -23,
+     "time": "14:20",
+     "by": "traveller",
+     "text": "Bhutan {{+81|F}} family trip ka rate bhejiye."
+    },
+    {
+     "at": -23,
+     "time": "14:21",
+     "by": "ai",
+     "text": "Namaste Sanjay ji! Kitne log hain aur hotel kaunsa chahiye?"
+    },
+    {
+     "at": -15,
+     "time": "10:40",
+     "by": "traveller",
+     "text": "Humne local agent se book kar liya. Thank you."
+    }
+   ]
+  },
+  {
+   "lead": 18,
+   "channel": "email",
+   "messages": [
+    {
+     "at": -51,
+     "time": "09:55",
+     "by": "traveller",
+     "text": "Switzerland for 2 in {{+51|F}}, Lucerne and Interlaken."
+    },
+    {
+     "at": -51,
+     "time": "10:35",
+     "by": "user",
+     "text": "Hi Anita! 7 nights with a Jungfraujoch day. Itinerary attached."
+    },
+    {
+     "at": -32,
+     "time": "17:00",
+     "by": "traveller",
+     "text": "Thanks, will get back to you."
+    }
+   ]
+  },
+  {
+   "lead": 19,
+   "channel": "whatsapp",
+   "unread": 1,
+   "messages": [
+    {
+     "at": -42,
+     "time": "12:40",
+     "by": "traveller",
+     "text": "Dubai family trip in {{+20|F}}. 5 of us including my father."
+    },
+    {
+     "at": -42,
+     "time": "12:41",
+     "by": "ai",
+     "text": "Wonderful! 5 nights with Dubai Parks. Sharing the plan."
+    },
+    {
+     "at": -1,
+     "time": "18:45",
+     "by": "traveller",
+     "text": "Abbu nahi aa payenge, health issue. Unka refund ho jayega?"
+    }
+   ]
+  },
+  {
+   "lead": 20,
+   "channel": "facebook",
+   "unread": 1,
+   "messages": [
+    {
+     "at": -36,
+     "time": "10:25",
+     "by": "traveller",
+     "text": "Char Dham yatra for 8 senior citizens in {{+51|F}}."
+    },
+    {
+     "at": -36,
+     "time": "10:28",
+     "by": "user",
+     "text": "Namaste Lakshmi ji. 9 nights with Kedarnath helicopter and ground-floor rooms."
+    },
+    {
+     "at": 0,
+     "time": "09:15",
+     "by": "traveller",
+     "text": "Please confirm ground-floor rooms for everyone. Two of us cannot climb stairs."
+    }
+   ]
+  },
+  {
+   "lead": 2,
+   "channel": "email",
+   "supplier": true,
+   "messages": [
+    {
+     "at": 0,
+     "time": "16:10",
+     "by": "traveller",
+     "text": "Dear DASU Holidays, we confirm one 3 Star Premium room for Mr and Mrs Das, {{+7|j M}} to {{+12|j M}}, under booking BTN-3391. Please send both guests' ID copies by {{+4|j F}} for permit filing."
+    },
+    {
+     "at": 0,
+     "time": "17:02",
+     "by": "user",
+     "text": "Thank you for confirming. The ID copies will follow before {{+4|j F}}."
+    }
+   ]
+  },
+  {
+   "lead": 1,
+   "channel": "email",
+   "unread": 1,
+   "supplier": true,
+   "messages": [
+    {
+     "at": 0,
+     "time": "09:05",
+     "by": "traveller",
+     "text": "The overwater villa for {{+149|j M}} to {{+154|j M}} is on request. To confirm, we need both guests' passport copies. Note: one passport expires on {{+160|j F}}, please check it meets entry rules."
+    }
+   ]
+  },
+  {
+   "lead": 20,
+   "channel": "email",
+   "unread": 1,
+   "supplier": true,
+   "messages": [
+    {
+     "at": -1,
+     "time": "17:20",
+     "by": "user",
+     "text": "Please hold 4 ground-floor rooms at Guptkashi and Badrinath for 8 senior guests, {{+51|j M}} to {{+60|j M}}."
+    },
+    {
+     "at": 0,
+     "time": "10:40",
+     "by": "traveller",
+     "text": "Ground-floor rooms are available at Guptkashi. Badrinath has only 2 ground-floor rooms, shall we place the other 2 on the first floor near the lift?"
+    }
+   ]
+  }
+ ],
+ "trips": [
+  {
+   "lead": 1,
+   "title": "Dubai + Maldives",
+   "starts": 145,
+   "total": 820000,
+   "wants": {
+    "hotel": "5 Star",
+    "meal": "CP",
+    "flight": "Economy",
+    "guide": "Not required",
+    "vehicle": "Sedan",
+    "budget": "₹8,00,000 total"
+   },
+   "requests": "No early morning flights.",
+   "advance": 246000,
+   "balance_due": 130,
+   "items": [
+    {
+     "kind": "flight",
+     "name": "Emirates EK-573",
+     "status": "confirmed",
+     "cost": 186000,
+     "reference": "EK-8842011",
+     "vendor": "Emirates",
+     "details": {
+      "from": "Mumbai",
+      "to": "Dubai",
+      "departure": "{{+145|Y-m-d}}T09:30",
+      "seats": 2,
+      "pnr": "EK8842011",
+      "baggage": "30 kg",
+      "class": "Economy",
+      "issued": "Issued"
+     },
+     "tickets": [
+      "vikram-mehta-flight.pdf"
+     ]
+    },
+    {
+     "kind": "hotel",
+     "name": "Atlantis The Palm",
+     "status": "confirmed",
+     "cost": 214000,
+     "reference": "ATL-88214",
+     "vendor": "Atlantis The Palm",
+     "details": {
+      "location": "Dubai",
+      "rooms": 1,
+      "check_in": "{{+145}}",
+      "check_out": "{{+149}}",
+      "category": "5 Star",
+      "room_type": "Deluxe",
+      "meal_plan": "CP"
+     },
+     "tickets": [
+      "vikram-mehta-hotel.pdf"
+     ]
+    },
+    {
+     "kind": "hotel",
+     "name": "Soneva Fushi overwater villa",
+     "status": "requested",
+     "cost": 238000,
+     "details": {
+      "location": "Baa Atoll, Maldives",
+      "rooms": 1,
+      "check_in": "{{+149}}",
+      "check_out": "{{+154}}",
+      "category": "Resort",
+      "room_type": "Villa",
+      "meal_plan": "MAP"
+     }
+    },
+    {
+     "kind": "transport",
+     "name": "Airport transfers",
+     "status": "confirmed",
+     "cost": 22000,
+     "reference": "DXB-TR-441",
+     "vendor": "Gulf Rides DMC",
+     "details": {
+      "pickup": "Dubai",
+      "date": "{{+145}}",
+      "days": 5,
+      "vehicles": 1,
+      "class": "AC Private"
+     }
+    },
+    {
+     "kind": "activity",
+     "name": "Desert safari + Burj Khalifa",
+     "status": "pending",
+     "cost": 18000,
+     "details": {
+      "location": "Dubai",
+      "date": "{{+146}}",
+      "slot": "15:30–21:00",
+      "people": 2,
+      "class": "Shared group"
+     }
+    }
+   ],
+   "confirmed": [
+    -14,
+    "18:40"
+   ],
+   "advance_paid": [
+    -14,
+    "19:25"
+   ]
+  },
+  {
+   "lead": 2,
+   "title": "Bhutan: Thimphu, Paro, Punakha",
+   "starts": 7,
+   "total": 118000,
+   "wants": {
+    "hotel": "3 Star Premium",
+    "meal": "MAP",
+    "flight": "Not required",
+    "guide": "English",
+    "vehicle": "Innova Crysta",
+    "budget": "₹1,20,000 total"
+   },
+   "requests": "English guide. Slow Punakha day.",
+   "advance": 35000,
+   "balance_paid": [
+    -6,
+    "10:05"
+   ],
+   "items": [
+    {
+     "kind": "hotel",
+     "name": "Druk Hotels, 3 cities",
+     "status": "confirmed",
+     "cost": 52000,
+     "reference": "BTN-3391",
+     "vendor": "Druk Hotels Group",
+     "details": {
+      "location": "Thimphu, Paro, Punakha",
+      "rooms": 1,
+      "check_in": "{{+7}}",
+      "check_out": "{{+12}}",
+      "category": "3 Star Premium",
+      "meal_plan": "MAP"
+     },
+     "tickets": [
+      "rohit-das-hotel.pdf"
+     ]
+    },
+    {
+     "kind": "transport",
+     "name": "Bagdogra pickup + Innova",
+     "status": "confirmed",
+     "cost": 24000,
+     "reference": "BGD-TR-77",
+     "vendor": "Siliguri Cabs",
+     "details": {
+      "pickup": "Bagdogra",
+      "date": "{{+7}}",
+      "days": 6,
+      "seats": 7,
+      "vehicles": 1,
+      "class": "AC Private"
+     },
+     "tickets": [
+      "rohit-das-transport.pdf"
+     ]
+    },
+    {
+     "kind": "guide",
+     "name": "Karma Dorji",
+     "status": "confirmed",
+     "cost": 11000,
+     "reference": "GD-4412",
+     "vendor": "Bhutan Guides Co.",
+     "details": {
+      "cities": "Thimphu, Paro, Punakha",
+      "days": 6,
+      "language": "English",
+      "guide_type": "Full trip"
+     }
+    },
+    {
+     "kind": "train",
+     "name": "Kanchanjunga Exp 13175",
+     "status": "pending",
+     "cost": 4200,
+     "vendor": "IRCTC",
+     "details": {
+      "from": "Howrah",
+      "to": "NJP",
+      "date": "{{+6}}",
+      "berths": 2,
+      "class": "3A",
+      "ticket_status": "Waitlist"
+     }
+    },
+    {
+     "kind": "permit",
+     "name": "Bhutan entry permit",
+     "status": "confirmed",
+     "cost": 9000,
+     "reference": "PRM-99021",
+     "vendor": "Local agent",
+     "details": {
+      "country": "Phuentsholing",
+      "people": 2,
+      "valid_from": "{{+7}}",
+      "valid_till": "{{+12}}",
+      "processed_by": "Local agent"
+     },
+     "tickets": [
+      "rohit-das-permit.pdf"
+     ]
+    }
+   ],
+   "confirmed": [
+    -33,
+    "11:20"
+   ],
+   "advance_paid": [
+    -33,
+    "13:05"
+   ]
+  },
+  {
+   "lead": 3,
+   "title": "Santorini + Athens",
+   "starts": 50,
+   "total": 510000,
+   "wants": {
+    "hotel": "4 Star",
+    "meal": "CP",
+    "flight": "Economy",
+    "guide": "Not required",
+    "vehicle": "Sedan",
+    "budget": "₹5,00,000 total"
+   },
+   "requests": "Caldera view room.",
+   "advance": 153000,
+   "balance_due": 35,
+   "items": [],
+   "confirmed": [
+    -1,
+    "12:10"
+   ]
+  },
+  {
+   "lead": 12,
+   "title": "Nepal: Kathmandu, Pokhara",
+   "starts": 54,
+   "total": 204000,
+   "wants": {
+    "hotel": "3 Star",
+    "meal": "CP",
+    "flight": "Not required",
+    "guide": "English",
+    "vehicle": "Tempo Traveller",
+    "budget": "₹2,10,000 total"
+   },
+   "requests": "Paragliding in Pokhara.",
+   "advance": 61200,
+   "balance_due": 39,
+   "items": [],
+   "confirmed": [
+    -5,
+    "11:15"
+   ]
+  },
+  {
+   "lead": 13,
+   "title": "Kerala: Munnar, Alleppey",
+   "starts": 15,
+   "total": 148000,
+   "wants": {
+    "hotel": "4 Star",
+    "meal": "MAP",
+    "flight": "Economy",
+    "guide": "Not required",
+    "vehicle": "Innova",
+    "budget": "₹1,50,000 total"
+   },
+   "requests": "Houseboat night.",
+   "advance": 44400,
+   "balance_paid": [
+    -2,
+    "10:05"
+   ],
+   "items": [
+    {
+     "kind": "flight",
+     "name": "IndiGo 6E-417",
+     "status": "confirmed",
+     "cost": 27000,
+     "reference": "6E-KX91Q",
+     "vendor": "IndiGo",
+     "details": {
+      "from": "Kolkata",
+      "to": "Kochi",
+      "departure": "{{+15|Y-m-d}}T09:30",
+      "seats": 3,
+      "pnr": "6E-KX91Q",
+      "baggage": "15 kg",
+      "class": "Economy",
+      "issued": "Issued"
+     },
+     "tickets": [
+      "meera-joshi-flight.pdf"
+     ]
+    },
+    {
+     "kind": "hotel",
+     "name": "Tea Valley Resort",
+     "status": "confirmed",
+     "cost": 38000,
+     "reference": "TVR-2210",
+     "vendor": "Tea Valley Resort",
+     "details": {
+      "location": "Munnar",
+      "rooms": 1,
+      "check_in": "{{+15}}",
+      "check_out": "{{+17}}",
+      "category": "4 Star",
+      "meal_plan": "MAP"
+     },
+     "tickets": [
+      "meera-joshi-hotel.pdf"
+     ]
+    },
+    {
+     "kind": "hotel",
+     "name": "Premium houseboat",
+     "status": "confirmed",
+     "cost": 22000,
+     "reference": "LQ-551",
+     "vendor": "Lake Queen Cruises",
+     "details": {
+      "location": "Alleppey",
+      "rooms": 1,
+      "check_in": "{{+17}}",
+      "check_out": "{{+18}}",
+      "category": "Houseboat",
+      "meal_plan": "AP"
+     }
+    },
+    {
+     "kind": "transport",
+     "name": "Innova for 5 days",
+     "status": "confirmed",
+     "cost": 21000,
+     "reference": "KW-0788",
+     "vendor": "Kerala Wheels",
+     "details": {
+      "pickup": "Kochi",
+      "date": "{{+15}}",
+      "days": 5,
+      "vehicles": 1,
+      "class": "AC Private"
+     }
+    }
+   ],
+   "confirmed": [
+    -44,
+    "10:30"
+   ],
+   "advance_paid": [
+    -44,
+    "12:10"
+   ]
+  },
+  {
+   "lead": 14,
+   "title": "Dubai city break",
+   "starts": -18,
+   "total": 176000,
+   "wants": {
+    "hotel": "4 Star",
+    "meal": "CP",
+    "flight": "Economy",
+    "guide": "Not required",
+    "vehicle": "Sedan",
+    "budget": "₹1,80,000 total"
+   },
+   "requests": "Desert safari.",
+   "advance": 52800,
+   "balance_paid": [
+    -34,
+    "10:05"
+   ],
+   "items": [
+    {
+     "kind": "flight",
+     "name": "Emirates EK-501",
+     "status": "confirmed",
+     "cost": 64000,
+     "reference": "EK-7731209",
+     "vendor": "Emirates",
+     "details": {
+      "from": "Mumbai",
+      "to": "Dubai",
+      "departure": "{{-18|Y-m-d}}T09:30",
+      "seats": 2,
+      "pnr": "EK-7731209",
+      "baggage": "30 kg",
+      "class": "Economy",
+      "issued": "Issued"
+     },
+     "tickets": [
+      "imran-sheikh-flight.pdf"
+     ]
+    },
+    {
+     "kind": "hotel",
+     "name": "JW Marriott Marquis",
+     "status": "confirmed",
+     "cost": 52000,
+     "reference": "JWM-3302",
+     "vendor": "JW Marriott",
+     "details": {
+      "location": "Dubai",
+      "rooms": 1,
+      "check_in": "{{-18}}",
+      "check_out": "{{-14}}",
+      "category": "4 Star",
+      "room_type": "Deluxe",
+      "meal_plan": "CP"
+     },
+     "tickets": [
+      "imran-sheikh-hotel.pdf"
+     ]
+    },
+    {
+     "kind": "transport",
+     "name": "Airport transfers",
+     "status": "confirmed",
+     "cost": 8000,
+     "reference": "DXB-TR-390",
+     "vendor": "Gulf Rides DMC",
+     "details": {
+      "pickup": "Dubai",
+      "date": "{{-18}}",
+      "days": 5,
+      "vehicles": 1,
+      "class": "AC Private"
+     },
+     "tickets": [
+      "imran-sheikh-transport.pdf"
+     ]
+    },
+    {
+     "kind": "activity",
+     "name": "Desert safari",
+     "status": "confirmed",
+     "cost": 9000,
+     "reference": "AA-8810",
+     "vendor": "Arabian Adventures",
+     "details": {
+      "location": "Dubai",
+      "date": "{{-16}}",
+      "people": 2,
+      "class": "Shared group"
+     },
+     "tickets": [
+      "imran-sheikh-activity.pdf"
+     ]
+    }
+   ],
+   "confirmed": [
+    -57,
+    "15:00"
+   ],
+   "advance_paid": [
+    -56,
+    "11:40"
+   ]
+  },
+  {
+   "lead": 15,
+   "title": "Ladakh: Leh, Nubra, Pangong",
+   "starts": -4,
+   "total": 88000,
+   "wants": {
+    "hotel": "Homestay",
+    "meal": "MAP",
+    "flight": "Economy",
+    "guide": "Not required",
+    "vehicle": "Bike + backup SUV",
+    "budget": "₹90,000 total"
+   },
+   "requests": "Inner Line Permit for Nubra and Pangong.",
+   "advance": 26400,
+   "balance_paid": [
+    -17,
+    "10:05"
+   ],
+   "items": [
+    {
+     "kind": "flight",
+     "name": "Air India AI-445",
+     "status": "confirmed",
+     "cost": 18000,
+     "reference": "AI-LEH4450",
+     "vendor": "Air India",
+     "details": {
+      "from": "Delhi",
+      "to": "Leh",
+      "departure": "{{-4|Y-m-d}}T09:30",
+      "seats": 1,
+      "pnr": "AI-LEH4450",
+      "baggage": "15 kg",
+      "class": "Economy",
+      "issued": "Issued"
+     },
+     "tickets": [
+      "kabir-roy-flight.pdf"
+     ]
+    },
+    {
+     "kind": "hotel",
+     "name": "Homestays, 3 places",
+     "status": "confirmed",
+     "cost": 24000,
+     "reference": "LH-1127",
+     "vendor": "Ladakh Homestays",
+     "details": {
+      "location": "Leh, Nubra, Pangong",
+      "rooms": 1,
+      "check_in": "{{-4}}",
+      "check_out": "{{+4}}",
+      "category": "Homestay",
+      "meal_plan": "MAP"
+     },
+     "tickets": [
+      "kabir-roy-hotel.pdf"
+     ]
+    },
+    {
+     "kind": "transport",
+     "name": "Royal Enfield + backup SUV",
+     "status": "confirmed",
+     "cost": 21000,
+     "reference": "LR-209",
+     "vendor": "Leh Riders",
+     "details": {
+      "pickup": "Leh",
+      "date": "{{-3}}",
+      "days": 7,
+      "vehicles": 1
+     }
+    },
+    {
+     "kind": "permit",
+     "name": "Inner Line Permit",
+     "status": "confirmed",
+     "cost": 1200,
+     "reference": "ILP-66120",
+     "vendor": "DC Office Leh",
+     "details": {
+      "country": "Nubra, Pangong",
+      "people": 1,
+      "valid_from": "{{-3}}",
+      "valid_till": "{{+3}}",
+      "processed_by": "DC Office Leh"
+     },
+     "tickets": [
+      "kabir-roy-permit.pdf"
+     ]
+    }
+   ],
+   "confirmed": [
+    -29,
+    "12:20"
+   ],
+   "advance_paid": [
+    -29,
+    "14:15"
+   ]
+  },
+  {
+   "lead": 19,
+   "title": "Dubai family trip",
+   "starts": 10,
+   "total": 295000,
+   "wants": {
+    "hotel": "4 Star",
+    "meal": "CP",
+    "flight": "Economy",
+    "guide": "Not required",
+    "vehicle": "Van",
+    "budget": "₹3,00,000 total"
+   },
+   "requests": "Was 5 travellers, now 4, grandfather dropped out.",
+   "advance": 88500,
+   "balance_paid": [
+    -6,
+    "10:05"
+   ],
+   "items": [
+    {
+     "kind": "flight",
+     "name": "flydubai FZ-434",
+     "status": "confirmed",
+     "cost": 118000,
+     "reference": "FZ-L0434Q",
+     "vendor": "flydubai",
+     "details": {
+      "from": "Lucknow",
+      "to": "Dubai",
+      "departure": "{{+10|Y-m-d}}T09:30",
+      "seats": 5,
+      "pnr": "FZ-L0434Q",
+      "baggage": "20 kg",
+      "class": "Economy",
+      "issued": "Issued"
+     },
+     "tickets": [
+      "farhan-ali-flight.pdf"
+     ]
+    },
+    {
+     "kind": "hotel",
+     "name": "Rove Downtown",
+     "status": "confirmed",
+     "cost": 84000,
+     "reference": "ROVE-7781",
+     "vendor": "Rove Hotels",
+     "details": {
+      "location": "Dubai",
+      "rooms": 2,
+      "check_in": "{{+10}}",
+      "check_out": "{{+15}}",
+      "category": "4 Star",
+      "room_type": "Family room",
+      "meal_plan": "CP"
+     },
+     "tickets": [
+      "farhan-ali-hotel.pdf"
+     ]
+    },
+    {
+     "kind": "transport",
+     "name": "Airport + city van",
+     "status": "confirmed",
+     "cost": 16000,
+     "reference": "DXB-TR-502",
+     "vendor": "Gulf Rides DMC",
+     "details": {
+      "pickup": "Dubai",
+      "date": "{{+10}}",
+      "days": 6,
+      "seats": 7,
+      "vehicles": 1
+     }
+    },
+    {
+     "kind": "activity",
+     "name": "Dubai Parks tickets",
+     "status": "requested",
+     "cost": 30000,
+     "reference": "DP-44120",
+     "vendor": "Dubai Parks",
+     "details": {
+      "location": "Dubai",
+      "date": "{{+12}}",
+      "people": 5,
+      "class": "Shared group"
+     }
+    }
+   ],
+   "confirmed": [
+    -40,
+    "17:30"
+   ],
+   "advance_paid": [
+    -39,
+    "10:20"
+   ]
+  },
+  {
+   "lead": 20,
+   "title": "Char Dham: Kedarnath, Badrinath",
+   "starts": 51,
+   "total": 472000,
+   "wants": {
+    "hotel": "3 Star",
+    "meal": "AP",
+    "flight": "Economy",
+    "guide": "Hindi",
+    "vehicle": "Tempo Traveller",
+    "budget": "₹4,80,000 total"
+   },
+   "requests": "Ground-floor rooms. Helicopter to Kedarnath.",
+   "advance": 141600,
+   "balance_due": 36,
+   "items": [
+    {
+     "kind": "train",
+     "name": "Shatabdi 12017",
+     "status": "confirmed",
+     "cost": 9600,
+     "reference": "PNR 2451889013",
+     "vendor": "IRCTC",
+     "details": {
+      "from": "Delhi",
+      "to": "Dehradun",
+      "date": "{{+51}}",
+      "berths": 8,
+      "pnr": "2451889013",
+      "class": "CC",
+      "ticket_status": "Confirmed"
+     },
+     "tickets": [
+      "lakshmi-iyer-train.pdf"
+     ]
+    },
+    {
+     "kind": "hotel",
+     "name": "GMVN guest houses",
+     "status": "requested",
+     "cost": 96000,
+     "vendor": "GMVN",
+     "details": {
+      "location": "Guptkashi, Badrinath",
+      "rooms": 4,
+      "check_in": "{{+51}}",
+      "check_out": "{{+60}}",
+      "category": "3 Star",
+      "room_type": "Ground floor",
+      "meal_plan": "AP"
+     }
+    },
+    {
+     "kind": "transport",
+     "name": "Tempo Traveller 12 seater",
+     "status": "pending",
+     "cost": 54000,
+     "vendor": "Doon Travels",
+     "details": {
+      "pickup": "Dehradun",
+      "date": "{{+51}}",
+      "days": 10,
+      "vehicles": 1,
+      "class": "AC Private"
+     }
+    },
+    {
+     "kind": "activity",
+     "name": "Kedarnath helicopter",
+     "status": "pending",
+     "cost": 64000,
+     "vendor": "Pawan Hans",
+     "details": {
+      "location": "Phata → Kedarnath",
+      "date": "{{+54}}",
+      "people": 8,
+      "class": "Shared group"
+     }
+    },
+    {
+     "kind": "guide",
+     "name": "Pandit ji + local guide",
+     "status": "pending",
+     "cost": 18000,
+     "vendor": "Char Dham Guides",
+     "details": {
+      "cities": "Kedarnath, Badrinath",
+      "days": 10,
+      "language": "Hindi",
+      "guide_type": "Local guide"
+     }
+    }
+   ],
+   "confirmed": [
+    -33,
+    "16:00"
+   ],
+   "advance_paid": [
+    -32,
+    "11:05"
+   ]
+  },
+  {
+   "lead": 7,
+   "title": "Goa offsite",
+   "starts": 86,
+   "total": 945000,
+   "wants": {
+    "hotel": "4 Star",
+    "meal": "MAP",
+    "room": "9 twin rooms",
+    "vehicle": "Coach, 27 seater"
+   },
+   "requests": "Conference room for 18 on the second day.",
+   "advance": 283500,
+   "balance_due": 71,
+   "confirmed": [
+    -2,
+    "16:10"
+   ],
+   "items": []
+  }
+ ],
+ "documents": [
+  {
+   "lead": 1,
+   "group": "Private",
+   "travellers": [
+    {
+     "name": "Vikram Mehta",
+     "relation": "Lead traveller",
+     "documents": [
+      {
+       "type": "passport",
+       "last4": "417",
+       "expires": "{{+1692}}",
+       "status": "verified",
+       "file": "vikram-mehta-passport.pdf"
+      },
+      {
+       "type": "visa",
+       "status": "in_process"
+      },
+      {
+       "type": "aadhaar",
+       "status": "verified",
+       "file": "vikram-mehta-aadhaar.pdf"
+      },
+      {
+       "type": "photo",
+       "status": "verified",
+       "file": "vikram-mehta-photo.pdf"
+      }
+     ]
+    },
+    {
+     "name": "Anjali Mehta",
+     "relation": "Wife",
+     "documents": [
+      {
+       "type": "passport",
+       "last4": "882",
+       "expires": "{{+160}}",
+       "status": "verified",
+       "file": "anjali-mehta-passport.pdf"
+      }
+     ]
+    }
+   ],
+   "contacts": false
+  },
+  {
+   "lead": 2,
+   "group": "Family",
+   "travellers": [
+    {
+     "name": "Rohit Das",
+     "ticket_name": "Rohit Kumar Das",
+     "relation": "Lead traveller",
+     "documents": [
+      {
+       "type": "voter_id",
+       "status": "verified",
+       "file": "rohit-das-voter-id.pdf"
+      },
+      {
+       "type": "photo",
+       "status": "verified",
+       "file": "rohit-das-photo.pdf"
+      }
+     ]
+    },
+    {
+     "name": "Sneha Das",
+     "relation": "Wife",
+     "documents": [
+      {
+       "type": "voter_id",
+       "status": "verified",
+       "file": "sneha-das-voter-id.pdf"
+      }
+     ]
+    }
+   ],
+   "contacts": false
+  },
+  {
+   "lead": 3,
+   "group": "Honeymoon",
+   "travellers": [
+    {
+     "name": "Aisha Khan",
+     "relation": "Lead traveller",
+     "documents": [
+      {
+       "type": "passport",
+       "last4": "095",
+       "expires": "{{+1122}}",
+       "status": "verified",
+       "file": "aisha-khan-passport.pdf"
+      },
+      {
+       "type": "visa",
+       "status": "in_process"
+      },
+      {
+       "type": "photo",
+       "status": "verified",
+       "file": "aisha-khan-photo.pdf"
+      }
+     ]
+    },
+    {
+     "name": "Imran Khan",
+     "relation": "Husband"
+    }
+   ],
+   "contacts": false
+  },
+  {
+   "lead": 7,
+   "group": "Corporate",
+   "travellers": [
+    {
+     "name": "Kunal Shah",
+     "relation": "Lead traveller",
+     "documents": [
+      {
+       "type": "aadhaar",
+       "status": "verified",
+       "file": "kunal-shah-aadhaar.pdf"
+      },
+      {
+       "type": "pan",
+       "status": "verified",
+       "file": "kunal-shah-pan.pdf"
+      },
+      {
+       "type": "photo",
+       "status": "verified",
+       "file": "kunal-shah-photo.pdf"
+      }
+     ]
+    },
+    {
+     "name": "Rakesh Patel",
+     "relation": "Colleague",
+     "documents": [
+      {
+       "type": "aadhaar",
+       "status": "verified",
+       "file": "rakesh-patel-aadhaar.pdf"
+      },
+      {
+       "type": "photo",
+       "status": "verified",
+       "file": "rakesh-patel-photo.pdf"
+      }
+     ]
+    },
+    {
+     "name": "Sneha Reddy",
+     "relation": "Colleague",
+     "documents": [
+      {
+       "type": "aadhaar",
+       "status": "verified",
+       "file": "sneha-reddy-aadhaar.pdf"
+      },
+      {
+       "type": "photo",
+       "status": "verified",
+       "file": "sneha-reddy-photo.pdf"
+      }
+     ]
+    },
+    {
+     "name": "Vivek Menon",
+     "relation": "Colleague",
+     "documents": [
+      {
+       "type": "aadhaar",
+       "status": "verified",
+       "file": "vivek-menon-aadhaar.pdf"
+      }
+     ]
+    },
+    {
+     "name": "Anjali Das",
+     "relation": "Colleague"
+    },
+    {
+     "name": "Manoj Kulkarni",
+     "relation": "Colleague"
+    }
+   ],
+   "contacts": false
+  },
+  {
+   "lead": 12,
+   "group": "Group tour",
+   "travellers": [
+    {
+     "name": "Pradeep Basfor",
+     "relation": "Lead traveller",
+     "documents": [
+      {
+       "type": "voter_id",
+       "status": "verified",
+       "file": "pradeep-basfor-voter-id.pdf"
+      },
+      {
+       "type": "photo",
+       "status": "verified",
+       "file": "pradeep-basfor-photo.pdf"
+      }
+     ]
+    },
+    {
+     "name": "Suresh Menon",
+     "relation": "Friend",
+     "documents": [
+      {
+       "type": "voter_id",
+       "status": "verified",
+       "file": "suresh-menon-voter-id.pdf"
+      },
+      {
+       "type": "photo",
+       "status": "verified",
+       "file": "suresh-menon-photo.pdf"
+      }
+     ]
+    },
+    {
+     "name": "Divya Das",
+     "relation": "Friend",
+     "documents": [
+      {
+       "type": "voter_id",
+       "status": "verified",
+       "file": "divya-das-voter-id.pdf"
+      },
+      {
+       "type": "photo",
+       "status": "verified",
+       "file": "divya-das-photo.pdf"
+      }
+     ]
+    },
+    {
+     "name": "Harish Kulkarni",
+     "relation": "Friend",
+     "documents": [
+      {
+       "type": "voter_id",
+       "status": "verified",
+       "file": "harish-kulkarni-voter-id.pdf"
+      },
+      {
+       "type": "photo",
+       "status": "verified",
+       "file": "harish-kulkarni-photo.pdf"
+      }
+     ]
+    },
+    {
+     "name": "Meena Nair",
+     "relation": "Friend",
+     "documents": [
+      {
+       "type": "voter_id",
+       "status": "verified",
+       "file": "meena-nair-voter-id.pdf"
+      }
+     ]
+    },
+    {
+     "name": "Gopal Bhatt",
+     "relation": "Friend"
+    }
+   ],
+   "contacts": false
+  },
+  {
+   "lead": 13,
+   "group": "Family",
+   "travellers": [
+    {
+     "name": "Meera Joshi",
+     "relation": "Lead traveller",
+     "documents": [
+      {
+       "type": "aadhaar",
+       "status": "verified",
+       "file": "meera-joshi-aadhaar.pdf"
+      },
+      {
+       "type": "photo",
+       "status": "verified",
+       "file": "meera-joshi-photo.pdf"
+      }
+     ]
+    },
+    {
+     "name": "Ajay Joshi",
+     "relation": "Husband",
+     "documents": [
+      {
+       "type": "aadhaar",
+       "status": "verified",
+       "file": "ajay-joshi-aadhaar.pdf"
+      },
+      {
+       "type": "photo",
+       "status": "verified",
+       "file": "ajay-joshi-photo.pdf"
+      }
+     ]
+    },
+    {
+     "name": "Tara Joshi",
+     "relation": "Daughter",
+     "documents": [
+      {
+       "type": "aadhaar",
+       "status": "verified",
+       "file": "tara-joshi-aadhaar.pdf"
+      }
+     ]
+    }
+   ],
+   "contacts": true
+  },
+  {
+   "lead": 14,
+   "group": "Private",
+   "travellers": [
+    {
+     "name": "Imran Sheikh",
+     "relation": "Lead traveller",
+     "documents": [
+      {
+       "type": "passport",
+       "last4": "204",
+       "expires": "{{+1588}}",
+       "status": "verified",
+       "file": "imran-sheikh-passport.pdf"
+      },
+      {
+       "type": "visa",
+       "status": "verified",
+       "file": "imran-sheikh-visa.pdf"
+      },
+      {
+       "type": "photo",
+       "status": "verified",
+       "file": "imran-sheikh-photo.pdf"
+      }
+     ]
+    },
+    {
+     "name": "Sana Sheikh",
+     "relation": "Wife",
+     "documents": [
+      {
+       "type": "passport",
+       "last4": "812",
+       "expires": "{{+1588}}",
+       "status": "verified",
+       "file": "sana-sheikh-passport.pdf"
+      },
+      {
+       "type": "visa",
+       "status": "verified",
+       "file": "sana-sheikh-visa.pdf"
+      },
+      {
+       "type": "photo",
+       "status": "verified",
+       "file": "sana-sheikh-photo.pdf"
+      }
+     ]
+    }
+   ],
+   "contacts": true
+  },
+  {
+   "lead": 15,
+   "group": "Solo",
+   "travellers": [
+    {
+     "name": "Kabir Roy",
+     "relation": "Lead traveller",
+     "documents": [
+      {
+       "type": "voter_id",
+       "status": "verified",
+       "file": "kabir-roy-voter-id.pdf"
+      },
+      {
+       "type": "aadhaar",
+       "status": "verified",
+       "file": "kabir-roy-aadhaar.pdf"
+      },
+      {
+       "type": "photo",
+       "status": "verified",
+       "file": "kabir-roy-photo.pdf"
+      }
+     ]
+    }
+   ],
+   "contacts": true
+  },
+  {
+   "lead": 19,
+   "group": "Family",
+   "travellers": [
+    {
+     "name": "Farhan Ali",
+     "relation": "Lead traveller",
+     "documents": [
+      {
+       "type": "passport",
+       "last4": "663",
+       "expires": "{{+2079}}",
+       "status": "verified",
+       "file": "farhan-ali-passport.pdf"
+      },
+      {
+       "type": "visa",
+       "status": "verified",
+       "file": "farhan-ali-visa.pdf"
+      },
+      {
+       "type": "photo",
+       "status": "verified",
+       "file": "farhan-ali-photo.pdf"
+      }
+     ]
+    },
+    {
+     "name": "Rukhsar Ali",
+     "relation": "Wife",
+     "documents": [
+      {
+       "type": "passport",
+       "last4": "664",
+       "expires": "{{+2079}}",
+       "status": "verified",
+       "file": "rukhsar-ali-passport.pdf"
+      },
+      {
+       "type": "visa",
+       "status": "verified",
+       "file": "rukhsar-ali-visa.pdf"
+      },
+      {
+       "type": "photo",
+       "status": "verified",
+       "file": "rukhsar-ali-photo.pdf"
+      }
+     ]
+    },
+    {
+     "name": "Ayaan Ali",
+     "relation": "Son",
+     "documents": [
+      {
+       "type": "passport",
+       "last4": "665",
+       "expires": "{{+983}}",
+       "status": "verified",
+       "file": "ayaan-ali-passport.pdf"
+      },
+      {
+       "type": "visa",
+       "status": "verified",
+       "file": "ayaan-ali-visa.pdf"
+      },
+      {
+       "type": "photo",
+       "status": "verified",
+       "file": "ayaan-ali-photo.pdf"
+      }
+     ]
+    },
+    {
+     "name": "Zoya Ali",
+     "relation": "Daughter",
+     "documents": [
+      {
+       "type": "passport",
+       "last4": "666",
+       "expires": "{{+983}}",
+       "status": "verified",
+       "file": "zoya-ali-passport.pdf"
+      },
+      {
+       "type": "visa",
+       "status": "verified",
+       "file": "zoya-ali-visa.pdf"
+      },
+      {
+       "type": "photo",
+       "status": "verified",
+       "file": "zoya-ali-photo.pdf"
+      }
+     ]
+    }
+   ],
+   "contacts": false
+  },
+  {
+   "lead": 20,
+   "group": "Group tour",
+   "travellers": [
+    {
+     "name": "Lakshmi Iyer",
+     "relation": "Lead traveller",
+     "documents": [
+      {
+       "type": "aadhaar",
+       "status": "verified",
+       "file": "lakshmi-iyer-aadhaar.pdf"
+      },
+      {
+       "type": "photo",
+       "status": "verified",
+       "file": "lakshmi-iyer-photo.pdf"
+      }
+     ]
+    },
+    {
+     "name": "Parvati Iyer",
+     "relation": "Friend",
+     "documents": [
+      {
+       "type": "aadhaar",
+       "status": "verified",
+       "file": "parvati-iyer-aadhaar.pdf"
+      },
+      {
+       "type": "photo",
+       "status": "verified",
+       "file": "parvati-iyer-photo.pdf"
+      }
+     ]
+    },
+    {
+     "name": "Ganesan Iyer",
+     "relation": "Friend",
+     "documents": [
+      {
+       "type": "aadhaar",
+       "status": "verified",
+       "file": "ganesan-iyer-aadhaar.pdf"
+      },
+      {
+       "type": "photo",
+       "status": "verified",
+       "file": "ganesan-iyer-photo.pdf"
+      }
+     ]
+    },
+    {
+     "name": "Kamala Iyer",
+     "relation": "Friend",
+     "documents": [
+      {
+       "type": "aadhaar",
+       "status": "verified",
+       "file": "kamala-iyer-aadhaar.pdf"
+      },
+      {
+       "type": "photo",
+       "status": "verified",
+       "file": "kamala-iyer-photo.pdf"
+      }
+     ]
+    },
+    {
+     "name": "Raghavan Iyer",
+     "relation": "Friend",
+     "documents": [
+      {
+       "type": "aadhaar",
+       "status": "verified",
+       "file": "raghavan-iyer-aadhaar.pdf"
+      },
+      {
+       "type": "photo",
+       "status": "verified",
+       "file": "raghavan-iyer-photo.pdf"
+      }
+     ]
+    },
+    {
+     "name": "Saroja Iyer",
+     "relation": "Friend",
+     "documents": [
+      {
+       "type": "aadhaar",
+       "status": "verified",
+       "file": "saroja-iyer-aadhaar.pdf"
+      },
+      {
+       "type": "photo",
+       "status": "verified",
+       "file": "saroja-iyer-photo.pdf"
+      }
+     ]
+    },
+    {
+     "name": "Venkat Iyer",
+     "relation": "Friend",
+     "documents": [
+      {
+       "type": "aadhaar",
+       "status": "verified",
+       "file": "venkat-iyer-aadhaar.pdf"
+      }
+     ]
+    },
+    {
+     "name": "Janaki Iyer",
+     "relation": "Friend"
+    }
+   ],
+   "contacts": false
+  }
+ ],
+ "customers": [
+  {
+   "name": "Vikram Mehta",
+   "born": "1982-08-04",
+   "married": "2011-12-18",
+   "referrals": 2,
+   "note": "Anniversary trip. Maldives half must be an overwater villa."
+  },
+  {
+   "name": "Rohit Das",
+   "born": "1990-03-11",
+   "married": "2018-02-14",
+   "note": "First trip abroad. Wants a slow Punakha day."
+  },
+  {
+   "name": "Meera Joshi",
+   "born": "1986-11-03",
+   "married": "2012-01-22",
+   "referrals": 2,
+   "note": "Third trip with us. Referred Rohit Das."
+  },
+  {
+   "name": "Imran Sheikh",
+   "born": "1984-03-17",
+   "referrals": 1,
+   "note": "Back from Dubai. Left a 4-star review, pickup ran late."
+  },
+  {
+   "name": "Kabir Roy",
+   "born": "1995-08-29",
+   "note": "On tour in Ladakh right now. Returns {{+4|j F}}."
+  },
+  {
+   "name": "Farhan Ali",
+   "born": "1989-12-19",
+   "married": "2015-04-02",
+   "note": "One traveller dropped out, refund due."
+  },
+  {
+   "name": "Lakshmi Iyer",
+   "born": "1958-10-14",
+   "note": "8 senior citizens. Needs ground-floor rooms."
+  }
+ ],
+ "calls": [
+  {
+   "lead": 8,
+   "stage": "nudge",
+   "by": "ai",
+   "at": 0,
+   "time": "11:20",
+   "seconds": 222,
+   "outcome": "connected",
+   "interest": "warm",
+   "mood": "Interested but price-sensitive",
+   "intent": "Bhutan 5N/6D in {{+112|F}}, 4 adults and 2 kids",
+   "budget": "₹45,000–48,000 per head",
+   "objection": "Wants 3 Star to bring the price down",
+   "next_step": "Send a 3 Star quote on WhatsApp",
+   "accuracy": 94,
+   "collected": [
+    "Dates",
+    "Pax",
+    "Budget"
+   ],
+   "missing": [
+    "Hotel category"
+   ],
+   "brief": "Ritu wants Bhutan for {{+105|j M}} to {{+110|j M}} with 2 kids. She will decide after seeing a 3 Star quote tonight.",
+   "promise": "AI promised a 3 Star quote by 6 PM",
+   "highlights": [
+    {
+     "at": 14,
+     "text": "Consent line played, she agreed"
+    },
+    {
+     "at": 95,
+     "text": "Objection: another agent quoted less"
+    },
+    {
+     "at": 185,
+     "text": "Agreed to a 3 Star quote on WhatsApp"
+    }
+   ],
+   "transcript": [
+    {
+     "who": "agent",
+     "text": "Namaste Ritu ji, DASU Holidays se Maya bol rahi hoon. This call is recorded, is that okay?"
+    },
+    {
+     "who": "customer",
+     "text": "Haan theek hai, boliye."
+    },
+    {
+     "who": "agent",
+     "text": "Aapne Bhutan ke liye {{+112|F}} mein enquiry ki thi, 8 se {{+110|j F}}, sahi?"
+    },
+    {
+     "who": "customer",
+     "text": "Haan. 4 bade aur 2 bacche hain."
+    },
+    {
+     "who": "customer",
+     "text": "Budget 45 se 48 per person hai. 3 Star chalega."
+    },
+    {
+     "who": "agent",
+     "text": "Samajh gayi. Main aaj 6 baje tak 3 Star ka quote WhatsApp pe bhejti hoon."
+    }
+   ]
+  },
+  {
+   "lead": 11,
+   "stage": "remarketing",
+   "by": "ai",
+   "at": 0,
+   "time": "10:05",
+   "seconds": 178,
+   "outcome": "connected",
+   "interest": "warm",
+   "mood": "Went quiet after the quote, now re-engaged",
+   "intent": "Sikkim 5N/6D in {{+81|F}}, family of 4",
+   "budget": "₹90,000–96,000 total",
+   "objection": "Old quote expired on {{-2|j F}}",
+   "next_step": "Resend a fresh quote held for 5 days",
+   "accuracy": 92,
+   "collected": [
+    "Dates",
+    "Pax",
+    "Budget",
+    "Hotel category"
+   ],
+   "missing": [
+    "Nathula permit IDs"
+   ],
+   "brief": "Sunita is still keen on Gangtok and Nathula. The old price lapsed, so she wants a fresh one held for a few days.",
+   "promise": "AI promised a fresh quote tomorrow noon",
+   "highlights": [
+    {
+     "at": 20,
+     "text": "She remembered the quote"
+    },
+    {
+     "at": 110,
+     "text": "Asked for a fresh price held for 5 days"
+    }
+   ],
+   "transcript": [
+    {
+     "who": "agent",
+     "text": "Namaste Sunita ji, Gangtok aur Nathula trip ke baare mein call kiya hai."
+    },
+    {
+     "who": "customer",
+     "text": "Haan, pichla rate expire ho gaya na?"
+    },
+    {
+     "who": "agent",
+     "text": "Ji, main naya rate bhejti hoon aur 5 din ke liye hold kar deti hoon."
+    },
+    {
+     "who": "customer",
+     "text": "Theek hai, kal tak bhej dijiye."
+    }
+   ]
+  },
+  {
+   "lead": 9,
+   "stage": "follow_up",
+   "by": "ai",
+   "at": -1,
+   "time": "16:12",
+   "seconds": 0,
+   "outcome": "no_answer",
+   "interest": "cold",
+   "mood": "Unknown, did not connect",
+   "intent": "Bali honeymoon after {{+107|j F}}",
+   "next_step": "Retry the call after 6 PM",
+   "accuracy": 60,
+   "missing": [
+    "Travel dates",
+    "Budget"
+   ],
+   "brief": "Call did not connect. Deepika usually replies on Instagram in the evening.",
+   "highlights": [
+    {
+     "at": 0,
+     "text": "No answer after 6 rings"
+    }
+   ]
+  },
+  {
+   "lead": 10,
+   "stage": "requested",
+   "by": "human",
+   "agent": "arjun",
+   "at": -1,
+   "time": "13:30",
+   "seconds": 375,
+   "outcome": "connected",
+   "interest": "hot",
+   "mood": "Ready to book, wants discount",
+   "intent": "Thailand 6N/7D in {{+81|F}} for 2",
+   "budget": "₹2,20,000 total",
+   "objection": "Asked for ₹15,000 off",
+   "next_step": "Offer a free island dinner instead of a discount",
+   "accuracy": 96,
+   "collected": [
+    "Dates",
+    "Pax",
+    "Budget",
+    "Hotel category"
+   ],
+   "brief": "Karan is ready to pay but asked for a discount. He agreed to decide today if we add a value extra instead.",
+   "promise": "Arjun promised an answer by 5 PM today",
+   "highlights": [
+    {
+     "at": 70,
+     "text": "Confirmed dates and hotel"
+    },
+    {
+     "at": 220,
+     "text": "Objection: asked for ₹15,000 off"
+    },
+    {
+     "at": 350,
+     "text": "Open to a value extra instead"
+    }
+   ],
+   "transcript": [
+    {
+     "who": "agent",
+     "text": "Hi Karan, Arjun from DASU Holidays. Did you get a chance to check the Thailand plan?"
+    },
+    {
+     "who": "customer",
+     "text": "Yes, we like it. Can you do fifteen thousand less?"
+    },
+    {
+     "who": "agent",
+     "text": "The hotels are held at net rates, but I can add a private island dinner for both of you."
+    },
+    {
+     "who": "customer",
+     "text": "That works. Send it and I will confirm today."
+    }
+   ]
+  },
+  {
+   "lead": 12,
+   "stage": "follow_up",
+   "by": "ai",
+   "at": -1,
+   "time": "11:45",
+   "seconds": 100,
+   "outcome": "callback",
+   "interest": "warm",
+   "mood": "Interested, timing is the issue",
+   "intent": "Nepal 6N/7D in {{+51|F}}, group of 6",
+   "budget": "₹2,04,000 total",
+   "objection": "Collecting money from friends",
+   "next_step": "Call back on Monday for the advance",
+   "accuracy": 88,
+   "collected": [
+    "Dates",
+    "Pax",
+    "Budget"
+   ],
+   "missing": [
+    "Advance payment"
+   ],
+   "brief": "Pradeep is still in, but is waiting on the group to send their share. He asked us to call on Monday.",
+   "promise": "AI promised a callback on Monday",
+   "highlights": [
+    {
+     "at": 30,
+     "text": "Still keen on Nepal"
+    },
+    {
+     "at": 80,
+     "text": "Asked for a Monday callback"
+    }
+   ],
+   "transcript": [
+    {
+     "who": "agent",
+     "text": "Hi Pradeep, calling about the Nepal advance for your group."
+    },
+    {
+     "who": "customer",
+     "text": "Collecting from everyone. Call me Monday please."
+    },
+    {
+     "who": "agent",
+     "text": "Sure, I will call you Monday at 11 AM."
+    }
+   ]
+  },
+  {
+   "lead": 13,
+   "stage": "after_booking",
+   "by": "ai",
+   "at": 0,
+   "time": "14:40",
+   "seconds": 125,
+   "outcome": "connected",
+   "interest": "hot",
+   "mood": "Booked, confirming hotel details",
+   "intent": "Kerala 4N/5D from {{+15|j F}}, family of 3",
+   "budget": "Paid in full",
+   "next_step": "Send the houseboat voucher",
+   "accuracy": 98,
+   "collected": [
+    "Dates",
+    "Pax",
+    "Hotel category",
+    "Pickup"
+   ],
+   "brief": "Meera confirmed everything is fine and only needs the houseboat voucher before {{+10|j F}}.",
+   "promise": "AI promised the voucher today",
+   "highlights": [
+    {
+     "at": 40,
+     "text": "Everything confirmed"
+    },
+    {
+     "at": 90,
+     "text": "Asked for the houseboat voucher"
+    }
+   ],
+   "transcript": [
+    {
+     "who": "agent",
+     "text": "Hi Meera, confirming your Kerala trip from {{+15|j F}}. All good?"
+    },
+    {
+     "who": "customer",
+     "text": "Yes, all good. Only the houseboat voucher is pending."
+    },
+    {
+     "who": "agent",
+     "text": "I will send it to you today."
+    }
+   ]
+  },
+  {
+   "lead": 2,
+   "stage": "after_booking",
+   "by": "human",
+   "agent": "sara",
+   "at": -2,
+   "time": "15:20",
+   "seconds": 270,
+   "outcome": "connected",
+   "interest": "hot",
+   "mood": "Booked, confirming hotel details",
+   "intent": "Bhutan 5N/6D from {{+7|j F}} for 2",
+   "budget": "Paid in full",
+   "objection": "Train still waitlisted",
+   "next_step": "Book a backup cab from Siliguri if the train does not confirm",
+   "accuracy": 90,
+   "collected": [
+    "Dates",
+    "Pax",
+    "Hotel category",
+    "Pickup"
+   ],
+   "missing": [
+    "Train confirmation"
+   ],
+   "brief": "Rohit is worried about the waitlisted train. Sara agreed to arrange a backup cab if it is not confirmed by {{+4|j F}}.",
+   "promise": "Sara promised a backup plan by {{+4|j F}}",
+   "highlights": [
+    {
+     "at": 60,
+     "text": "Worried about the waitlisted train"
+    },
+    {
+     "at": 190,
+     "text": "Agreed a backup cab plan"
+    }
+   ],
+   "transcript": [
+    {
+     "who": "agent",
+     "text": "Hi Rohit, Sara here. Checking in before your Bhutan trip."
+    },
+    {
+     "who": "customer",
+     "text": "The train still says waitlist. What if it does not confirm?"
+    },
+    {
+     "who": "agent",
+     "text": "If it is not confirmed by {{+4|j F}}, I will book a cab from Siliguri for you."
+    },
+    {
+     "who": "customer",
+     "text": "Thank you, that is a relief."
+    }
+   ]
+  },
+  {
+   "lead": 17,
+   "stage": "remarketing",
+   "by": "ai",
+   "at": -2,
+   "time": "10:15",
+   "seconds": 72,
+   "outcome": "not_interested",
+   "interest": "cold",
+   "mood": "Already travelled elsewhere this year",
+   "intent": "Bhutan in {{+81|F}}, no longer needed",
+   "objection": "Booked with a local agent",
+   "next_step": "Close the lead and ask for feedback",
+   "accuracy": 100,
+   "collected": [
+    "Reason lost"
+   ],
+   "brief": "Sanjay booked with a local Siliguri agent because they replied faster. Lead closed as booked elsewhere.",
+   "highlights": [
+    {
+     "at": 25,
+     "text": "Already booked elsewhere"
+    },
+    {
+     "at": 55,
+     "text": "Reason: the other agent replied faster"
+    }
+   ],
+   "transcript": [
+    {
+     "who": "agent",
+     "text": "Namaste Sanjay ji, Bhutan {{+81|F}} trip ke baare mein call kiya hai."
+    },
+    {
+     "who": "customer",
+     "text": "Humne local agent se book kar liya. Unhone jaldi reply kiya."
+    },
+    {
+     "who": "agent",
+     "text": "Samajh gayi, dhanyavaad batane ke liye."
+    }
+   ]
+  }
+ ],
+ "campaigns": [
+  {
+   "name": "Bhutan, Kolkata 25 to 45",
+   "platform": "facebook",
+   "type": "Leads Campaign",
+   "status": "active",
+   "spend": 42000
+  },
+  {
+   "name": "Manali snow package, search",
+   "platform": "google",
+   "type": "Search Campaign",
+   "status": "active",
+   "spend": 28000
+  },
+  {
+   "name": "Honeymoon reels, retargeting",
+   "platform": "instagram",
+   "type": "Engagement Campaign",
+   "status": "active",
+   "spend": 18000
+  },
+  {
+   "name": "Kerala low season",
+   "platform": "whatsapp",
+   "type": "Leads Campaign",
+   "status": "paused",
+   "spend": 12000
+  },
+  {
+   "name": "Newsletter offer",
+   "platform": "email",
+   "type": "Email Campaign",
+   "status": "completed",
+   "spend": 0
+  }
+ ],
+ "reviews": [
+  {
+   "name": "Imran Sheikh",
+   "trip": "Dubai city break",
+   "rating": 4,
+   "days_ago": 7,
+   "body": "Very smooth overall. Hotel was excellent. Only the airport pickup ran 20 minutes late, which made the first evening rushed."
+  },
+  {
+   "name": "Meera Joshi",
+   "trip": "Andaman family trip, 2025",
+   "rating": 5,
+   "days_ago": 61,
+   "body": "Our second trip with DASU and everything arrived on WhatsApp before we asked. Already sent two friends your way."
+  },
+  {
+   "name": "Vikram Mehta",
+   "trip": "Bali anniversary trip, 2025",
+   "rating": 5,
+   "days_ago": 184,
+   "body": "Private villa and a surprise dinner on our anniversary. Booking the next one with you for sure."
+  }
+ ]
+}

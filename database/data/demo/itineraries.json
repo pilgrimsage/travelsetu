@@ -1,0 +1,1224 @@
+[
+ {
+  "name": "Bhutan classic 3N/4D",
+  "kind": "master",
+  "destination": "Bhutan",
+  "nights": 3,
+  "hotel_category": "3 Star",
+  "design": "journal",
+  "content": {
+   "title": "Magical Bhutan",
+   "route": "Thimphu and Paro",
+   "days": [
+    {
+     "title": "{{PICKUP}} to Phuentsholing to Thimphu",
+     "drive": "Drive: approx. 170–175 km | 5–6 hours",
+     "lines": [
+      "Morning: Arrive at {{PICKUP}}. Meet your driver and start the road journey toward the Indo-Bhutan border town of Jaigaon. Here you will be received by our team member along with your tour guide and walk across into Phuentsholing (Bhutan) through the Pedestrian Terminal.",
+      "Permit: Complete immigration and permit formalities at the Immigration & Permit Office in Phuentsholing.",
+      "Depart for Thimphu after permit. The drive winds through the foothills along the Toorsa River, passing through Gedu, Chukha, and Chuzom (the confluence point of the Thimphu and Paro rivers).",
+      "En route stop: Eight Dharma Kaya Stupas – Take a short stop at this religious site located in Gedu.",
+      "Lunch: At Jaigaon / Phuentsholing (own account).",
+      "Arrive in Thimphu by late afternoon. Check in to hotel.",
+      "Evening: Leisure stroll at evening.",
+      "Overnight in Thimphu.",
+      "Overnight: Thimphu. | Meals: Dinner at Hotel. Tip: Keep your Passport/ Voter ID handy for Entry/Permit. This border town buzzes with cross-border trade — it's your gentle introduction from Indian chaos to Bhutanese calm"
+     ]
+    },
+    {
+     "title": "Thimphu sightseeing and drive to Paro",
+     "drive": "Drive: approx. 55 km | 1.5 hours",
+     "lines": [
+      "Full day sightseeing in Thimphu, the capital city of Bhutan:",
+      "Buddha Dordenma Statue – giant Buddha statue overlooking the Thimphu valley, offering panoramic views.",
+      "National Memorial Chorten – a stupa built in memory of the Third King, a hub of daily prayer and devotion for locals.",
+      "Folk Heritage Museum – traditional Bhutanese rural life and artefacts.",
+      "Motithang Takin Preserve (Mini Zoo) – Home to Bhutan's national animal",
+      "Simply Bhutan – living museum of Bhutan.",
+      "Handicraft Bazaar – handicrafts, weaving, cultural displays.",
+      "Optional: Tashichho Dzong – seat of the government and the Central Monastic Body (visit late afternoon after office hours).",
+      "Afternoon: Drive to Paro (short scenic drive along the river valley).",
+      "Evening: At leisure in Paro town; optional visit to local market by self.",
+      "Overnight: Paro. | Meals: Breakfast, Dinner at Hotel."
+     ]
+    },
+    {
+     "title": "Paro Sightseeing – Hike to Tiger's Nest (Taktsang Monastery)",
+     "drive": "",
+     "lines": [
+      "The highlight of the trip:",
+      "Taktsang Monastery (Tiger's Nest): Early breakfast, then drive to the base point for the hike to Bhutan's most iconic monastery, perched on a cliff at approx. 3,120m. Round trip hike: approx. 5–6 hours (can be done on foot or partly on horseback/mule up to the cafeteria point).",
+      "Lunch: At the cafeteria viewpoint (on the way down) or back in town, depending on timing (own account).",
+      "Afternoon (if time permits/ energy allows): Visit other Paro attractions —",
+      "Rinpung Dzong – a well-preserved fortress-monastery overlooking Paro town.",
+      "Ta Dzong (National Museum) – housed in a former watchtower, showcasing Bhutanese art, history, and culture.",
+      "Nya Mey Zam Bridge and a walk through Paro town.",
+      "Evening: Optional hot stone bath to relax.",
+      "Overnight: Paro. | Meals: Breakfast, Dinner at Hotel.",
+      "Note: The Tiger's Nest hike is moderately strenuous. Offer horses/mules as an option for guests with mobility concerns, and always check weather conditions in advance."
+     ]
+    },
+    {
+     "title": "Paro to Phuentsholing to {{DROP}} (Departure)",
+     "drive": "Drive: approx. 165–170 km | 5–6 hours",
+     "lines": [
+      "Morning: Early breakfast and check-out from the hotel.",
+      "Depart for Phuentsholing, retracing the scenic route via Chuzom, Chukha, and Gedu.",
+      "Lunch: Stop for lunch en route at Wangkha or Jaigaon (own account).",
+      "Exit: Arrive Phuentsholing by afternoon; complete the exit at the Pedestrian Terminal and drop-off at Jaigaon Indo-Bhutan border at the onward transport point. Then depart for {{DROP}}.",
+      "Tour concludes."
+     ]
+    }
+   ],
+   "hotels": [
+    {
+     "town": "Thimphu",
+     "nights": 1,
+     "options": {
+      "3 Star": "Depsi Resort / Gochukha / Park / Similar",
+      "3 Star Premium": "View By Tara Pendayling / Migmar / Samye / Similar"
+     }
+    },
+    {
+     "town": "Paro",
+     "nights": 2,
+     "options": {
+      "3 Star": "Tshenden Peace Villa / Galing Resort / Pema Yansgel / Similar",
+      "3 Star Premium": "Udumwara Resort / Gawaling / Shomo Chuki Resort"
+     }
+    }
+   ],
+   "included": [
+    "Accommodation on twin/double sharing basis.",
+    "MAP meal plan at hotels, subject to hotel set-menu policy.",
+    "Private vehicle for transfers and sightseeing as per itinerary.",
+    "{{PICKUP}} pickup and {{DROP}} drop, as confirmed.",
+    "English/Hindi-speaking licensed Bhutanese guide.",
+    "Driver allowances, tolls, parking and permit assistance.",
+    "Applicable Sustainable Development Fee as confirmed in the final quotation."
+   ],
+   "excluded": [
+    "GST, airfare/train fare, monument entry fees and travel insurance.",
+    "Lunch or meals not specifically mentioned.",
+    "Personal expenses, tips, hot-stone bath and optional horse/mule charges.",
+    "Costs caused by delays, cancellations, weather or other circumstances beyond our control."
+   ],
+   "notes": [
+    "This is a provisional itinerary; hotels, vehicle and final pricing remain subject to availability and confirmation.",
+    "Guests must carry valid travel documents. Child documentation depends on age and nationality.",
+    "Customer-requested changes may affect route, hotel availability and final package price."
+   ]
+  }
+ },
+ {
+  "name": "Bhutan classic 4N/5D",
+  "kind": "master",
+  "destination": "Bhutan",
+  "nights": 4,
+  "hotel_category": "3 Star",
+  "design": "journal",
+  "content": {
+   "title": "Magical Bhutan",
+   "route": "Thimphu, Punakha and Paro",
+   "days": [
+    {
+     "title": "{{PICKUP}} to Phuentsholing to Thimphu",
+     "drive": "Drive: approx. 170–175 km | 5–6 hours",
+     "lines": [
+      "Morning: Arrive at {{PICKUP}}. Meet your driver and start the road journey toward the Indo-Bhutan border town of Jaigaon. Here you will be received by our team member along with your tour guide and walk across into Phuentsholing (Bhutan) through the Pedestrian Terminal.",
+      "Lunch: en route (own account).",
+      "Permit: Complete immigration and permit formalities at the Immigration & Permit Office in Phuentsholing.",
+      "Depart for Thimphu after permit. The drive winds through the foothills along the Toorsa River, passing through Gedu, Chukha, and Chuzom (the confluence point of the Thimphu and Paro rivers).",
+      "En route stop: Eight Dharma Kaya Stupas – Take a short stop at this religious site located in Gedu.",
+      "Arrive in Thimphu by late afternoon. Check in to hotel.",
+      "Evening: Leisure stroll at evening.",
+      "Overnight: Thimphu. | Meals: Dinner at Hotel. Tip: Keep your Passport/ Voter ID handy for Entry/Permit. This border town buzzes with cross-border trade — it's your gentle introduction from Indian chaos to Bhutanese calm"
+     ]
+    },
+    {
+     "title": "Thimphu to Punakha Day Excursion",
+     "drive": "Drive: approx. 75 km | 2.5–3 hrs each way",
+     "lines": [
+      "Dochula Pass: Early morning drive to Punakha over Dochula Pass (3,100m) — stop for views of the Himalayan range and the 108 chortens (Druk Wangyal Chortens).",
+      "Punakha Dzong — most beautiful fortress in Bhutan, at the confluence of Pho Chhu and Mo Chhu rivers.",
+      "Punakha Suspension Bridge: Walk across the suspension bridge over Pho Chhu River.",
+      "Optional: Short hike to Chimi Lhakhang (Fertility Temple), a pleasant walk through rice fields.",
+      "Lunch: At Punakha (own account).",
+      "Drive back to Thimphu by evening.",
+      "Overnight: Thimphu. | Meals: Breakfast, Dinner at Hotel."
+     ]
+    },
+    {
+     "title": "Thimphu sightseeing and drive to Paro",
+     "drive": "Drive: approx. 55 km | 1.5 hrs",
+     "lines": [
+      "Buddha Dordenma Statue: giant Buddha statue overlooking the Thimphu valley, offering panoramic views.",
+      "National Memorial Chorten: a stupa built in memory of the Third King, a hub of daily prayer and devotion for locals.",
+      "Takin Preserve (Motithang Mini Zoo) – Bhutan's national animal",
+      "Simply Bhutan – living museum of Bhutan.",
+      "Handicraft Bazaar – handicrafts, weaving, cultural displays.",
+      "Lunch: at Thimphu (own account).",
+      "Afternoon: Drive to Paro via Chuzom confluence.",
+      "Visit Paro Dzong (Rinpung Dzong) and Nya Meh Zam Bridge.",
+      "Evening: Explore Paro town, local shops/cafes.",
+      "Overnight: Paro. | Meals: Breakfast, Dinner at Hotel."
+     ]
+    },
+    {
+     "title": "Paro to Taktsang (Tiger's Nest) Hike",
+     "drive": "",
+     "lines": [
+      "Taktsang Monastery (Tiger's Nest): Early breakfast, then drive to the base point for the hike to Bhutan's most iconic monastery, perched on a cliff at approx. 3,120m. Round trip hike: approx. 5–6 hours (can be done on foot or partly on horseback/mule up to the cafeteria point).",
+      "Lunch: At the cafeteria viewpoint (on the way down) or back in Paro town, depending on timing (own account).",
+      "Afternoon (if time permits/ if energy allows): Visit other Paro attractions —",
+      "Ta Dzong (National Museum) – housed in a former watchtower, showcasing Bhutanese art, history, and culture.",
+      "Evening: Optional hot stone bath to relax.",
+      "Overnight: Paro. | Meals: Breakfast, Dinner at Hotel."
+     ]
+    },
+    {
+     "title": "Paro to Phuentsholing to {{DROP}} (Departure)",
+     "drive": "Drive: approx. 297 km | 7–8 hours",
+     "lines": [
+      "Morning: Early breakfast and check-out from the hotel.",
+      "Depart for Phuentsholing, retracing the scenic route via Chuzom, Chukha, and Gedu.",
+      "Lunch: Stop for lunch en route at Wangkha or Jaigaon (own account).",
+      "Exit: Arrive Phuentsholing by afternoon; complete the exit at the Pedestrian Terminal and drop-off at Jaigaon Indo-Bhutan border at the onward transport point. Then depart for {{DROP}}.",
+      "Tour concludes."
+     ]
+    }
+   ],
+   "hotels": [
+    {
+     "town": "Thimphu",
+     "nights": 2,
+     "options": {
+      "3 Star": "Depsi Resort / Gochukha / Park / Similar",
+      "3 Star Premium": "View By Tara Pendayling / Migmar / Samye / Similar"
+     }
+    },
+    {
+     "town": "Paro",
+     "nights": 2,
+     "options": {
+      "3 Star": "Tshenden Peace Villa / Galing Resort / Pema Yansgel / Similar",
+      "3 Star Premium": "Udumwara Resort / Gawaling / Shomo Chuki Resort"
+     }
+    }
+   ],
+   "included": [
+    "Accommodation on twin/double sharing basis.",
+    "MAP meal plan at hotels, subject to hotel set-menu policy.",
+    "Private vehicle for transfers and sightseeing as per itinerary.",
+    "{{PICKUP}} pickup and {{DROP}} drop, as confirmed.",
+    "English/Hindi-speaking licensed Bhutanese guide.",
+    "Driver allowances, tolls, parking and permit assistance.",
+    "Applicable Sustainable Development Fee as confirmed in the final quotation."
+   ],
+   "excluded": [
+    "GST, airfare/train fare, monument entry fees and travel insurance.",
+    "Lunch or meals not specifically mentioned.",
+    "Personal expenses, tips, hot-stone bath and optional horse/mule charges.",
+    "Costs caused by delays, cancellations, weather or other circumstances beyond our control."
+   ],
+   "notes": [
+    "This is a provisional itinerary; hotels, vehicle and final pricing remain subject to availability and confirmation.",
+    "Guests must carry valid travel documents. Child documentation depends on age and nationality.",
+    "Customer-requested changes may affect route, hotel availability and final package price."
+   ]
+  }
+ },
+ {
+  "name": "Bhutan classic 5N/6D",
+  "kind": "master",
+  "destination": "Bhutan",
+  "nights": 5,
+  "hotel_category": "3 Star",
+  "design": "journal",
+  "content": {
+   "title": "Magical Bhutan",
+   "route": "Phuentsholing, Thimphu, Punakha and Paro",
+   "days": [
+    {
+     "title": "{{PICKUP}} to Phuentsholing",
+     "drive": "Drive: approx. 170–175 km | 5–6 hours",
+     "lines": [
+      "Morning: Arrive at {{PICKUP}}. Meet your driver and start the road journey toward the Indo-Bhutan border town of Jaigaon.",
+      "En route: Drive through the Dooars region — tea gardens, forests, and small Bengal and Assam towns.",
+      "Lunch: Stop for lunch on the way (own account).",
+      "Border crossing: On reaching Jaigaon (Indo – Bhutan Border) you will be accompanied by our team member and walk across into Phuentsholing (Bhutan) through the Pedestrian Terminal.",
+      "Evening: Check into your hotel in Phuentsholing.",
+      "Overnight: Phuentsholing. | Meals: Dinner at Hotel.",
+      "Tip: Keep your Passport/ Voter ID handy for Entry. This border town buzzes with cross-border trade — it's your gentle introduction from Indian chaos to Bhutanese calm."
+     ]
+    },
+    {
+     "title": "Phuentsholing to Thimphu",
+     "drive": "Drive: approx. 170–175 km | 5–6 hours",
+     "lines": [
+      "Morning: After breakfast, check-out from the hotel. Here you will be received by your tour guide and driver at the hotel, then you will proceed to Immigration office.",
+      "Permit: Complete Permit formalities at the Department of Immigration office (carry the required documents your agent has mentioned).",
+      "Depart for Thimphu after permit. The drive winds through the foothills along the Toorsa River, passing through Gedu, Chukha, and Chuzom (the confluence point of the Thimphu and Paro rivers).",
+      "En route stop: Eight Dharma Kaya Stupas – Take a short stop at this religious site located in Gedu.",
+      "Lunch: At Gedu/ Wangkha (own account).",
+      "Optional stop: Kharbandi Monastery (near Phuentsholing) if not covered earlier, or a coffee break at Gedu.",
+      "Arrival in Thimphu by afternoon. Check into your hotel.",
+      "Evening: Leisure stroll at evening.",
+      "Overnight: Thimphu. | Meals: Dinner at Hotel."
+     ]
+    },
+    {
+     "title": "Thimphu to Punakha Day Excursion",
+     "drive": "Drive: approx. 75 km | 2.5–3 hrs each way",
+     "lines": [
+      "Dochula Pass: Early morning drive to Punakha over Dochula Pass (3,100m) — stop for views of the Himalayan range and the 108 chortens (Druk Wangyal Chortens).",
+      "Punakha Dzong — most beautiful fortress in Bhutan, at the confluence of Pho Chhu and Mo Chhu rivers.",
+      "Punakha Suspension Bridge: Walk across the suspension bridge over Pho Chhu River.",
+      "Optional: Short hike to Chimi Lhakhang (Fertility Temple), a pleasant walk through rice fields.",
+      "Lunch: At Punakha (own account).",
+      "Drive back to Thimphu by evening.",
+      "Overnight: Thimphu. | Meals: Breakfast & Dinner at Hotel."
+     ]
+    },
+    {
+     "title": "Thimphu Sightseeing to Paro",
+     "drive": "",
+     "lines": [
+      "Thimphu Sightseeing (half day):",
+      "Buddha Dordenma Statue: giant Buddha statue overlooking the Thimphu valley from Kuenselphodrang hill — offering panoramic views.",
+      "National Memorial Chorten: a stupa built in memory of the Third King, a hub of daily prayer and devotion for locals.",
+      "Motithang Takin Preserve (Mini Zoo) – Bhutan's national animal",
+      "Simply Bhutan – living museum of Bhutan.",
+      "Handicraft Bazaar – handicrafts, weaving, cultural displays.",
+      "Lunch: at Thimphu (own account).",
+      "Afternoon: Drive to Paro via Chuzom confluence.",
+      "Visit Paro Rinpung Dzong (\"fortress on a heap of jewels\") and Nya Meh Zam Bridge (the adjoining traditional cantilever bridge.",
+      "Evening: Explore Paro town, local shops/cafes.",
+      "Overnight: Paro. | Meals: Breakfast & Dinner at Hotel."
+     ]
+    },
+    {
+     "title": "Paro to Taktsang (Tiger's Nest) Hike",
+     "drive": "",
+     "lines": [
+      "Taktsang Monastery (Tiger's Nest): Early breakfast, then drive to the base point for the hike to Bhutan's most iconic monastery, perched on a cliff at approx. 3,120m. Round trip hike: approx. 5–6 hours (can be done on foot or partly on horseback/mule up to the cafeteria point).",
+      "Lunch: At the cafeteria viewpoint (on the way down) or back in Paro town, depending on timing (own account).",
+      "Afternoon (if time permits/ if energy allows): Visit other Paro attractions —",
+      "Ta Dzong (National Museum) – housed in a former watchtower, showcasing Bhutanese art, history, and culture.",
+      "Or simply relax — a hot stone bath in Paro is a wonderful way to soothe hiking muscles (can be arranged at farmhouses).",
+      "Evening: At leisure in Paro town.",
+      "Tips for the hike: Wear sturdy shoes, carry water and light snacks, dress in layers, and carry cash for the cafeteria/tea stops. Start early — mornings tend to be clearer for photos.",
+      "Overnight: Paro. | Meals: Breakfast & Dinner at Hotel."
+     ]
+    },
+    {
+     "title": "Paro to Phuentsholing to {{DROP}} (Departure)",
+     "drive": "",
+     "lines": [
+      "Morning: Early breakfast and check-out from the hotel.",
+      "Depart for Phuentsholing, retracing the scenic route via Chuzom, Chukha, and Gedu.",
+      "Lunch: Stop for lunch en route at Wangkha or Jaigaon (own account).",
+      "Exit: Arrive Phuentsholing by afternoon; complete the exit at the Pedestrian Terminal and drop-off at Jaigaon Indo-Bhutan border at the onward transport point. Then depart for {{DROP}}.",
+      "Tour concludes."
+     ]
+    }
+   ],
+   "hotels": [
+    {
+     "town": "Phuentsholing",
+     "nights": 1,
+     "options": {
+      "3 Star": "Alem Resort / Gaki / Amo chhu / Similar",
+      "3 Star Premium": "Khamsum / Alem Resort / Palm / Similar"
+     }
+    },
+    {
+     "town": "Thimphu",
+     "nights": 2,
+     "options": {
+      "3 Star": "Depsi Resort / Gochukha / Park / Similar",
+      "3 Star Premium": "View By Tara Pendayling / Migmar / Samye / Similar"
+     }
+    },
+    {
+     "town": "Paro",
+     "nights": 2,
+     "options": {
+      "3 Star": "Tshenden Peace Villa / Galing Resort / Pema Yansgel / Similar",
+      "3 Star Premium": "Udumwara Resort / Gawaling / Shomo Chuki Resort"
+     }
+    }
+   ],
+   "included": [
+    "Accommodation on twin/double sharing basis.",
+    "MAP meal plan at hotels, subject to hotel set-menu policy.",
+    "Private vehicle for transfers and sightseeing as per itinerary.",
+    "{{PICKUP}} pickup and {{DROP}} drop, as confirmed.",
+    "English/Hindi-speaking licensed Bhutanese guide.",
+    "Driver allowances, tolls, parking and permit assistance.",
+    "Applicable Sustainable Development Fee as confirmed in the final quotation."
+   ],
+   "excluded": [
+    "GST, airfare/train fare, monument entry fees and travel insurance.",
+    "Lunch or meals not specifically mentioned.",
+    "Personal expenses, tips, hot-stone bath and optional horse/mule charges.",
+    "Costs caused by delays, cancellations, weather or other circumstances beyond our control."
+   ],
+   "notes": [
+    "This is a provisional itinerary; hotels, vehicle and final pricing remain subject to availability and confirmation.",
+    "Guests must carry valid travel documents. Child documentation depends on age and nationality.",
+    "Customer-requested changes may affect route, hotel availability and final package price."
+   ]
+  }
+ },
+ {
+  "name": "Bhutan classic 6N/7D",
+  "kind": "master",
+  "destination": "Bhutan",
+  "nights": 6,
+  "hotel_category": "3 Star",
+  "design": "journal",
+  "content": {
+   "title": "Magical Bhutan",
+   "route": "Phuentsholing, Thimphu, Punakha and Paro",
+   "days": [
+    {
+     "title": "{{PICKUP}} to Phuentsholing",
+     "drive": "Drive: approx. 150–160 km | 4–5 hours",
+     "lines": [
+      "Morning: Arrive at {{PICKUP}}. Meet your driver and start the road journey toward the Indo-Bhutan border town of Jaigaon.",
+      "En route: Drive through the Dooars region — tea gardens, forests, and small Bengal and Assam towns. Stop for lunch on the way.",
+      "Border crossing: Reach Jaigaon (India) by evening and walk across into Phuentsholing (Bhutan) through the Pedestrian Terminal.",
+      "Evening: Check into your hotel in Phuentsholing.",
+      "Overnight: Phuentsholing. | Meals: Dinner at Hotel.",
+      "Tip: Keep your Passport/ Voter ID handy for Entry. This border town buzzes with cross-border trade — it's your gentle introduction from Indian chaos to Bhutanese calm."
+     ]
+    },
+    {
+     "title": "Phuentsholing to Thimphu",
+     "drive": "Drive: approx. 170–175 km | 5–6 hours",
+     "lines": [
+      "Morning: After breakfast, check-out from the hotel. Here you will be received by your tour guide and driver at the hotel, then you will proceed to Immigration office.",
+      "Permit: Complete Permit formalities at the Department of Immigration office (carry the required documents your agent has mentioned).",
+      "Depart for Thimphu after permit. The drive winds through the foothills along the Toorsa River, passing through Gedu, Chukha, and Chuzom (the confluence point of the Thimphu and Paro rivers).",
+      "En route stop: Eight Dharma Kaya Stupas – Take a short stop at this religious site located in Gedu.",
+      "Lunch at Gedu/ Wangkha.",
+      "Optional stop: Kharbandi Monastery (near Phuentsholing) if not covered earlier, or a coffee break at Gedu.",
+      "Arrival in Thimphu by afternoon. Check into your hotel.",
+      "Evening: leisure time at Hotel.",
+      "Overnight: Thimphu. | Meals: Breakfast & Dinner at Hotel."
+     ]
+    },
+    {
+     "title": "Thimphu to Punakha Excursion",
+     "drive": "Drive: approx. 75 km | 2.5–3 hrs each way",
+     "lines": [
+      "Morning: Drive to Punakha, Bhutan's former capital.",
+      "Dochula Pass (3,100 m): Stop at this iconic pass with its 108 memorial chortens (Druk Wangyal Chortens). On a clear day, you'll see the Eastern Himalayan range including Gangkhar Puensum. Enjoy a hot cup of tea/coffee at the café here.",
+      "Chimi Lhakhang (Fertility Temple): A short walk through paddy fields to this temple dedicated to the \"Divine Madman,\" Lama Drukpa Kunley — famous for its unconventional phallic symbolism and blessings for fertility.",
+      "Punakha Dzong: Visit the magnificent Punakha Dzong (Pungthang Dechen Photrang), sitting at the confluence of the Pho Chhu and Mo Chhu rivers — widely regarded as the most beautiful dzong in Bhutan. This was also the site of the royal wedding in 2011.",
+      "Suspension Bridge: Walk across the Punakha Suspension Bridge, one of the longest in Bhutan, strung with prayer flags over the Po Chhu River.",
+      "Lunch: Local Bhutanese lunch in Punakha (try ema datshi, red rice, and pork with radish).",
+      "Evening: Drive back to Thimphu.",
+      "Overnight: Thimphu. | Meals: Breakfast & Dinner at Hotel."
+     ]
+    },
+    {
+     "title": "Thimphu Sightseeing to Paro",
+     "drive": "",
+     "lines": [
+      "Drive: Approx. 55km | 1.5 hrs",
+      "Thimphu Sightseeing (half day):",
+      "Buddha Dordenma Statue: giant Buddha statue overlooking the Thimphu valley, offering panoramic views.",
+      "National Memorial Chorten: a stupa built in memory of the Third King, a hub of daily prayer and devotion for locals.",
+      "Takin Preserve (Motithang Mini Zoo): Bhutan's national animal",
+      "Simply Bhutan – living museum of Bhutan.",
+      "Handicraft Bazaar – handicrafts, weaving, cultural displays.",
+      "Lunch: at Thimphu (own account).",
+      "Afternoon: Drive to Paro via Chuzom confluence.",
+      "Visit Paro Rinpung Dzong (\"fortress on a heap of jewels\") and Nya Meh Zam Bridge (the adjoining traditional cantilever bridge.",
+      "Evening: Explore Paro town, local shops/cafes.",
+      "Overnight: Paro. | Meals: Breakfast & Dinner at Hotel."
+     ]
+    },
+    {
+     "title": "Paro to Taktsang (Tiger's Nest) Hike",
+     "drive": "",
+     "lines": [
+      "Full day | Moderate hike, 4–5 hrs round trip",
+      "Taktsang Monastery (Tiger's Nest): Early breakfast, then drive to the base point for the hike to Bhutan's most iconic monastery, perched on a cliff at approx. 3,120m. Round trip hike: approx. 5–6 hours (can be done on foot or partly on horseback/mule up to the cafeteria point).",
+      "Lunch: At the cafeteria viewpoint (on the way down) or back in Paro town, depending on timing (own account).",
+      "Afternoon (if time permits/ if energy allows): Visit other Paro attractions —",
+      "Ta Dzong (National Museum) – housed in a former watchtower, showcasing Bhutanese art, history, and culture.",
+      "Or simply relax — a hot stone bath in Paro is a wonderful way to soothe hiking muscles (can be arranged at farmhouses).",
+      "Evening: At leisure in Paro town.",
+      "Tips for the hike: Wear sturdy shoes, carry water and light snacks, dress in layers, and carry cash for the cafeteria/tea stops. Start early — mornings tend to be clearer for photos.",
+      "Overnight: Paro. | Meals: Breakfast & Dinner at Hotel."
+     ]
+    },
+    {
+     "title": "Paro to Phuentsholing",
+     "drive": "Drive: approx. 297 km | 7–8 hours",
+     "lines": [
+      "Morning: After breakfast and check-out from the hotel and depart for Phuentsholing, retracing the scenic route via Chuzom, Chukha, and Gedu.",
+      "Enroute visit: Pho chhu River nestled around Paro river and Chukha waterfall, a tiny yet refreshing waterfall.",
+      "Stop for lunch en route (Wangkha or Jaigaon).",
+      "Arrive Phuentsholing by Evening; complete the exit formalities and check-in to your hotel at Phuentsholing.",
+      "Overnight: Phuentsholing. | Meals: Breakfast & Dinner at Hotel."
+     ]
+    },
+    {
+     "title": "Phuentsholing to {{DROP}} (Departure)",
+     "drive": "",
+     "lines": [
+      "Drive: Approx. 170- 175 km | 5-6 hours",
+      "Morning: After breakfast, check out from the hotel and depart for {{DROP}} for your onward journey."
+     ]
+    }
+   ],
+   "hotels": [
+    {
+     "town": "Phuentsholing",
+     "nights": 2,
+     "options": {
+      "3 Star": "Alem Resort / Gaki / Amo chhu / Similar",
+      "3 Star Premium": "Khamsum / Alem Resort / Palm / Similar"
+     }
+    },
+    {
+     "town": "Thimphu",
+     "nights": 2,
+     "options": {
+      "3 Star": "Depsi Resort / Gochukha / Park / Similar",
+      "3 Star Premium": "View By Tara Pendayling / Migmar / Samye / Similar"
+     }
+    },
+    {
+     "town": "Paro",
+     "nights": 2,
+     "options": {
+      "3 Star": "Tshenden Peace Villa / Galing Resort / Pema Yansgel / Similar",
+      "3 Star Premium": "Udumwara Resort / Gawaling / Shomo Chuki Resort"
+     }
+    }
+   ],
+   "included": [
+    "Accommodation on twin/double sharing basis.",
+    "MAP meal plan at hotels, subject to hotel set-menu policy.",
+    "Private vehicle for transfers and sightseeing as per itinerary.",
+    "{{PICKUP}} pickup and {{DROP}} drop, as confirmed.",
+    "English/Hindi-speaking licensed Bhutanese guide.",
+    "Driver allowances, tolls, parking and permit assistance.",
+    "Applicable Sustainable Development Fee as confirmed in the final quotation."
+   ],
+   "excluded": [
+    "GST, airfare/train fare, monument entry fees and travel insurance.",
+    "Lunch or meals not specifically mentioned.",
+    "Personal expenses, tips, hot-stone bath and optional horse/mule charges.",
+    "Costs caused by delays, cancellations, weather or other circumstances beyond our control."
+   ],
+   "notes": [
+    "This is a provisional itinerary; hotels, vehicle and final pricing remain subject to availability and confirmation.",
+    "Guests must carry valid travel documents. Child documentation depends on age and nationality.",
+    "Customer-requested changes may affect route, hotel availability and final package price."
+   ]
+  }
+ },
+ {
+  "name": "Manali snow package",
+  "kind": "master",
+  "destination": "Manali",
+  "nights": 3,
+  "hotel_category": "3 Star",
+  "design": "journal",
+  "content": {
+   "title": "Manali in the snow",
+   "route": "Manali and Solang Valley",
+   "days": [
+    {
+     "title": "{{PICKUP}} to Manali",
+     "drive": "About 300 km, 8 hours",
+     "lines": [
+      "Morning: pickup at {{PICKUP}} and drive along the Beas river.",
+      "Lunch: on the way, on your own account.",
+      "Evening: check in and rest.",
+      "Overnight: Manali. Meals: dinner."
+     ]
+    },
+    {
+     "title": "Solang Valley and Atal Tunnel",
+     "drive": "About 15 km",
+     "lines": [
+      "Morning: Solang Valley for snow play, skiing and the ropeway. Activity tickets at extra cost.",
+      "Afternoon: drive through the Atal Tunnel to Sissu when the road is open.",
+      "Tip: snow boots and jackets can be rented on the way.",
+      "Overnight: Manali. Meals: breakfast and dinner."
+     ]
+    },
+    {
+     "title": "Old Manali and Hadimba",
+     "drive": "",
+     "lines": [
+      "Morning: Hadimba Devi temple and the cedar forest.",
+      "Afternoon: Old Manali cafes, Vashisht hot springs and Mall Road.",
+      "Overnight: Manali. Meals: breakfast and dinner."
+     ]
+    },
+    {
+     "title": "Manali to {{DROP}}",
+     "drive": "About 300 km, 8 hours",
+     "lines": [
+      "After breakfast, drive to {{DROP}}.",
+      "The tour ends here."
+     ]
+    }
+   ],
+   "hotels": [
+    {
+     "town": "Manali",
+     "nights": 3,
+     "options": {
+      "3 Star": "Snow Valley / Kalista / Similar",
+      "4 Star": "Honeymoon Inn / Manuallaya / Similar"
+     }
+    }
+   ],
+   "included": [
+    "Stay on twin sharing for 3 nights.",
+    "Breakfast and dinner at the hotel.",
+    "Private car for all transfers and sightseeing.",
+    "Driver allowance, tolls and parking."
+   ],
+   "excluded": [
+    "GST, unless the quote says it is included.",
+    "Flights or trains, unless listed above.",
+    "Lunch, drinks and anything not listed as included.",
+    "Tips, laundry and personal spending.",
+    "Costs caused by weather, strikes, road closures or illness."
+   ],
+   "notes": [
+    "Hotels, vehicle and price are held only after the advance is received.",
+    "Please carry the same ID you gave us for the booking.",
+    "Check-in is usually from 2 PM and check-out by 11 AM.",
+    "The order of sightseeing can change with weather and road conditions."
+   ]
+  }
+ },
+ {
+  "name": "Bali family escape",
+  "kind": "master",
+  "destination": "Bali",
+  "nights": 6,
+  "hotel_category": "4 Star",
+  "design": "magazine",
+  "content": {
+   "title": "Bali with the family",
+   "route": "Sanur and Ubud",
+   "days": [
+    {
+     "title": "Arrive at {{PICKUP}}",
+     "drive": "",
+     "lines": [
+      "Our driver meets you at {{PICKUP}} with a name board.",
+      "Transfer to Sanur and a free evening on the calm beach.",
+      "Overnight: Sanur. Meals: none."
+     ]
+    },
+    {
+     "title": "Easy day in Sanur",
+     "drive": "",
+     "lines": [
+      "Morning: free time on the beach, good for small children.",
+      "Afternoon: Turtle Conservation Centre.",
+      "Overnight: Sanur. Meals: breakfast."
+     ]
+    },
+    {
+     "title": "Snorkelling at Nusa Lembongan",
+     "drive": "30 minutes by boat",
+     "lines": [
+      "Boat trip with snorkelling gear and life jackets for all ages.",
+      "Lunch: on the island, included.",
+      "Overnight: Sanur. Meals: breakfast and lunch."
+     ]
+    },
+    {
+     "title": "Sanur to Ubud",
+     "drive": "About 25 km, 1 hour",
+     "lines": [
+      "Morning: Bali Bird Park.",
+      "Afternoon: Tegalalang rice terraces and check-in at Ubud.",
+      "Overnight: Ubud. Meals: breakfast."
+     ]
+    },
+    {
+     "title": "Ubud day out",
+     "drive": "",
+     "lines": [
+      "Morning: Sacred Monkey Forest. Keep food and glasses in your bag.",
+      "Afternoon: a family cooking class or a free afternoon at the pool.",
+      "Overnight: Ubud. Meals: breakfast."
+     ]
+    },
+    {
+     "title": "Volcano views at Kintamani",
+     "drive": "About 35 km, 1.5 hours",
+     "lines": [
+      "Breakfast with a view of Mount Batur.",
+      "Afternoon: hot springs, tickets at extra cost.",
+      "Overnight: Ubud. Meals: breakfast."
+     ]
+    },
+    {
+     "title": "Drop at {{DROP}}",
+     "drive": "About 40 km, 1.5 hours",
+     "lines": [
+      "Free time until your transfer to {{DROP}}.",
+      "The tour ends here."
+     ]
+    }
+   ],
+   "hotels": [
+    {
+     "town": "Sanur",
+     "nights": 3,
+     "options": {
+      "4 Star": "Mercure Resort Sanur / Similar",
+      "5 Star": "Andaz Bali / Similar"
+     }
+    },
+    {
+     "town": "Ubud",
+     "nights": 3,
+     "options": {
+      "4 Star": "Best Western Ubud / Similar",
+      "5 Star": "Maya Ubud / Similar"
+     }
+    }
+   ],
+   "included": [
+    "Stay on twin sharing for 6 nights with breakfast.",
+    "All transfers and day trips in a private car.",
+    "English speaking driver guide.",
+    "Snorkelling trip with lunch.",
+    "Entry tickets for the places named in the plan."
+   ],
+   "excluded": [
+    "GST, unless the quote says it is included.",
+    "Flights or trains, unless listed above.",
+    "Lunch, drinks and anything not listed as included.",
+    "Tips, laundry and personal spending.",
+    "Costs caused by weather, strikes, road closures or illness."
+   ],
+   "notes": [
+    "Passports must be valid for six months after your travel date.",
+    "Indian passport holders can get a visa on arrival or online. The fee is paid by the traveller.",
+    "Hotels, vehicle and price are held only after the advance is received.",
+    "Boat trips depend on the sea on the day."
+   ]
+  }
+ },
+ {
+  "name": "Santorini honeymoon",
+  "kind": "master",
+  "destination": "Santorini",
+  "nights": 7,
+  "hotel_category": "4 Star",
+  "design": "luxury",
+  "content": {
+   "title": "Santorini for two",
+   "route": "Santorini and Athens",
+   "days": [
+    {
+     "title": "Arrive at {{PICKUP}} and fly to Santorini",
+     "drive": "45 minutes by air",
+     "lines": [
+      "Meet and greet at {{PICKUP}} and help with your island flight.",
+      "Private transfer to Oia.",
+      "Evening: your first caldera sunset.",
+      "Overnight: Oia. Meals: none."
+     ]
+    },
+    {
+     "title": "Oia at your own pace",
+     "drive": "",
+     "lines": [
+      "Morning: breakfast with a caldera view.",
+      "Afternoon: blue domes, galleries and Ammoudi Bay.",
+      "Overnight: Oia. Meals: breakfast."
+     ]
+    },
+    {
+     "title": "Catamaran cruise",
+     "drive": "5 hours",
+     "lines": [
+      "Sail past the Red Beach, White Beach and the hot springs.",
+      "Dinner on board at sunset.",
+      "Overnight: Oia. Meals: breakfast and dinner."
+     ]
+    },
+    {
+     "title": "Wine tour",
+     "drive": "4 hours",
+     "lines": [
+      "Afternoon: three family wineries with tasting.",
+      "Evening: free.",
+      "Overnight: Oia. Meals: breakfast."
+     ]
+    },
+    {
+     "title": "Fira to Oia walk or a free day",
+     "drive": "About 10 km",
+     "lines": [
+      "The cliff path takes 3 hours. Skip it and enjoy the pool if you like.",
+      "Overnight: Oia. Meals: breakfast."
+     ]
+    },
+    {
+     "title": "Santorini to Athens",
+     "drive": "45 minutes by air",
+     "lines": [
+      "Morning flight to Athens and check in near Plaka.",
+      "Evening: rooftop dinner with an Acropolis view, on your own account.",
+      "Overnight: Athens. Meals: breakfast."
+     ]
+    },
+    {
+     "title": "Acropolis and old Athens",
+     "drive": "",
+     "lines": [
+      "Morning: guided walk of the Acropolis and its museum.",
+      "Afternoon: free time for shopping in Plaka.",
+      "Overnight: Athens. Meals: breakfast."
+     ]
+    },
+    {
+     "title": "Drop at {{DROP}}",
+     "drive": "",
+     "lines": [
+      "Private transfer to {{DROP}}.",
+      "The tour ends here."
+     ]
+    }
+   ],
+   "hotels": [
+    {
+     "town": "Oia",
+     "nights": 5,
+     "options": {
+      "4 Star": "Caldera view room, 4 star",
+      "5 Star": "Cave suite with plunge pool, 5 star"
+     }
+    },
+    {
+     "town": "Athens",
+     "nights": 2,
+     "options": {
+      "4 Star": "Plaka area, 4 star",
+      "5 Star": "Syntagma area, 5 star"
+     }
+    }
+   ],
+   "included": [
+    "Stay for 7 nights with breakfast.",
+    "Island flights with 20 kg baggage.",
+    "Private transfers.",
+    "Catamaran cruise with dinner and one wine tour.",
+    "Guided Acropolis walk with tickets."
+   ],
+   "excluded": [
+    "GST, unless the quote says it is included.",
+    "Flights or trains, unless listed above.",
+    "Lunch, drinks and anything not listed as included.",
+    "Tips, laundry and personal spending.",
+    "Costs caused by weather, strikes, road closures or illness."
+   ],
+   "notes": [
+    "A Schengen visa is needed. Allow 30 days for it.",
+    "Passports must be valid for six months after your travel date.",
+    "The caldera room is held only after the advance is received."
+   ]
+  }
+ },
+ {
+  "name": "Kerala backwaters",
+  "kind": "master",
+  "destination": "Kerala",
+  "nights": 4,
+  "hotel_category": "4 Star",
+  "design": "journal",
+  "content": {
+   "title": "Slow Kerala",
+   "route": "Munnar, Thekkady and Alleppey",
+   "days": [
+    {
+     "title": "{{PICKUP}} to Munnar",
+     "drive": "About 130 km, 4 hours",
+     "lines": [
+      "Meet your driver at {{PICKUP}} and drive up to the tea hills.",
+      "Stop at Cheeyappara and Valara waterfalls.",
+      "Overnight: Munnar. Meals: dinner."
+     ]
+    },
+    {
+     "title": "Munnar tea country",
+     "drive": "",
+     "lines": [
+      "Morning: tea museum and a walk between the tea rows.",
+      "Afternoon: Mattupetty Dam, Echo Point and Eravikulam National Park when it is open.",
+      "Overnight: Munnar. Meals: breakfast and dinner."
+     ]
+    },
+    {
+     "title": "Munnar to Thekkady",
+     "drive": "About 90 km, 3 hours",
+     "lines": [
+      "Morning: drive through cardamom hills.",
+      "Afternoon: spice garden walk and a Kathakali show, tickets at extra cost.",
+      "Overnight: Thekkady. Meals: breakfast and dinner."
+     ]
+    },
+    {
+     "title": "Thekkady to Alleppey houseboat",
+     "drive": "About 140 km, 4 hours",
+     "lines": [
+      "Board your private houseboat at noon.",
+      "Afternoon: cruise past villages and paddy fields.",
+      "Overnight: on the houseboat. Meals: all meals on board."
+     ]
+    },
+    {
+     "title": "Alleppey to {{DROP}}",
+     "drive": "About 85 km, 2 hours",
+     "lines": [
+      "Breakfast on board and check-out at 9 AM.",
+      "Drive to {{DROP}}. The tour ends here."
+     ]
+    }
+   ],
+   "hotels": [
+    {
+     "town": "Munnar",
+     "nights": 2,
+     "options": {
+      "3 Star": "Green Ridge / Similar",
+      "4 Star": "Tea Valley Resort / Similar"
+     }
+    },
+    {
+     "town": "Thekkady",
+     "nights": 1,
+     "options": {
+      "3 Star": "Jungle Park / Similar",
+      "4 Star": "Elephant Court / Similar"
+     }
+    },
+    {
+     "town": "Alleppey",
+     "nights": 1,
+     "options": {
+      "3 Star": "Deluxe houseboat",
+      "4 Star": "Premium houseboat"
+     }
+    }
+   ],
+   "included": [
+    "Stay on twin sharing for 4 nights, one on a private houseboat.",
+    "Breakfast and dinner, and all meals on the houseboat.",
+    "Private air-conditioned car with driver.",
+    "Tolls, parking and driver allowance."
+   ],
+   "excluded": [
+    "GST, unless the quote says it is included.",
+    "Flights or trains, unless listed above.",
+    "Lunch, drinks and anything not listed as included.",
+    "Tips, laundry and personal spending.",
+    "Costs caused by weather, strikes, road closures or illness."
+   ],
+   "notes": [
+    "Hotels, vehicle and price are held only after the advance is received.",
+    "Please carry the same ID you gave us for the booking.",
+    "Check-in is usually from 2 PM and check-out by 11 AM.",
+    "The order of sightseeing can change with weather and road conditions."
+   ]
+  }
+ },
+ {
+  "name": "Dubai and Maldives luxe",
+  "kind": "master",
+  "destination": "Dubai + Maldives",
+  "nights": 9,
+  "hotel_category": "5 Star",
+  "design": "brochure",
+  "content": {
+   "title": "City lights, then the sea",
+   "route": "Dubai and the Maldives",
+   "days": [
+    {
+     "title": "Arrive at {{PICKUP}}",
+     "drive": "",
+     "lines": [
+      "Private transfer to your hotel on the Palm.",
+      "Evening: free at Aquaventure or the beach.",
+      "Overnight: Dubai. Meals: none."
+     ]
+    },
+    {
+     "title": "Old and new Dubai",
+     "drive": "",
+     "lines": [
+      "Morning: Al Fahidi, the creek and the spice souk.",
+      "Evening: Burj Khalifa, level 124, at sunset.",
+      "Overnight: Dubai. Meals: breakfast."
+     ]
+    },
+    {
+     "title": "Desert safari",
+     "drive": "6 hours",
+     "lines": [
+      "Afternoon: dune drive, camel ride and dinner in the camp.",
+      "Overnight: Dubai. Meals: breakfast and dinner."
+     ]
+    },
+    {
+     "title": "Free day in Dubai",
+     "drive": "",
+     "lines": [
+      "Shopping, a yacht hour or the beach. Tell us and we will book it.",
+      "Overnight: Dubai. Meals: breakfast."
+     ]
+    },
+    {
+     "title": "Fly to the Maldives",
+     "drive": "4 hours by air",
+     "lines": [
+      "Transfer to the airport and fly to Male.",
+      "Seaplane to your island and check in at the overwater villa.",
+      "Overnight: Baa Atoll. Meals: breakfast and dinner."
+     ]
+    },
+    {
+     "title": "Island day",
+     "drive": "",
+     "lines": [
+      "House reef snorkelling from your own steps.",
+      "Overnight: Baa Atoll. Meals: breakfast and dinner."
+     ]
+    },
+    {
+     "title": "Hanifaru Bay",
+     "drive": "Half day",
+     "lines": [
+      "Manta ray snorkelling from May to November, a dolphin cruise in other months.",
+      "Overnight: Baa Atoll. Meals: breakfast and dinner."
+     ]
+    },
+    {
+     "title": "A day for nothing",
+     "drive": "",
+     "lines": [
+      "Spa, sandbank picnic or a book in the hammock.",
+      "Overnight: Baa Atoll. Meals: breakfast and dinner."
+     ]
+    },
+    {
+     "title": "Last island day",
+     "drive": "",
+     "lines": [
+      "Evening: private beach dinner, included.",
+      "Overnight: Baa Atoll. Meals: breakfast and dinner."
+     ]
+    },
+    {
+     "title": "Seaplane to {{DROP}}",
+     "drive": "",
+     "lines": [
+      "Seaplane to Male and transfer to {{DROP}}.",
+      "The tour ends here."
+     ]
+    }
+   ],
+   "hotels": [
+    {
+     "town": "Dubai",
+     "nights": 4,
+     "options": {
+      "4 Star": "Marina area, 4 star",
+      "5 Star": "Atlantis The Palm or similar"
+     }
+    },
+    {
+     "town": "Baa Atoll",
+     "nights": 5,
+     "options": {
+      "4 Star": "Beach villa, 4 star",
+      "5 Star": "Overwater villa, 5 star"
+     }
+    }
+   ],
+   "included": [
+    "Stay for 9 nights on the meals listed.",
+    "Dubai to Male flights with 30 kg baggage.",
+    "Seaplane transfers both ways.",
+    "Desert safari and Burj Khalifa tickets.",
+    "One private beach dinner."
+   ],
+   "excluded": [
+    "GST, unless the quote says it is included.",
+    "Flights or trains, unless listed above.",
+    "Lunch, drinks and anything not listed as included.",
+    "Tips, laundry and personal spending.",
+    "Costs caused by weather, strikes, road closures or illness."
+   ],
+   "notes": [
+    "A UAE visa is needed before travel. Maldives gives a free visa on arrival.",
+    "Passports must be valid for six months after your travel date.",
+    "Seaplanes fly only in daylight."
+   ]
+  }
+ },
+ {
+  "name": "Master itinerary plan",
+  "kind": "master",
+  "destination": "Bhutan",
+  "nights": 5,
+  "hotel_category": "3 Star",
+  "design": "journal",
+  "content": {
+   "title": "Master plan",
+   "route": "Phuentsholing, Thimphu, Punakha and Paro",
+   "days": [
+    {
+     "title": "{{PICKUP}} to Phuentsholing",
+     "drive": "Drive: approx. 170–175 km | 5–6 hours",
+     "lines": [
+      "Morning: Arrive at {{PICKUP}}. Meet your driver and start the road journey toward the Indo-Bhutan border town of Jaigaon.",
+      "En route: Drive through the Dooars region — tea gardens, forests, and small Bengal and Assam towns.",
+      "Lunch: Stop for lunch on the way (own account).",
+      "Border crossing: On reaching Jaigaon (Indo – Bhutan Border) you will be accompanied by our team member and walk across into Phuentsholing (Bhutan) through the Pedestrian Terminal.",
+      "Evening: Check into your hotel in Phuentsholing.",
+      "Overnight: Phuentsholing. | Meals: Dinner at Hotel.",
+      "Tip: Keep your Passport/ Voter ID handy for Entry. This border town buzzes with cross-border trade — it's your gentle introduction from Indian chaos to Bhutanese calm."
+     ]
+    },
+    {
+     "title": "Phuentsholing to Thimphu",
+     "drive": "Drive: approx. 170–175 km | 5–6 hours",
+     "lines": [
+      "Morning: After breakfast, check-out from the hotel. Here you will be received by your tour guide and driver at the hotel, then you will proceed to Immigration office.",
+      "Permit: Complete Permit formalities at the Department of Immigration office (carry the required documents your agent has mentioned).",
+      "Depart for Thimphu after permit. The drive winds through the foothills along the Toorsa River, passing through Gedu, Chukha, and Chuzom (the confluence point of the Thimphu and Paro rivers).",
+      "En route stop: Eight Dharma Kaya Stupas – Take a short stop at this religious site located in Gedu.",
+      "Lunch: At Gedu/ Wangkha (own account).",
+      "Optional stop: Kharbandi Monastery (near Phuentsholing) if not covered earlier, or a coffee break at Gedu.",
+      "Arrival in Thimphu by afternoon. Check into your hotel.",
+      "Evening: Leisure stroll at evening.",
+      "Overnight: Thimphu. | Meals: Dinner at Hotel."
+     ]
+    },
+    {
+     "title": "Thimphu to Punakha Day Excursion",
+     "drive": "Drive: approx. 75 km | 2.5–3 hrs each way",
+     "lines": [
+      "Dochula Pass: Early morning drive to Punakha over Dochula Pass (3,100m) — stop for views of the Himalayan range and the 108 chortens (Druk Wangyal Chortens).",
+      "Punakha Dzong — most beautiful fortress in Bhutan, at the confluence of Pho Chhu and Mo Chhu rivers.",
+      "Punakha Suspension Bridge: Walk across the suspension bridge over Pho Chhu River.",
+      "Optional: Short hike to Chimi Lhakhang (Fertility Temple), a pleasant walk through rice fields.",
+      "Lunch: At Punakha (own account).",
+      "Drive back to Thimphu by evening.",
+      "Overnight: Thimphu. | Meals: Breakfast & Dinner at Hotel."
+     ]
+    },
+    {
+     "title": "Thimphu Sightseeing to Paro",
+     "drive": "",
+     "lines": [
+      "Thimphu Sightseeing (half day):",
+      "Buddha Dordenma Statue: giant Buddha statue overlooking the Thimphu valley from Kuenselphodrang hill — offering panoramic views.",
+      "National Memorial Chorten: a stupa built in memory of the Third King, a hub of daily prayer and devotion for locals.",
+      "Motithang Takin Preserve (Mini Zoo) – Bhutan's national animal",
+      "Simply Bhutan – living museum of Bhutan.",
+      "Handicraft Bazaar – handicrafts, weaving, cultural displays.",
+      "Lunch: at Thimphu (own account).",
+      "Afternoon: Drive to Paro via Chuzom confluence.",
+      "Visit Paro Rinpung Dzong (\"fortress on a heap of jewels\") and Nya Meh Zam Bridge (the adjoining traditional cantilever bridge.",
+      "Evening: Explore Paro town, local shops/cafes.",
+      "Overnight: Paro. | Meals: Breakfast & Dinner at Hotel."
+     ]
+    },
+    {
+     "title": "Paro to Taktsang (Tiger's Nest) Hike",
+     "drive": "",
+     "lines": [
+      "Taktsang Monastery (Tiger's Nest): Early breakfast, then drive to the base point for the hike to Bhutan's most iconic monastery, perched on a cliff at approx. 3,120m. Round trip hike: approx. 5–6 hours (can be done on foot or partly on horseback/mule up to the cafeteria point).",
+      "Lunch: At the cafeteria viewpoint (on the way down) or back in Paro town, depending on timing (own account).",
+      "Afternoon (if time permits/ if energy allows): Visit other Paro attractions —",
+      "Ta Dzong (National Museum) – housed in a former watchtower, showcasing Bhutanese art, history, and culture.",
+      "Or simply relax — a hot stone bath in Paro is a wonderful way to soothe hiking muscles (can be arranged at farmhouses).",
+      "Evening: At leisure in Paro town.",
+      "Tips for the hike: Wear sturdy shoes, carry water and light snacks, dress in layers, and carry cash for the cafeteria/tea stops. Start early — mornings tend to be clearer for photos.",
+      "Overnight: Paro. | Meals: Breakfast & Dinner at Hotel."
+     ]
+    },
+    {
+     "title": "Paro to Phuentsholing to {{DROP}} (Departure)",
+     "drive": "",
+     "lines": [
+      "Morning: Early breakfast and check-out from the hotel.",
+      "Depart for Phuentsholing, retracing the scenic route via Chuzom, Chukha, and Gedu.",
+      "Lunch: Stop for lunch en route at Wangkha or Jaigaon (own account).",
+      "Exit: Arrive Phuentsholing by afternoon; complete the exit at the Pedestrian Terminal and drop-off at Jaigaon Indo-Bhutan border at the onward transport point. Then depart for {{DROP}}.",
+      "Tour concludes."
+     ]
+    }
+   ],
+   "hotels": [
+    {
+     "town": "Phuentsholing",
+     "nights": 1,
+     "options": {
+      "3 Star": "Alem Resort / Gaki / Amo chhu / Similar",
+      "3 Star Premium": "Khamsum / Alem Resort / Palm / Similar"
+     }
+    },
+    {
+     "town": "Thimphu",
+     "nights": 2,
+     "options": {
+      "3 Star": "Depsi Resort / Gochukha / Park / Similar",
+      "3 Star Premium": "View By Tara Pendayling / Migmar / Samye / Similar"
+     }
+    },
+    {
+     "town": "Paro",
+     "nights": 2,
+     "options": {
+      "3 Star": "Tshenden Peace Villa / Galing Resort / Pema Yansgel / Similar",
+      "3 Star Premium": "Udumwara Resort / Gawaling / Shomo Chuki Resort"
+     }
+    }
+   ],
+   "included": [
+    "Accommodation on twin/double sharing basis.",
+    "MAP meal plan at hotels, subject to hotel set-menu policy.",
+    "Private vehicle for transfers and sightseeing as per itinerary.",
+    "{{PICKUP}} pickup and {{DROP}} drop, as confirmed.",
+    "English/Hindi-speaking licensed Bhutanese guide.",
+    "Driver allowances, tolls, parking and permit assistance.",
+    "Applicable Sustainable Development Fee as confirmed in the final quotation."
+   ],
+   "excluded": [
+    "GST, airfare/train fare, monument entry fees and travel insurance.",
+    "Lunch or meals not specifically mentioned.",
+    "Personal expenses, tips, hot-stone bath and optional horse/mule charges.",
+    "Costs caused by delays, cancellations, weather or other circumstances beyond our control."
+   ],
+   "notes": [
+    "This is a provisional itinerary; hotels, vehicle and final pricing remain subject to availability and confirmation.",
+    "Guests must carry valid travel documents. Child documentation depends on age and nationality.",
+    "Customer-requested changes may affect route, hotel availability and final package price."
+   ]
+  },
+  "is_admin_only": true
+ }
+]

@@ -1,0 +1,15 @@
+// TravelSetu in the browser, without installing anything: GitHub Codespaces reads this file.
+// VS Code can use it too, with Docker: "Reopen in Container".
+{
+    "name": "TravelSetu",
+    "build": { "dockerfile": "Dockerfile" },
+    "remoteUser": "vscode",
+
+    "onCreateCommand": "bash .devcontainer/install.sh",
+    // Not earlier: the editor opens a browser tab only for a port that starts while it is watching.
+    "postAttachCommand": "bash .devcontainer/start.sh",
+
+    "forwardPorts": [8000],
+    "portsAttributes": { "8000": { "label": "TravelSetu", "onAutoForward": "openBrowserOnce" } },
+    "otherPortsAttributes": { "onAutoForward": "ignore" }
+}

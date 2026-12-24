@@ -1,0 +1,6 @@
+# Only the front end is formatted by Prettier. PHP is formatted by Pint.
+/*
+!/resources
+/resources/*
+!/resources/js
+!/resources/css
