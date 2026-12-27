@@ -65,7 +65,7 @@ class AppServiceProvider extends ServiceProvider
     /**
      * A job runs for the agency that dispatched it. The id travels in the
      * payload and is set before the job is unserialized, so models inside the
-     * job can be loaded under row-level security.
+     * job can be loaded through the correct agency views.
      */
     private function keepTenantOnQueuedJobs(): void
     {
@@ -73,7 +73,7 @@ class AppServiceProvider extends ServiceProvider
 
         Event::listen(ConnectionEstablished::class, function (ConnectionEstablished $event) use ($context) {
             // Always, so a kept-open connection never starts with the last request's agency.
-            if (in_array($event->connection->getDriverName(), ['pgsql', 'mysql'], true)) {
+            if (in_array($event->connection->getDriverName(), ['mysql', 'mariadb'], true)) {
                 $context->apply();
             }
         });

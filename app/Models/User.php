@@ -22,7 +22,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * Someone who signs in. Team members belong to one agency. Platform admins
  * have no agency.
  *
- * The users table has no row-level security because sign-in looks people up
+ * The users table has no tenant view because sign-in looks people up
  * by email before an agency is known. BelongsToAgency still limits every
  * query to the current agency once one is set.
  */

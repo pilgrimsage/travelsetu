@@ -4,7 +4,7 @@ namespace App\Services\Platform;
 
 use App\Models\Agency;
 use App\Models\User;
-use App\Support\Tenancy\Rls;
+use App\Support\Tenancy\MySqlTenancy;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Cache;
 
@@ -15,6 +15,11 @@ use Illuminate\Support\Facades\Cache;
  */
 class HealthCheck
 {
+    protected function agenciesAreIsolated(): bool
+    {
+        return MySqlTenancy::unprotected() === [] && ! MySqlTenancy::roleBypasses();
+    }
+
     /** Timed work runs every five minutes, so after this long something is wrong. */
     private const LATE_AFTER_MINUTES = 15;
 
@@ -54,13 +59,12 @@ class HealthCheck
     {
         $razorpay = config('travelsetu.billing.razorpay');
         $seller = config('travelsetu.billing.seller');
-        $open = Rls::unprotected();
         $stopped = $this->stopped();
 
         return [
             $this->must(app()->isProduction() && ! config('app.debug'), 'The app runs in production mode.', 'Set APP_ENV=production and APP_DEBUG=false.'),
             $this->must(str_starts_with((string) config('app.url'), 'https://') && config('session.secure'), 'The site uses https.', 'Set APP_URL to the https address and SESSION_SECURE_COOKIE=true.'),
-            $this->must($open === [] && ! Rls::roleBypasses(), 'The database keeps agencies apart.', 'The database does not keep agencies apart. Run tenancy:check to see why.'),
+            $this->must($this->agenciesAreIsolated(), 'The database keeps agencies apart.', 'The database does not keep agencies apart. Run tenancy:check to see why.'),
             $this->must($stopped === [], 'The scheduler and the queue worker are running.', $stopped[0] ?? ''),
             $this->must(config('queue.default') !== 'sync', 'Jobs run in the background.', 'Set QUEUE_CONNECTION to database or redis.'),
             $this->must(! in_array(config('mail.default'), ['log', 'array'], true) && ! str_ends_with((string) config('mail.from.address'), '@example.com'), 'Emails leave the server.', 'Invitations and password resets are not sent. Fill in the MAIL_ settings.'),

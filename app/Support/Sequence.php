@@ -15,24 +15,13 @@ final class Sequence
     {
         $agencyId = app(TenantContext::class)->agencyOrFail()->id;
 
-        if (DB::getDriverName() === 'mysql') {
-            return DB::transaction(function () use ($agencyId, $key, $period, $startAt) {
-                DB::statement('insert into number_sequences (agency_id, `key`, period, value) values (?, ?, ?, ?)
-                    on duplicate key update value = value + 1', [$agencyId, $key, $period, $startAt]);
+        return DB::transaction(function () use ($agencyId, $key, $period, $startAt) {
+            DB::statement('insert into number_sequences (agency_id, `key`, period, value) values (?, ?, ?, ?)
+                on duplicate key update value = value + 1', [$agencyId, $key, $period, $startAt]);
 
-                return (int) DB::table('number_sequences')->where('agency_id', $agencyId)
-                    ->where(compact('key', 'period'))->lockForUpdate()->value('value');
-            });
-        }
-
-        $row = DB::selectOne(
-            'insert into number_sequences (agency_id, key, period, value) values (?, ?, ?, ?)
-             on conflict (agency_id, key, period) do update set value = number_sequences.value + 1
-             returning value',
-            [$agencyId, $key, $period, $startAt],
-        );
-
-        return (int) $row->value;
+            return (int) DB::table('number_sequences')->where('agency_id', $agencyId)
+                ->where(compact('key', 'period'))->lockForUpdate()->value('value');
+        });
     }
 
     /** DASU-2026-0008 style reference, counted per year. */

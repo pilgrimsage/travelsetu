@@ -1,6 +1,5 @@
 <?php
 
-use App\Support\Tenancy\Rls;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
@@ -23,7 +22,7 @@ return new class extends Migration
             $table->string('note', 500)->nullable()->comment('What the platform says about it, such as why an ad was refused');
             $table->decimal('budget_daily', 14, 2)->nullable();
             $table->decimal('budget_total', 14, 2)->nullable();
-            $table->jsonb('parts')->default(new Expression("('{}')"))->comment('Ids of what belongs to it there: budget, ad set, ads, form');
+            $table->json('parts')->default(new Expression("('{}')"))->comment('Ids of what belongs to it there: budget, ad set, ads, form');
             $table->boolean('is_practice')->default(false)->comment('Made in practice mode, so nothing runs anywhere');
             $table->timestamp('seen_at')->nullable()->comment('When the platform last told us about it');
             $table->timestamps();
@@ -44,7 +43,7 @@ return new class extends Migration
             $table->string('note', 500)->nullable()->comment('What went wrong, in words');
             $table->unsignedInteger('people')->default(0)->comment('How many were in the list sent last');
             $table->string('fingerprint', 64)->nullable()->comment('Of the list sent last. The same list is not sent twice');
-            $table->jsonb('pending')->nullable()->comment('What is still to do once the platform has read the list');
+            $table->json('pending')->nullable()->comment('What is still to do once the platform has read the list');
             $table->boolean('is_practice')->default(false);
             $table->timestamp('sent_at')->nullable();
             $table->timestamps();
@@ -60,20 +59,17 @@ return new class extends Migration
         Schema::table('campaign_stats', function (Blueprint $table) {
             $table->foreignId('platform_campaign_id')->nullable()->comment('Empty for a day that was typed in by hand')->constrained()->cascadeOnDelete();
             $table->unsignedInteger('leads')->default(0)->comment('Leads as the platform counts them. Reports count our own leads');
-            if (DB::getDriverName() === 'mysql') {
-                $table->index('campaign_id');
-            }
+            $table->index('campaign_id');
             $table->dropUnique(['campaign_id', 'date']);
-            if (DB::getDriverName() !== 'mysql') {
-                $table->unique(['campaign_id', 'date', 'platform_campaign_id'])->nullsNotDistinct();
-            }
         });
-        if (DB::getDriverName() === 'mysql') {
+        if (DB::connection()->isMaria()) {
+            DB::statement('alter table campaign_stats add column platform_key bigint unsigned generated always as (coalesce(platform_campaign_id, 0)) virtual, add unique index campaign_stats_day_unique (campaign_id, date, platform_key)');
+        } else {
             DB::statement('create unique index campaign_stats_day_unique on campaign_stats (campaign_id, date, (coalesce(platform_campaign_id, 0)))');
         }
 
         Schema::table('leads', function (Blueprint $table) {
-            $table->jsonb('ad_trace')->nullable()->comment('The ad behind it: platform, lead id, ad id, form id, click id, and when the booking was reported back');
+            $table->json('ad_trace')->nullable()->comment('The ad behind it: platform, lead id, ad id, form id, click id, and when the booking was reported back');
         });
 
         Schema::table('automations', function (Blueprint $table) {
@@ -86,7 +82,6 @@ return new class extends Migration
             $table->foreignId('campaign_id')->nullable()->comment('Set when a rule asks a person to look at an ad')->constrained()->cascadeOnDelete();
         });
 
-        Rls::protect('platform_campaigns', 'ad_audiences');
     }
 
     public function down(): void
@@ -98,10 +93,9 @@ return new class extends Migration
         });
         Schema::table('leads', fn (Blueprint $table) => $table->dropColumn('ad_trace'));
         Schema::table('campaign_stats', function (Blueprint $table) {
-            if (DB::getDriverName() === 'mysql') {
-                $table->dropUnique('campaign_stats_day_unique');
-            } else {
-                $table->dropUnique(['campaign_id', 'date', 'platform_campaign_id']);
+            $table->dropUnique('campaign_stats_day_unique');
+            if (DB::connection()->isMaria()) {
+                $table->dropColumn('platform_key');
             }
             $table->dropConstrainedForeignId('platform_campaign_id');
             $table->dropColumn('leads');

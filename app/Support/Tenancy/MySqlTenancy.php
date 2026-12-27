@@ -61,10 +61,21 @@ final class MySqlTenancy
         DB::unprepared('drop function if exists travelsetu_agency');
     }
 
+    public static function roleBypasses(): bool
+    {
+        // A runtime login must have no privileges on the underlying tenant tables.
+        return self::tables() !== [];
+    }
+
     public static function unprotected(): array
     {
+        // MariaDB hides IS_UPDATABLE from logins without base-table privileges.
+        // Require a mergeable view in that case and still reject an explicit NO.
+        $updatable = DB::connection()->isMaria()
+            ? "(is_updatable = 'YES' or (is_updatable = '' and algorithm = 'MERGE'))"
+            : "is_updatable = 'YES'";
         $views = array_column(DB::select("select table_name as name from information_schema.views
-            where table_schema = database() and check_option = 'CASCADED' and is_updatable = 'YES'
+            where table_schema = database() and check_option = 'CASCADED' and {$updatable}
             and security_type = 'DEFINER' and view_definition like '%travelsetu_agency%'
             and locate(concat('ts_data_', table_name), view_definition) > 0"), 'name');
 

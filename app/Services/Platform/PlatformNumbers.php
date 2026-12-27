@@ -4,7 +4,6 @@ namespace App\Services\Platform;
 
 use App\Models\Agency;
 use App\Models\SubscriptionInvoice;
-use App\Support\Sql;
 use App\Support\Tenancy\TenantContext;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Query\Builder;
@@ -85,7 +84,7 @@ class PlatformNumbers
 
     private function signups(): array
     {
-        $rows = Agency::query()->withTrashed()->where('created_at', '>=', now()->startOfMonth()->subMonths(5))->toBase()->selectRaw(Sql::choose("date_format(created_at, '%Y-%m')", "to_char(created_at, 'YYYY-MM')").' as month, count(*) as n')->groupByRaw('1')->pluck('n', 'month');
+        $rows = Agency::query()->withTrashed()->where('created_at', '>=', now()->startOfMonth()->subMonths(5))->toBase()->selectRaw("date_format(created_at, '%Y-%m')".' as month, count(*) as n')->groupByRaw('1')->pluck('n', 'month');
 
         return array_map(function (int $i) use ($rows) {
             $month = now()->startOfMonth()->subMonths(5 - $i);

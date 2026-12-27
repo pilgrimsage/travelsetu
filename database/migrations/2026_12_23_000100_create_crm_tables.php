@@ -1,6 +1,5 @@
 <?php
 
-use App\Support\Tenancy\Rls;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
@@ -29,8 +28,8 @@ return new class extends Migration
             $table->date('born_on')->nullable();
             $table->date('married_on')->nullable();
             $table->string('source')->nullable();
-            $table->jsonb('labels')->default(new Expression("('[]')"))->comment('Such as repeat_audience, used for ad audiences');
-            $table->jsonb('preferences')->default(new Expression("('{}')"))->comment('What the traveller likes, such as seat and meals');
+            $table->json('labels')->default(new Expression("('[]')"))->comment('Such as repeat_audience, used for ad audiences');
+            $table->json('preferences')->default(new Expression("('{}')"))->comment('What the traveller likes, such as seat and meals');
             $table->text('notes')->nullable();
             $table->foreignId('referred_by_id')->nullable()->constrained('customers')->nullOnDelete();
             $table->timestamp('marketing_paused_at')->nullable();
@@ -50,9 +49,9 @@ return new class extends Migration
             $table->string('name');
             $table->string('type', 60)->nullable();
             $table->string('status', 20)->default('draft')->comment('draft, active, paused, completed');
-            $table->jsonb('audience')->default(new Expression("('{}')"))->comment('Age, places, languages and interests');
-            $table->jsonb('channels')->default(new Expression("('[]')"))->comment('Where the ad runs');
-            $table->jsonb('creative')->default(new Expression("('{}')"))->comment('Headline, text, button and first message');
+            $table->json('audience')->default(new Expression("('{}')"))->comment('Age, places, languages and interests');
+            $table->json('channels')->default(new Expression("('[]')"))->comment('Where the ad runs');
+            $table->json('creative')->default(new Expression("('{}')"))->comment('Headline, text, button and first message');
             $table->decimal('budget_daily', 14, 2)->nullable();
             $table->decimal('budget_total', 14, 2)->nullable();
             $table->date('starts_on')->nullable();
@@ -135,9 +134,9 @@ return new class extends Migration
             $table->boolean('needs_human')->default(false);
             $table->string('needs_human_reason')->nullable();
             $table->text('notes')->nullable();
-            $table->jsonb('labels')->default(new Expression("('[]')"))->comment('Keys of LeadDesk::LABELS');
-            $table->jsonb('automation')->default(new Expression("('{}')"))->comment('What is switched off for this lead');
-            $table->jsonb('gates')->default(new Expression("('{}')"))->comment('Steps done once, such as offering a call');
+            $table->json('labels')->default(new Expression("('[]')"))->comment('Keys of LeadDesk::LABELS');
+            $table->json('automation')->default(new Expression("('{}')"))->comment('What is switched off for this lead');
+            $table->json('gates')->default(new Expression("('{}')"))->comment('Steps done once, such as offering a call');
             $table->timestamps();
             $table->softDeletes();
 
@@ -160,7 +159,7 @@ return new class extends Migration
             $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
             $table->string('stage', 40)->nullable();
             $table->string('reason', 500);
-            $table->jsonb('handover')->default(new Expression("('{}')"))->comment('Summary and next step for the person who takes over');
+            $table->json('handover')->default(new Expression("('{}')"))->comment('Summary and next step for the person who takes over');
             $table->timestamps();
         });
 
@@ -169,8 +168,8 @@ return new class extends Migration
             $table->id();
             $table->agency();
             $table->foreignId('lead_id')->unique()->constrained()->cascadeOnDelete();
-            $table->jsonb('lanes')->comment('The steps in the four lanes of the sales funnel, with what is done');
-            $table->jsonb('rules')->default(new Expression("('[]')"))->comment('Things to do or avoid with this person');
+            $table->json('lanes')->comment('The steps in the four lanes of the sales funnel, with what is done');
+            $table->json('rules')->default(new Expression("('[]')"))->comment('Things to do or avoid with this person');
             $table->time('busy_from')->nullable()->comment('No calls between these times');
             $table->time('busy_to')->nullable();
             $table->timestamps();
@@ -200,34 +199,20 @@ return new class extends Migration
             $table->boolean('is_agreed')->default(false);
             $table->timestamp('locked_at')->nullable();
             $table->foreignId('locked_by')->nullable()->constrained('users')->nullOnDelete();
-            $table->jsonb('meta')->default(new Expression("('{}')"))->comment('Extra data, such as an amount');
+            $table->json('meta')->default(new Expression("('{}')"))->comment('Extra data, such as an amount');
             $table->timestamp('happened_at');
             $table->timestamps();
             $table->index(['lead_id', 'happened_at']);
         });
 
         // A locked event is evidence. The database itself refuses to change it.
-        if (DB::getDriverName() === 'mysql') {
-            foreach (['update', 'delete'] as $action) {
-                DB::unprepared("create trigger lead_events_locked_{$action} before {$action} on lead_events
-                    for each row begin
-                    if old.locked_at is not null and coalesce(@ts_system, 0) <> 1 then
-                        signal sqlstate '45000' set message_text = 'This timeline entry is locked as proof and cannot be changed.';
-                    end if;
-                    end");
-            }
-        } else {
-            DB::unprepared(<<<'SQL'
-            create or replace function protect_locked_event() returns trigger language plpgsql as $$
-            begin
-                if old.locked_at is not null and coalesce(current_setting('app.bypass_rls', true), 'off') <> 'on' then
-                    raise exception 'This timeline entry is locked as proof and cannot be changed.';
+        foreach (['update', 'delete'] as $action) {
+            DB::unprepared("create trigger lead_events_locked_{$action} before {$action} on lead_events
+                for each row begin
+                if old.locked_at is not null and coalesce(@ts_system, 0) <> 1 then
+                    signal sqlstate '45000' set message_text = 'This timeline entry is locked as proof and cannot be changed.';
                 end if;
-                return case when tg_op = 'DELETE' then old else new end;
-            end $$;
-            create trigger lead_events_locked before update or delete on lead_events
-                for each row execute function protect_locked_event();
-        SQL);
+                end");
         }
 
         Schema::create('conversations', function (Blueprint $table) {
@@ -249,7 +234,7 @@ return new class extends Migration
             $table->string('last_message_preview', 255)->nullable();
             $table->timestamp('last_message_at')->nullable();
             $table->timestamp('last_inbound_at')->nullable();
-            $table->jsonb('summary')->nullable()->comment('AI summary: mood, intent, objection and next step');
+            $table->json('summary')->nullable()->comment('AI summary: mood, intent, objection and next step');
             $table->timestamp('summarised_at')->nullable();
             $table->timestamps();
             $table->unique(['agency_id', 'channel', 'external_id']);
@@ -267,12 +252,12 @@ return new class extends Migration
             $table->string('type', 20)->default('text')->comment('text, email, voice, file, template');
             $table->string('subject')->nullable();
             $table->text('body')->nullable();
-            $table->jsonb('attachments')->default(new Expression("('[]')"))->comment('Name, type, size and path of each file');
+            $table->json('attachments')->default(new Expression("('[]')"))->comment('Name, type, size and path of each file');
             $table->string('status', 12)->default('sent')->comment('draft, queued, sent, delivered, read, failed, received');
             $table->string('error', 500)->nullable();
             $table->string('provider', 20)->nullable();
             $table->string('provider_message_id', 191)->nullable()->comment('Id of the message at the other service');
-            $table->jsonb('meta')->default(new Expression("('{}')"))->comment('Template, whole email text and the like');
+            $table->json('meta')->default(new Expression("('{}')"))->comment('Template, whole email text and the like');
             $table->timestamp('sent_at')->nullable();
             $table->timestamp('delivered_at')->nullable();
             $table->timestamp('read_at')->nullable();
@@ -331,7 +316,7 @@ return new class extends Migration
             $table->boolean('by_ai')->default(false);
             $table->string('meeting_link', 500)->nullable();
             $table->text('note')->nullable();
-            $table->jsonb('reminders')->default(new Expression("('[]')"))->comment('Hours before the start for which a reminder went out');
+            $table->json('reminders')->default(new Expression("('[]')"))->comment('Hours before the start for which a reminder went out');
             $table->string('token', 48)->unique()->comment('Key of the page where the traveller moves or cancels it');
             $table->timestamps();
             $table->index(['agency_id', 'starts_at']);
@@ -360,13 +345,13 @@ return new class extends Migration
             $table->string('next_step', 500)->nullable();
             $table->timestamp('next_step_at')->nullable();
             $table->unsignedSmallInteger('accuracy')->nullable();
-            $table->jsonb('collected')->default(new Expression("('[]')"))->comment('Facts the caller got');
-            $table->jsonb('missing')->default(new Expression("('[]')"))->comment('Facts still to ask for');
+            $table->json('collected')->default(new Expression("('[]')"))->comment('Facts the caller got');
+            $table->json('missing')->default(new Expression("('[]')"))->comment('Facts still to ask for');
             $table->text('brief')->nullable();
             $table->string('promise', 500)->nullable();
             $table->timestamp('promise_kept_at')->nullable();
-            $table->jsonb('highlights')->default(new Expression("('[]')"))->comment('Moments worth hearing, with the second they start');
-            $table->jsonb('transcript')->default(new Expression("('[]')"))->comment('Who said what');
+            $table->json('highlights')->default(new Expression("('[]')"))->comment('Moments worth hearing, with the second they start');
+            $table->json('transcript')->default(new Expression("('[]')"))->comment('Who said what');
             $table->boolean('consent_given')->nullable();
             $table->string('recording_path')->nullable();
             $table->string('provider', 20)->default('manual')->comment('manual, sandbox, or a voice provider');
@@ -393,10 +378,6 @@ return new class extends Migration
             $table->index(['agency_id', 'starts_at']);
         });
 
-        Rls::protect(
-            'customers', 'campaigns', 'campaign_stats', 'leads', 'lead_transfers', 'lead_plans', 'notes', 'lead_events',
-            'conversations', 'messages', 'follow_ups', 'tasks', 'appointments', 'calls', 'calendar_events',
-        );
     }
 
     public function down(): void
@@ -407,8 +388,6 @@ return new class extends Migration
         ] as $table) {
             Schema::dropIfExists($table);
         }
-        if (DB::getDriverName() === 'pgsql') {
-            DB::unprepared('drop function if exists protect_locked_event()');
-        }
+
     }
 };

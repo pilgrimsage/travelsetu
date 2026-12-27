@@ -11,7 +11,6 @@ use App\Models\Outreach;
 use App\Models\User;
 use App\Services\Customers\CustomerBook;
 use App\Services\Messaging\Outbox;
-use App\Support\Sql;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
@@ -204,7 +203,7 @@ class AfterSales
         $query->whereNull('next_trip_on')
             ->whereNotExists(fn ($q) => $q->from('leads')->whereColumn('leads.customer_id', 'customers.id')->whereNull('leads.deleted_at')
                 ->whereIn('leads.status', LeadStatus::openValues())->where('leads.updated_at', '>', now()->subDays(30)))
-            ->whereRaw("(select count(*) from outreach o left join aftersales_rules r on r.id = o.aftersales_rule_id where o.customer_id = customers.id and o.status = 'sent' and o.sent_at > ? and (r.id is null or ".Sql::choose("json_unquote(json_extract(r.trigger, '$.kind'))", "r.trigger->>'kind'")." in ('quiet', 'date'))) < ?", [now()->subDays(30), $limit]);
+            ->whereRaw("(select count(*) from outreach o left join aftersales_rules r on r.id = o.aftersales_rule_id where o.customer_id = customers.id and o.status = 'sent' and o.sent_at > ? and (r.id is null or json_unquote(json_extract(r.trigger, '$.kind')) in ('quiet', 'date'))) < ?", [now()->subDays(30), $limit]);
     }
 
     private function onDay(Builder $query, ?string $occasion): Builder

@@ -1,10 +1,10 @@
 # Rules for changing this code
 
-TravelSetu is one Laravel 13 app with Inertia 3, Vue 3 (plain JavaScript, `<script setup>`), Tailwind 4 and PostgreSQL. The whole story is in [docs/developer-guide.md](docs/developer-guide.md).
+TravelSetu is one Laravel 13 app with Inertia 3, Vue 3 (plain JavaScript, `<script setup>`), Tailwind 4 and MySQL. The whole story is in [docs/developer-guide.md](docs/developer-guide.md).
 
 ## Agencies stay apart
 
-- Every table of an agency has `$table->agency()` in its migration, `Rls::protect('table')` after it, and a model that extends `TenantModel`. Run `php artisan tenancy:check` after a migration.
+- Every table of an agency has `$table->agency()` in its migration, a checked view registered in `MySqlTenancy::REQUIRED_VIEWS`, and a model that extends `TenantModel`. Run `php artisan tenancy:check` with the restricted runtime login after a migration.
 - `users` has no lock in the database. Check a user id from a form with `Rule::exists('users', 'id')->where('agency_id', agency()->id)`.
 - `TenantContext::system()` opens all agencies. Use it only for webhooks, public links, sign-up and the platform admin.
 
@@ -39,6 +39,6 @@ npm run lint && npm run format:check && npm run build
 php artisan docs:database            # after a migration
 ```
 
-Tests use PostgreSQL (`travelsetu_test`) and never reach the internet. Build data with the helpers in `tests/Support/BuildsAgencies.php`. A new page with a parameter in its address goes into `openWith()` in `tests/Feature/DemoTest.php`.
+Tests use MySQL (`travelsetu_test`) and never reach the internet. Build data with the helpers in `tests/Support/BuildsAgencies.php`. A new page with a parameter in its address goes into `openWith()` in `tests/Feature/DemoTest.php`.
 
 Text for people is plain, short English. Comments say why, not what.

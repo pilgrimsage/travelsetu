@@ -3,18 +3,15 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-sudo service postgresql start
-until pg_isready --quiet; do sleep 1; done
-
-as_postgres() { sudo runuser --user postgres -- "$@"; }
-
-if [[ -z "$(as_postgres psql -tAc "select 1 from pg_roles where rolname = 'travelsetu'")" ]]; then
-    as_postgres psql --quiet --set ON_ERROR_STOP=1 <<'SQL'
-create role travelsetu login password 'travelsetu' createdb;
-create database travelsetu owner travelsetu;
-create database travelsetu_test owner travelsetu;
+sudo service mysql start
+until sudo mysqladmin ping --silent; do sleep 1; done
+sudo mysql <<'SQL'
+CREATE DATABASE IF NOT EXISTS travelsetu;
+CREATE DATABASE IF NOT EXISTS travelsetu_test;
+CREATE USER IF NOT EXISTS 'travelsetu'@'localhost' IDENTIFIED BY 'travelsetu';
+GRANT ALL ON travelsetu.* TO 'travelsetu'@'localhost';
+GRANT ALL ON `travelsetu\_test%`.* TO 'travelsetu'@'localhost';
 SQL
-fi
 
 composer setup
 php artisan db:seed --force

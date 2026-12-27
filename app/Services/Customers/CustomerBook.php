@@ -5,7 +5,6 @@ namespace App\Services\Customers;
 use App\Enums\TripStatus;
 use App\Models\Customer;
 use App\Models\Trip;
-use App\Support\Sql;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 
@@ -68,7 +67,7 @@ class CustomerBook
             ->selectSub($trips('trips.destination')->where('trips.ends_on', '<', $today)->orderByDesc('trips.ends_on')->limit(1), 'last_destination')
             ->selectSub($trips('trips.id')->where('trips.ends_on', '<', $today)->orderByDesc('trips.ends_on')->limit(1), 'last_trip_id')
             ->selectSub($trips('min(trips.starts_on)')->where('trips.ends_on', '>=', $today), 'next_trip_on')
-            ->selectSub($trips(Sql::choose('group_concat(distinct trips.group_type)', "string_agg(distinct trips.group_type, ',')")), 'group_types')
+            ->selectSub($trips('group_concat(distinct trips.group_type)'), 'group_types')
             ->selectRaw("(select count(*) from referrals r where r.customer_id = customers.id and r.status <> 'asked') as referrals_count")
             ->selectRaw('exists(select 1 from reviews v join trips t on t.id = v.trip_id where t.customer_id = customers.id and v.submitted_at is not null and t.ends_on = (select max(x.ends_on) from trips x where x.customer_id = customers.id and x.ends_on < ?)) as reviewed_last', [$today]);
 
@@ -119,7 +118,7 @@ class CustomerBook
             }
         }
 
-        return $query->whereNotNull($column)->whereIn(DB::raw(Sql::choose("date_format({$column}, '%m%d')", "to_char({$column}, 'MMDD')")), $days);
+        return $query->whereNotNull($column)->whereIn(DB::raw("date_format({$column}, '%m%d')"), $days);
     }
 
     /** How many people each segment holds, worked out in one pass. */

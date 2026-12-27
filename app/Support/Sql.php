@@ -7,11 +7,6 @@ use Illuminate\Support\Facades\DB;
 
 final class Sql
 {
-    public static function choose(string $mysql, string $postgres): string
-    {
-        return DB::getDriverName() === 'mysql' ? $mysql : $postgres;
-    }
-
     // Convert local boundaries in PHP so shared hosts need no MySQL time-zone tables.
     public static function leadPeriod(CarbonImmutable $start, int $count, int $days): string
     {
@@ -27,7 +22,7 @@ final class Sql
 
     public static function replyMinutes(): string
     {
-        return self::choose('avg(timestampdiff(second, created_at, first_replied_at) / 60)', 'avg(extract(epoch from first_replied_at - created_at) / 60)');
+        return 'avg(timestampdiff(second, created_at, first_replied_at) / 60)';
     }
 
     /** Only application-defined columns and enum values are used for sorting. */

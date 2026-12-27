@@ -52,7 +52,7 @@ class DescribeDatabase extends Command
 
         $rows = $columns->except(self::USUAL)->map(fn ($column) => '| '.implode(' | ', [
             $column['name'],
-            strtr($column['type'], ['character varying' => 'varchar', 'numeric' => 'decimal', '(0) without time zone' => '', ' without time zone' => '']),
+            $column['type'],
             $column['nullable'] ? 'yes' : '',
             $this->default($column['default']),
             trim(($points->has($column['name']) ? "points to {$points[$column['name']]}. " : '').$column['comment']),
@@ -65,6 +65,6 @@ class DescribeDatabase extends Command
 
     private function default(?string $default): string
     {
-        return $default === null || str_starts_with($default, 'nextval') ? '' : str_replace(["'", '|'], ['', '\|'], preg_replace('/::[a-z ]+(\(\d+\))?$/', '', $default));
+        return str_replace('|', '\|', (string) $default);
     }
 }
