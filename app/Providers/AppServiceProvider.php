@@ -73,7 +73,7 @@ class AppServiceProvider extends ServiceProvider
 
         Event::listen(ConnectionEstablished::class, function (ConnectionEstablished $event) use ($context) {
             // Always, so a kept-open connection never starts with the last request's agency.
-            if ($event->connection->getDriverName() === 'pgsql') {
+            if (in_array($event->connection->getDriverName(), ['pgsql', 'mysql'], true)) {
                 $context->apply();
             }
         });

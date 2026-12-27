@@ -7,6 +7,7 @@ use App\Enums\LeadStatus;
 use App\Enums\PipelineStage;
 use App\Models\Lead;
 use App\Support\DateRange;
+use App\Support\Sql;
 use Illuminate\Database\Eloquent\Builder;
 
 /**
@@ -81,13 +82,13 @@ class LeadPool
     public function sorted(Builder $query, ?string $sort): Builder
     {
         $down = str_starts_with((string) $sort, '-');
-        $order = fn (array $values) => "array_position(array['".implode("','", $values)."']::text[], leads.%s::text)";
+
         $by = match (ltrim((string) $sort, '-')) {
             'name' => 'lower(leads.name)',
             'destination' => 'lower(leads.destination)',
-            'priority' => "array_position(array['won','hot','warm','cold']::text[], ".self::PRIORITY_SQL.')',
-            'status' => sprintf($order(array_column(LeadStatus::cases(), 'value')), 'status'),
-            'pipeline' => sprintf($order(array_column(PipelineStage::cases(), 'value')), 'stage'),
+            'priority' => Sql::rank(self::PRIORITY_SQL, ['won', 'hot', 'warm', 'cold']),
+            'status' => Sql::rank('leads.status', array_column(LeadStatus::cases(), 'value')),
+            'pipeline' => Sql::rank('leads.stage', array_column(PipelineStage::cases(), 'value')),
             'owner' => '(select lower(users.name) from users where users.id = leads.assigned_to)',
             'value' => 'coalesce(leads.booked_amount, leads.quoted_amount)',
             'follow_up' => 'leads.next_follow_up_at',
@@ -95,7 +96,7 @@ class LeadPool
             default => null,
         };
 
-        return ($by ? $query->orderByRaw($by.($down ? ' desc' : ' asc').' nulls last') : $query->orderBy('leads.created_at', $sort === 'created' ? 'asc' : 'desc'))->orderByDesc('leads.id');
+        return ($by ? $query->orderByRaw($by.' is null, '.$by.($down ? ' desc' : ' asc')) : $query->orderBy('leads.created_at', $sort === 'created' ? 'asc' : 'desc'))->orderByDesc('leads.id');
     }
 
     /** @return array<string, int> */

@@ -6,6 +6,7 @@ use App\Models\Agency;
 use App\Models\Customer;
 use App\Models\Lead;
 use App\Models\User;
+use App\Support\Tenancy\Rls;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Queue\Queueable;
@@ -34,6 +35,14 @@ class IsolationTest extends TestCase
 
     public function test_every_table_with_an_agency_is_protected(): void
     {
+        if (DB::getDriverName() === 'mysql') {
+            // RefreshDatabase needs a schema owner. That login is unsafe for the web app.
+            $this->assertSame([], Rls::unprotected());
+            $this->artisan('tenancy:check')->expectsOutput('Use a separate runtime login without access to the underlying tenant tables.')->assertFailed();
+
+            return;
+        }
+
         $this->artisan('tenancy:check')->expectsOutput('Every tenant table is protected.')->assertSuccessful();
     }
 
@@ -56,7 +65,7 @@ class IsolationTest extends TestCase
     public function test_the_database_refuses_rows_for_another_agency(): void
     {
         $this->expectException(QueryException::class);
-        $this->expectExceptionMessage('row-level security');
+        $this->expectExceptionMessage(DB::getDriverName() === 'mysql' ? 'CHECK OPTION' : 'row-level security');
 
         DB::table('customers')->insert(['agency_id' => $this->theirs->id, 'name' => 'Slipped in', 'created_at' => now(), 'updated_at' => now()]);
     }

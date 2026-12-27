@@ -35,7 +35,7 @@ class LookupController extends Controller
     {
         $text = mb_substr(trim((string) $request->query('q')), 0, 80);
         $like = '%'.addcslashes($text, '%_\\').'%';
-        $trips = Trip::query()->with('customer')->when($text !== '', fn ($q) => $q->where(fn ($q) => $q->where('title', 'ilike', $like)->orWhere('ref', 'ilike', $like)->orWhereHas('customer', fn ($q) => $q->where('name', 'ilike', $like))))
+        $trips = Trip::query()->with('customer')->when($text !== '', fn ($q) => $q->where(fn ($q) => $q->whereLike('title', $like)->orWhereLike('ref', $like)->orWhereHas('customer', fn ($q) => $q->whereLike('name', $like))))
             ->orderByDesc('starts_on')->limit(8)->get();
 
         return response()->json(['items' => $trips->map(fn (Trip $trip) => ['id' => $trip->id, 'name' => $trip->customer->name, 'text' => "{$trip->title}, ".$trip->starts_on->format('j M Y')])]);
@@ -49,7 +49,7 @@ class LookupController extends Controller
 
         return $query->when($text !== '', fn ($q) => $q->where(function ($q) use ($columns, $like, $phone) {
             foreach ($columns as $column) {
-                $q->orWhere($column, 'ilike', $like);
+                $q->orWhereLike($column, $like);
             }
             $phone && $q->orWhere('phone_norm', $phone);
         }))->latest('id')->limit(8)->get();

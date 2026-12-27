@@ -1,5 +1,7 @@
 # TravelSetu
 
+See [MySQL hosting instructions](docs/mysql.md) for MySQL 8.4 and phpMyAdmin.
+
 TravelSetu runs a travel agency from the first enquiry to the review after the trip. Many agencies share one installation, and each one sees only its own data.
 
 Built with Laravel 13, Inertia 3, Vue 3, Tailwind 4 and PostgreSQL.

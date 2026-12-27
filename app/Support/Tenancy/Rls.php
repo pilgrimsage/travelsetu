@@ -5,13 +5,17 @@ namespace App\Support\Tenancy;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Turns PostgreSQL row-level security on for tenant tables. Call it in the
- * migration that creates the table.
+ * Install PostgreSQL policies when creating a table. MySQL views are
+ * installed after the foreign keys in a separate migration.
  */
 final class Rls
 {
     public static function protect(string ...$tables): void
     {
+        if (DB::getDriverName() === 'mysql') {
+            return;
+        }
+
         foreach ($tables as $table) {
             $rule = <<<'SQL'
                 current_setting('app.bypass_rls', true) = 'on'
@@ -34,6 +38,10 @@ final class Rls
      */
     public static function unprotected(): array
     {
+        if (DB::getDriverName() === 'mysql') {
+            return MySqlTenancy::unprotected();
+        }
+
         // users is looked up by email before the agency is known, so it is
         // scoped in Eloquent only.
         $rows = DB::select(<<<'SQL'
@@ -54,6 +62,11 @@ final class Rls
     /** True when the connected role would skip row-level security. */
     public static function roleBypasses(): bool
     {
+        if (DB::getDriverName() === 'mysql') {
+            // MySQL hides tables for which the current login has no privileges.
+            return MySqlTenancy::tables() !== [];
+        }
+
         $role = DB::selectOne('select rolsuper or rolbypassrls as skips from pg_roles where rolname = current_user');
 
         return (bool) $role->skips;

@@ -143,7 +143,7 @@ class Outbox
     /** Every way to reach a person, the most recently used one first. */
     public function conversationsFor(Lead|Customer $person): array
     {
-        $existing = $person->conversations()->orderByRaw('last_inbound_at desc nulls last')->get()->all();
+        $existing = $person->conversations()->orderByRaw('last_inbound_at is null, last_inbound_at desc')->get()->all();
         $has = array_map(fn (Conversation $c) => $c->channel, $existing);
 
         foreach ([Channel::WhatsApp, Channel::Email] as $channel) {

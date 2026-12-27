@@ -18,6 +18,8 @@ abstract class TestCase extends BaseTestCase
 {
     use BuildsAgencies, RefreshDatabase;
 
+    protected bool $dropViews = true;
+
     protected string $seeder = PlanSeeder::class;
 
     protected function setUp(): void

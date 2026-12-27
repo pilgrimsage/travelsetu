@@ -134,7 +134,7 @@ class SlotFinder
     {
         return DB::transaction(function () use ($startsAt, $userId, $except, $save) {
             // One booking at a time for each agency, so two people can't take the same slot.
-            DB::select('select pg_advisory_xact_lock(?, ?)', [71001, agency()->id]);
+            DB::table('agencies')->where('id', agency()->id)->lockForUpdate()->firstOrFail();
 
             $startsAt = $startsAt->utc();
             $endsAt = $startsAt->addMinutes((int) agency()->setting('booking.slot_minutes'));

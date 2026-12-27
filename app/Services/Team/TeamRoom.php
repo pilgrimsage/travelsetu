@@ -167,7 +167,7 @@ class TeamRoom
 
         $tasks = Task::query()->where('assigned_to', $user->id)->visibleTo($user)->with(['author:id,name', 'lead:id,name'])
             ->where(fn ($q) => $q->where(fn ($q) => $q->whereNull('done_at')->where(fn ($q) => $q->where('due_at', '<=', $end)->orWhereNull('due_at')))->orWhereBetween('done_at', [$start, $end]))
-            ->orderByRaw('done_at is not null, due_at nulls last')->limit(60)->get()->map($this->taskRow(...));
+            ->orderByRaw('done_at is not null, due_at is null, due_at asc')->limit(60)->get()->map($this->taskRow(...));
 
         $leads = Lead::query()->open()->where('assigned_to', $user->id)->where('next_follow_up_at', '<=', $end)->orderBy('next_follow_up_at')->limit(20)->get()
             ->map(fn (Lead $lead) => ['id' => "lead-{$lead->id}", 'source' => 'crm', 'title' => "Follow up {$lead->name}", 'due_at' => $lead->next_follow_up_at, 'done' => false, 'late' => $lead->next_follow_up_at->isPast(), 'note' => $lead->next_action, 'url' => route('leads.show', $lead->id, false)]);
@@ -179,7 +179,7 @@ class TeamRoom
 
     public function openWork(): Collection
     {
-        return Task::query()->pending()->where('kind', '<>', 'personal')->whereNotNull('assigned_to')->with(['assignee:id,name', 'author:id,name', 'lead:id,name'])->orderByRaw('due_at nulls last')->limit(60)->get()->map($this->taskRow(...));
+        return Task::query()->pending()->where('kind', '<>', 'personal')->whereNotNull('assigned_to')->with(['assignee:id,name', 'author:id,name', 'lead:id,name'])->orderByRaw('due_at is null, due_at asc')->limit(60)->get()->map($this->taskRow(...));
     }
 
     private function taskRow(Task $task): array

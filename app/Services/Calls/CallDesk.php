@@ -84,7 +84,7 @@ class CallDesk
     public function forgetOld(): int
     {
         $old = Call::query()->where('started_at', '<', now()->subDays(max(1, (int) agency()->setting('calls.keep_days'))))
-            ->where(fn ($q) => $q->whereNotNull('recording_path')->orWhereRaw('jsonb_array_length(transcript) > 0'))->limit(500)->get();
+            ->where(fn ($q) => $q->whereNotNull('recording_path')->orWhereJsonLength('transcript', '>', 0))->limit(500)->get();
         foreach ($old as $call) {
             $call->recording_path && Storage::disk(config('travelsetu.private_disk'))->delete($call->recording_path);
             $call->update(['recording_path' => null, 'transcript' => [], 'highlights' => []]);

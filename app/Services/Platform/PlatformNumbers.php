@@ -4,6 +4,7 @@ namespace App\Services\Platform;
 
 use App\Models\Agency;
 use App\Models\SubscriptionInvoice;
+use App\Support\Sql;
 use App\Support\Tenancy\TenantContext;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Query\Builder;
@@ -39,7 +40,7 @@ class PlatformNumbers
     {
         return $this->context->system(fn () => Agency::query()->with(['plan', 'owner'])
             ->when($status, fn ($q) => $q->where('status', $status))
-            ->when($search, fn ($q) => $q->where(fn ($q) => $q->where('name', 'ilike', "%{$search}%")->orWhere('slug', 'ilike', "%{$search}%")->orWhereHas('owner', fn ($q) => $q->where('email', 'ilike', "%{$search}%"))))
+            ->when($search, fn ($q) => $q->where(fn ($q) => $q->whereLike('name', "%{$search}%")->orWhereLike('slug', "%{$search}%")->orWhereHas('owner', fn ($q) => $q->whereLike('email', "%{$search}%"))))
             ->withCount(['users' => fn ($q) => $q->where('is_active', true)])->addSelect($this->activity())
             ->latest('id')->paginate(20)->withQueryString()
             ->through(fn (Agency $agency) => $this->row($agency)));
@@ -84,7 +85,7 @@ class PlatformNumbers
 
     private function signups(): array
     {
-        $rows = Agency::query()->withTrashed()->where('created_at', '>=', now()->startOfMonth()->subMonths(5))->toBase()->selectRaw("to_char(created_at, 'YYYY-MM') as month, count(*) as n")->groupByRaw('1')->pluck('n', 'month');
+        $rows = Agency::query()->withTrashed()->where('created_at', '>=', now()->startOfMonth()->subMonths(5))->toBase()->selectRaw(Sql::choose("date_format(created_at, '%Y-%m')", "to_char(created_at, 'YYYY-MM')").' as month, count(*) as n')->groupByRaw('1')->pluck('n', 'month');
 
         return array_map(function (int $i) use ($rows) {
             $month = now()->startOfMonth()->subMonths(5 - $i);
@@ -96,6 +97,6 @@ class PlatformNumbers
     private function byPlan(): array
     {
         return DB::table('plans')->leftJoin('agencies', fn ($join) => $join->on('agencies.plan_id', '=', 'plans.id')->whereNull('agencies.deleted_at'))->groupBy('plans.id', 'plans.name', 'plans.sort')->orderBy('plans.sort')
-            ->selectRaw("plans.name, count(agencies.id) as total, count(agencies.id) filter (where agencies.status = 'active') as paying")->get()->map(fn ($row) => ['name' => $row->name, 'total' => (int) $row->total, 'paying' => (int) $row->paying])->all();
+            ->selectRaw("plans.name, count(agencies.id) as total, count(case when agencies.status = 'active' then agencies.id end) as paying")->get()->map(fn ($row) => ['name' => $row->name, 'total' => (int) $row->total, 'paying' => (int) $row->paying])->all();
     }
 }

@@ -193,7 +193,7 @@ class AdSync
     {
         $refusals = 0;
         $driver = $this->platforms->driver($account);
-        $leads = Lead::query()->where('ad_trace->platform', $account->provider)->whereRaw("not jsonb_exists(ad_trace, 'is_practice')")->where('created_at', '>', now()->subDays(self::REPORT_DAYS))->orderBy('id')->get();
+        $leads = Lead::query()->where('ad_trace->platform', $account->provider)->whereJsonDoesntContainKey('ad_trace->is_practice')->where('created_at', '>', now()->subDays(self::REPORT_DAYS))->orderBy('id')->get();
         foreach ($leads as $lead) {
             foreach (array_keys(array_filter(['new' => true, 'quoted' => $lead->quoted_amount !== null, 'booked' => $lead->won_at !== null])) as $step) {
                 if (in_array($step, $lead->ad_trace['told'] ?? [], true)) {

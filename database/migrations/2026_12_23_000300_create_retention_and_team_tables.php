@@ -2,6 +2,7 @@
 
 use App\Support\Tenancy\Rls;
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
@@ -131,7 +132,7 @@ return new class extends Migration
             $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
             $table->text('body');
             $table->string('tag', 10)->nullable()->comment('urgent, fyi, approval');
-            $table->jsonb('mentions')->default('[]')->comment('Ids of the people named in it');
+            $table->jsonb('mentions')->default(new Expression("('[]')"))->comment('Ids of the people named in it');
             $table->foreignId('lead_id')->nullable()->constrained()->nullOnDelete();
             $table->foreignId('task_id')->nullable()->constrained()->nullOnDelete();
             $table->string('approval', 10)->nullable()->comment('pending, approved, declined');

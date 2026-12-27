@@ -59,7 +59,7 @@ class CalendarController extends Controller
             'holidays' => Holidays::between($first, $last, $country),
             'nextFestival' => fn () => collect(Holidays::between(agency()->today(), agency()->today()->addMonths(12), $country))->first(fn (array $day) => $day['kind'] === 'festival' && $day['date'] >= agency()->today()->toDateString()),
             'trips' => fn () => $this->trips($entries->pluck('trip_id')->filter()->unique()->all(), $request->user(), $ledger),
-            'tasks' => fn () => Task::query()->pending()->visibleTo($request->user())->with(['assignee', 'lead', 'trip'])->orderByRaw('due_at asc nulls last')->limit(30)->get()->map(Present::task(...)),
+            'tasks' => fn () => Task::query()->pending()->visibleTo($request->user())->with(['assignee', 'lead', 'trip'])->orderByRaw('due_at is null, due_at asc')->limit(30)->get()->map(Present::task(...)),
             'openTasks' => fn () => Task::query()->pending()->visibleTo($request->user())->count(),
             'appointments' => fn () => Appointment::query()->with(['lead', 'customer', 'host'])->whereIn('status', ['proposed', 'pending', 'confirmed'])->where('starts_at', '>=', now()->subHour())->orderBy('starts_at')->limit(12)->get()->map(Present::appointment(...)),
             'days' => fn () => $this->bookingDays($slots),

@@ -19,6 +19,7 @@ use App\Models\Trip;
 use App\Models\TripItem;
 use App\Models\User;
 use App\Support\DateRange;
+use App\Support\Sql;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -50,18 +51,18 @@ class DashboardNumbers
     {
         $today = agency()->today();
         $leads = Lead::query()->open()->toBase()->selectRaw(
-            "count(*) filter (where campaign_id is not null and first_replied_at is null) as ads,
-             count(*) filter (where stage = 'new') as enquiry,
-             count(*) filter (where stage = 'engaged') as reply,
-             count(*) filter (where stage = 'quoted') as quote",
+            "count(case when campaign_id is not null and first_replied_at is null then 1 end) as ads,
+             count(case when stage = 'new' then 1 end) as enquiry,
+             count(case when stage = 'engaged' then 1 end) as reply,
+             count(case when stage = 'quoted' then 1 end) as quote",
         )->first();
         $trips = Trip::query()->toBase()->selectRaw(
-            "count(*) filter (where status = 'awaiting_advance') as advance,
-             count(*) filter (where status in ('preparing', 'ready') and not exists (select 1 from papers p where p.trip_id = trips.id and p.kind = 'voucher' and p.voided_at is null)) as voucher,
-             count(*) filter (where status = 'preparing' and itinerary_signed_at is null) as records,
-             count(*) filter (where status = 'preparing' and exists (select 1 from trip_items i where i.trip_id = trips.id and i.status in ('pending', 'requested'))) as suppliers,
-             count(*) filter (where status in ('preparing', 'ready') and pack_sent_at is null) as documents,
-             count(*) filter (where status = 'travelling') as travel",
+            "count(case when status = 'awaiting_advance' then 1 end) as advance,
+             count(case when status in ('preparing', 'ready') and not exists (select 1 from papers p where p.trip_id = trips.id and p.kind = 'voucher' and p.voided_at is null) then 1 end) as voucher,
+             count(case when status = 'preparing' and itinerary_signed_at is null then 1 end) as records,
+             count(case when status = 'preparing' and exists (select 1 from trip_items i where i.trip_id = trips.id and i.status in ('pending', 'requested')) then 1 end) as suppliers,
+             count(case when status in ('preparing', 'ready') and pack_sent_at is null then 1 end) as documents,
+             count(case when status = 'travelling' then 1 end) as travel",
         )->first();
         $balance = Invoice::query()->unpaid()->where('kind', 'balance')->whereHas('trip', fn ($q) => $q->active())->count();
         $feedback = Review::query()->whereNull('submitted_at')->whereNotNull('requested_at')->count();
@@ -86,7 +87,7 @@ class DashboardNumbers
     {
         $chats = $range->onTime(Conversation::query(), 'created_at')->count();
         $byAi = $range->onTime(Conversation::query(), 'created_at')->whereHas('messages', fn ($q) => $q->where('author', 'ai')->where('direction', 'out')->where('status', '<>', 'draft'))->count();
-        $leads = $range->onTime(Lead::query(), 'created_at')->toBase()->selectRaw("count(*) as total, count(*) filter (where status = 'won') as won, avg(extract(epoch from first_replied_at - created_at) / 60) as minutes")->first();
+        $leads = $range->onTime(Lead::query(), 'created_at')->toBase()->selectRaw("count(*) as total, count(case when status = 'won' then 1 end) as won, ".Sql::replyMinutes().' as minutes')->first();
         $paid = $range->onTime(Payment::query(), 'paid_at')->toBase()->selectRaw('coalesce(sum(amount), 0) as amount, count(*) as total')->first();
         $reviews = Review::query()->submitted()->toBase()->selectRaw('avg(rating) as average, count(*) as total')->first();
 
@@ -110,8 +111,8 @@ class DashboardNumbers
     public function calls(DateRange $range): array
     {
         $row = $range->onTime(Call::query()->where('status', 'done'), 'started_at')->toBase()->selectRaw(
-            "count(*) as total, count(*) filter (where by = 'ai') as ai, count(*) filter (where by = 'human') as human,
-             count(*) filter (where stage in ('nudge', 'follow_up', 'ai_call')) as chasing, count(*) filter (where stage in ('after_booking', 'remarketing')) as after",
+            "count(*) as total, count(case when calls.by = 'ai' then 1 end) as ai, count(case when calls.by = 'human' then 1 end) as human,
+             count(case when stage in ('nudge', 'follow_up', 'ai_call') then 1 end) as chasing, count(case when stage in ('after_booking', 'remarketing') then 1 end) as after",
         )->first();
 
         return array_map('intval', (array) $row);

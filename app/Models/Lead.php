@@ -155,10 +155,10 @@ class Lead extends TenantModel
         $like = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\%', '\_'], $term).'%';
         $digits = preg_replace('/\D+/', '', $term);
         $query->where(function (Builder $q) use ($like, $digits) {
-            $q->where('leads.name', 'ilike', $like)
-                ->orWhere('leads.ref', 'ilike', $like)
-                ->orWhere('leads.email', 'ilike', $like)
-                ->orWhere('leads.destination', 'ilike', $like);
+            $q->whereLike('leads.name', $like)
+                ->orWhereLike('leads.ref', $like)
+                ->orWhereLike('leads.email', $like)
+                ->orWhereLike('leads.destination', $like);
             if (strlen($digits) >= 4) {
                 $q->orWhere('leads.phone_norm', 'like', "%{$digits}%");
             }

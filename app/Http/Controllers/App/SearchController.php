@@ -49,22 +49,22 @@ class SearchController extends Controller
     /** @return array<int, array{0: Page, 1: string, 2: callable(): array}> */
     private function sources(string $like, ?string $phone): array
     {
-        $person = fn ($q) => $q->where(fn ($q) => $q->where('name', 'ilike', $like)->orWhere('email', 'ilike', $like)->when($phone, fn ($q) => $q->orWhere('phone_norm', $phone)));
+        $person = fn ($q) => $q->where(fn ($q) => $q->whereLike('name', $like)->orWhereLike('email', $like)->when($phone, fn ($q) => $q->orWhere('phone_norm', $phone)));
 
         return [
-            [Page::Leads, 'Leads', fn () => $person(Lead::query())->orWhere('ref', 'ilike', $like)->orWhere('destination', 'ilike', $like)->latest('id')->limit(self::EACH)->get()
+            [Page::Leads, 'Leads', fn () => $person(Lead::query())->orWhereLike('ref', $like)->orWhereLike('destination', $like)->latest('id')->limit(self::EACH)->get()
                 ->map(fn (Lead $l) => ['title' => $l->name, 'text' => trim("{$l->ref}, {$l->destination}", ', '), 'badge' => $l->status->label(), 'url' => route('leads.show', $l)])->all()],
             [Page::Customers, 'Customers', fn () => $person(Customer::query())->latest('id')->limit(self::EACH)->get()
                 ->map(fn (Customer $c) => ['title' => $c->name, 'text' => $c->phone ?? $c->email, 'badge' => null, 'url' => route('customers.show', $c)])->all()],
-            [Page::Bookings, 'Trips', fn () => Trip::query()->with('customer:id,name')->where(fn ($q) => $q->where('title', 'ilike', $like)->orWhere('ref', 'ilike', $like)->orWhereHas('customer', fn ($q) => $q->where('name', 'ilike', $like)))
+            [Page::Bookings, 'Trips', fn () => Trip::query()->with('customer:id,name')->where(fn ($q) => $q->whereLike('title', $like)->orWhereLike('ref', $like)->orWhereHas('customer', fn ($q) => $q->whereLike('name', $like)))
                 ->latest('id')->limit(self::EACH)->get()
                 ->map(fn (Trip $t) => ['title' => $t->title, 'text' => "{$t->ref}, {$t->customer->name}, {$t->starts_on->format('j M Y')}", 'badge' => $t->status->label(), 'url' => route('bookings.show', $t)])->all()],
-            [Page::Payments, 'Payments', fn () => Invoice::query()->with('customer:id,name')->whereNotNull('trip_id')->where('number', 'ilike', $like)->latest('id')->limit(self::EACH)->get()
+            [Page::Payments, 'Payments', fn () => Invoice::query()->with('customer:id,name')->whereNotNull('trip_id')->whereLike('number', $like)->latest('id')->limit(self::EACH)->get()
                 ->map(fn (Invoice $i) => ['title' => $i->number, 'text' => "{$i->customer?->name}, ".agency()->money($i->amount, $i->currency), 'badge' => ucfirst($i->status->value), 'url' => route('payments.show', $i->trip_id)])->all()],
-            [Page::Itineraries, 'Itineraries', fn () => Itinerary::query()->with(['lead:id,name', 'latestVersion'])->where(fn ($q) => $q->where('title', 'ilike', $like)->orWhere('ref', 'ilike', $like))->latest('id')->limit(self::EACH)->get()
+            [Page::Itineraries, 'Itineraries', fn () => Itinerary::query()->with(['lead:id,name', 'latestVersion'])->where(fn ($q) => $q->whereLike('title', $like)->orWhereLike('ref', $like))->latest('id')->limit(self::EACH)->get()
                 ->filter(fn (Itinerary $i) => $i->latestVersion !== null)
                 ->map(fn (Itinerary $i) => ['title' => $i->title, 'text' => trim("{$i->ref}, {$i->lead?->name}", ', '), 'badge' => "Version {$i->latestVersion->number}", 'url' => route('itineraries.show', $i->latestVersion)])->values()->all()],
-            [Page::Marketing, 'Campaigns', fn () => Campaign::query()->where('name', 'ilike', $like)->latest('id')->limit(self::EACH)->get()
+            [Page::Marketing, 'Campaigns', fn () => Campaign::query()->whereLike('name', $like)->latest('id')->limit(self::EACH)->get()
                 ->map(fn (Campaign $c) => ['title' => $c->name, 'text' => ucfirst($c->platform), 'badge' => ucfirst($c->status), 'url' => route('marketing.show', $c)])->all()],
         ];
     }

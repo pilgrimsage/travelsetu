@@ -7,13 +7,23 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * Hands out the next number in a series, for example the next invoice number.
- * One statement does the work, so two requests can never get the same number.
+ * The database serializes concurrent requests for the same counter.
  */
 final class Sequence
 {
     public static function next(string $key, string $period = '', int $startAt = 1): int
     {
         $agencyId = app(TenantContext::class)->agencyOrFail()->id;
+
+        if (DB::getDriverName() === 'mysql') {
+            return DB::transaction(function () use ($agencyId, $key, $period, $startAt) {
+                DB::statement('insert into number_sequences (agency_id, `key`, period, value) values (?, ?, ?, ?)
+                    on duplicate key update value = value + 1', [$agencyId, $key, $period, $startAt]);
+
+                return (int) DB::table('number_sequences')->where('agency_id', $agencyId)
+                    ->where(compact('key', 'period'))->lockForUpdate()->value('value');
+            });
+        }
 
         $row = DB::selectOne(
             'insert into number_sequences (agency_id, key, period, value) values (?, ?, ?, ?)

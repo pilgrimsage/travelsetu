@@ -40,7 +40,7 @@ class Audiences
             $days = (int) $this->automations->config('retarget_quiet', 'days', 7);
             Lead::query()->whereIn('status', LeadStatus::openValues())->where('last_outbound_at', '<', now()->subDays($days))
                 ->where(fn ($q) => $q->whereNull('last_inbound_at')->orWhereColumn('last_inbound_at', '<', 'last_outbound_at'))
-                ->whereRaw("not jsonb_exists(labels, 'retarget')")->limit(500)->get()
+                ->whereJsonDoesntContain('labels', 'retarget')->limit(500)->get()
                 ->each(fn (Lead $lead) => $this->automations->once('retarget_quiet', "lead:{$lead->id}", function () use ($lead, $days) {
                     $lead->update(['labels' => [...$lead->labels, 'retarget']]);
                     $this->timeline->add($lead, 'step', 'Added to the retargeting list', "No answer for {$days} days.");
@@ -48,7 +48,7 @@ class Audiences
         }
         if ($this->automations->isOn('repeat_audience')) {
             $days = (int) $this->automations->config('repeat_audience', 'days', 30);
-            $this->book->travelled()->where('last_back_on', '<=', agency()->today()->subDays($days))->whereRaw("not jsonb_exists(labels, 'repeat_audience')")->limit(500)->get()
+            $this->book->travelled()->where('last_back_on', '<=', agency()->today()->subDays($days))->whereJsonDoesntContain('labels', 'repeat_audience')->limit(500)->get()
                 ->each(fn (Customer $customer) => $this->automations->once('repeat_audience', "customer:{$customer->id}", function () use ($customer) {
                     $real = Customer::query()->findOrFail($customer->id);
                     $real->update(['labels' => [...$real->labels, 'repeat_audience']]);
@@ -102,7 +102,7 @@ class Audiences
 
     private function leads(): Builder
     {
-        return Lead::query()->whereRaw("coalesce(automation->>'reason', '') <> 'They asked us to stop'")->whereDoesntHave('customer', fn ($q) => $q->whereNotNull('marketing_paused_at'));
+        return Lead::query()->where(fn ($q) => $q->whereNull('automation->reason')->orWhere('automation->reason', '<>', 'They asked us to stop'))->whereDoesntHave('customer', fn ($q) => $q->whereNotNull('marketing_paused_at'));
     }
 
     private function customers(): Builder

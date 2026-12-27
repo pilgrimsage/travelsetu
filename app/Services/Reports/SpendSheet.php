@@ -20,7 +20,7 @@ class SpendSheet
     public function build(DateRange $range): array
     {
         $usage = $range->onTime(AiUsage::query(), 'created_at')->toBase()->groupBy('service')
-            ->selectRaw("service, sum(units) as units, sum(cost) as cost, sum(input_tokens) as input, sum(output_tokens) as output, sum(units) filter (where vendor = 'sandbox') as sandbox")->get()->keyBy('service');
+            ->selectRaw("service, sum(units) as units, sum(cost) as cost, sum(input_tokens) as input, sum(output_tokens) as output, sum(case when vendor = 'sandbox' then units end) as sandbox")->get()->keyBy('service');
         $services = AiService::query()->orderBy('id')->get()->map(fn (AiService $service) => [
             'key' => $service->key, 'label' => $service->label, 'use' => $service->use, 'vendor' => $service->vendor, 'model' => $service->model, 'rate' => $service->rate, 'unit' => $service->unit,
             'is_live' => $service->isLive(), 'units' => (float) ($usage[$service->key]->units ?? 0), 'sandbox_units' => (float) ($usage[$service->key]->sandbox ?? 0),
