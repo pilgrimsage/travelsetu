@@ -43,6 +43,11 @@ class SendMessage implements ShouldQueue
 
         try {
             [$gateway, $integration] = $channels->for($message->conversation->channel);
+            if (isset($message->meta['testing']) && $message->meta['testing'] !== $integration->isSandbox()) {
+                $this->markFailed($message, 'Connection mode changed. Review this message before sending it again.');
+
+                return;
+            }
             $id = $gateway->send($message->conversation, $message, $integration);
         } catch (SendFailed $e) {
             if ($e->canRetry && $this->attempts() < self::MAX_TRIES) {

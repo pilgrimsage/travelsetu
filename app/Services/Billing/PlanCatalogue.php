@@ -41,7 +41,7 @@ class PlanCatalogue
     public function invoice(SubscriptionInvoice $invoice): array
     {
         return [
-            'id' => $invoice->id, 'number' => $invoice->number, 'plan' => $invoice->plan->name, 'cycle' => $invoice->cycle, 'amount' => $invoice->total(), 'credit' => $invoice->credit, 'tax' => $invoice->tax, 'url' => $invoice->checkout_url, 'currency' => $invoice->plan->currency, 'status' => $invoice->status,
+            'id' => $invoice->id, 'number' => $invoice->number, 'plan' => $invoice->plan->name, 'cycle' => $invoice->cycle, 'amount' => $invoice->total(), 'credit' => $invoice->credit, 'tax' => $invoice->tax, 'url' => $invoice->gateway === config('travelsetu.billing.driver') ? $invoice->checkout_url : null, 'currency' => $invoice->plan->currency, 'status' => $invoice->status,
             'from' => $invoice->period_start->toDateString(), 'to' => $invoice->period_end->subDay()->toDateString(), 'due_on' => $invoice->due_on?->toDateString(), 'paid_at' => $invoice->paid_at,
         ];
     }

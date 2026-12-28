@@ -107,6 +107,10 @@ class BillingDesk
     /** Why this agency can't move to a plan yet, or null when it can. */
     public function whyNot(Plan $plan): ?string
     {
+        if (config('travelsetu.billing.driver') === 'skip') {
+            return 'Plan checkout is switched off. Contact the platform administrator.';
+        }
+
         foreach ($this->usage() as $key => $row) {
             $limit = $plan->limit($key);
             if ($key !== 'ai_replies' && $limit !== null && $row['used'] > $limit) {
@@ -164,7 +168,7 @@ class BillingDesk
         }
 
         // The renewal invoice is ready 5 days early, so there is time to pay.
-        if ($end->subDays(5)->isPast() && $subscription->invoices()->where('status', 'due')->doesntExist()) {
+        if (config('travelsetu.billing.driver') !== 'skip' && $end->subDays(5)->isPast() && $subscription->invoices()->where('status', 'due')->doesntExist()) {
             $invoice = $this->makeInvoice($subscription, $subscription->plan, $subscription->cycle);
             $agency->owner && $this->openCheckout($invoice, $agency->owner);
         }
@@ -260,10 +264,14 @@ class BillingDesk
 
     private function openCheckout(SubscriptionInvoice $invoice, User $by): void
     {
-        if (config('travelsetu.billing.driver') !== 'razorpay') {
+        if (config('travelsetu.billing.driver') === 'sandbox') {
             $invoice->update(['gateway' => 'sandbox', 'checkout_url' => route('billing.sandbox', $invoice->id)]);
 
             return;
+        }
+
+        if (config('travelsetu.billing.driver') !== 'razorpay') {
+            throw new UserFacing('Plan checkout is switched off.');
         }
 
         $keys = config('travelsetu.billing.razorpay');

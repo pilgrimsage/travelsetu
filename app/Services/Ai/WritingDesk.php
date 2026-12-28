@@ -3,6 +3,7 @@
 namespace App\Services\Ai;
 
 use App\Ai\Agents\Copywriter;
+use App\Exceptions\UserFacing;
 use App\Models\Review;
 
 /**
@@ -73,6 +74,9 @@ class WritingDesk
 
     private function write(string $prompt, string $purpose, string $fallback): string
     {
+        if ($this->ai->skipped('chat')) {
+            throw new UserFacing('AI writing is switched off in AI and costs.');
+        }
         if (! $this->ai->isLive('chat')) {
             return $fallback;
         }

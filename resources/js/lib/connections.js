@@ -107,10 +107,10 @@ export const providers = {
 };
 
 export const connectionStatus = {
-    connected: { label: 'Connected', tone: 'green', icon: 'check' },
-    sandbox: { label: 'Practice', tone: 'amber', icon: 'flag' },
+    connected: { label: 'Production', tone: 'green', icon: 'check' },
+    sandbox: { label: 'Testing', tone: 'amber', icon: 'flag' },
     error: { label: 'Needs attention', tone: 'red', icon: 'alert-triangle' },
-    disconnected: { label: 'Not connected', tone: 'gray', icon: 'link-off' },
+    disconnected: { label: 'Skipped', tone: 'gray', icon: 'link-off' },
 };
 
 export const levels = [

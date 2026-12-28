@@ -7,6 +7,7 @@ use App\Ai\Agents\InboxWriter;
 use App\Enums\LeadStatus;
 use App\Exceptions\UserFacing;
 use App\Models\Conversation;
+use App\Models\Integration;
 use App\Models\ItineraryTemplate;
 use App\Models\ItineraryVersion;
 use App\Models\Lead;
@@ -50,7 +51,7 @@ class InboxAssistant
         $conversation = $incoming->conversation;
         $lead = $conversation->lead;
 
-        if ($conversation->ai_mode === 'off' || ! $lead->allowsAutomation('first_reply') || ! $this->automations->isOn('first_reply')) {
+        if ($this->ai->skipped('chat') || $conversation->ai_mode === 'off' || ! $lead->allowsAutomation('first_reply') || ! $this->automations->isOn('first_reply')) {
             return null;
         }
         // AI can't look at pictures or listen to voice notes.
@@ -82,7 +83,8 @@ class InboxAssistant
         $this->automations->count('first_reply');
 
         $sendsItself = $reason === null && ! $conversation->needs_human && $conversation->ai_mode === 'auto' && agency()->allows('ai.auto');
-        if ($sendsItself) {
+        // Built-in replies may run automatically in a simulator, never on a live channel.
+        if ($sendsItself && ($this->ai->isLive('chat') || Integration::for($conversation->channel->value)?->isSandbox())) {
             try {
                 return $this->outbox->send($conversation, $reply->text, 'ai');
             } catch (UserFacing $e) {
@@ -96,6 +98,10 @@ class InboxAssistant
     /** A fresh suggestion for the reply box, on request. */
     public function suggest(Conversation $conversation): Message
     {
+        if ($this->ai->skipped('chat')) {
+            throw new UserFacing('Enable chat in AI and costs first.');
+        }
+
         $lead = $conversation->lead ?? throw new UserFacing('Link this chat to a lead first.');
         if ($this->ai->isOverLimit()) {
             throw new UserFacing('Your plan\'s AI replies for this month are used up.');
@@ -113,6 +119,10 @@ class InboxAssistant
     /** Summary panel in the inbox. */
     public function summarise(Conversation $conversation): array
     {
+        if ($this->ai->skipped('summary')) {
+            throw new UserFacing('Enable summary in AI and costs first.');
+        }
+
         $lead = $conversation->lead ?? throw new UserFacing('Link this chat to a lead first.');
 
         if ($this->ai->isLive('summary')) {

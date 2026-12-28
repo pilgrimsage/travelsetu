@@ -22,11 +22,15 @@ const { form, save, error } = useSection('email', { signature: props.desk.signat
                     <h3 class="h3">AI</h3>
                     <p class="hint mt-0.5">Writes replies, summaries and ad text.</p>
                 </div>
-                <Badge v-if="desk.ai.error" tone="red" icon="alert-triangle">Needs attention</Badge
-                ><Badge v-else-if="desk.ai.has_key" tone="green" icon="check">Connected</Badge
-                ><Badge v-else tone="amber" icon="flag">Practice</Badge>
+                <Badge v-if="!desk.ai.enabled" tone="gray">Skipped</Badge
+                ><Badge v-else-if="desk.ai.error" tone="red" icon="alert-triangle">Needs attention</Badge
+                ><Badge v-else-if="desk.ai.has_key" tone="green" icon="check">Production</Badge
+                ><Badge v-else tone="amber" icon="flag">Testing</Badge>
             </header>
-            <p v-if="desk.ai.error" class="mt-3 rounded-xl bg-red-bg px-3 py-2 text-[12.5px] text-red" role="alert">{{ desk.ai.error }}</p>
+            <p v-if="!desk.ai.enabled" class="hint mt-3">AI replies and drafts are switched off.</p>
+            <p v-else-if="desk.ai.error" class="mt-3 rounded-xl bg-red-bg px-3 py-2 text-[12.5px] text-red" role="alert">
+                {{ desk.ai.error }}
+            </p>
             <p v-else-if="desk.ai.has_key" class="mt-4 text-[13px] text-ink2">
                 Replies are written by <b>{{ desk.ai.vendor_name }}</b>, model {{ desk.ai.model }}.
             </p>
@@ -34,9 +38,7 @@ const { form, save, error } = useSection('email', { signature: props.desk.signat
                 Without a key, simple built-in answers are used. Bring your own key for real AI replies.
             </p>
             <footer class="mt-auto pt-4">
-                <Link :href="route('settings.show', 'ai')" class="btn btn-ghost btn-sm">{{
-                    desk.ai.has_key ? 'Change' : 'Add a key'
-                }}</Link>
+                <Link :href="route('settings.show', 'ai')" class="btn btn-ghost btn-sm">Choose mode</Link>
             </footer>
         </article>
         <SettingsCard

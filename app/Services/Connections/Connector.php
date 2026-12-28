@@ -134,6 +134,9 @@ class Connector
     public function practise(Integration $integration, User $by): void
     {
         $this->mustBeInPlan($integration);
+        if ($integration->isLinked()) {
+            throw new UserFacing('Disconnect the live account before testing.');
+        }
         // The enquiry form is a page of ours, so there is nothing to practise: it is simply open.
         $status = $integration->provider === 'website_form' ? 'connected' : 'sandbox';
         $integration->update(['status' => $status, 'credentials' => null, 'config' => Arr::only($integration->config, ['auto_reply']), 'checked_at' => now(), 'last_error' => null, 'connected_by' => $by->id]);

@@ -39,6 +39,9 @@ class CallDesk
     public function schedule(Lead $lead, CarbonImmutable $at, array $data): Call
     {
         if ($data['by'] === 'ai') {
+            if ($this->ai->skipped('voice')) {
+                throw new UserFacing('AI calls are switched off.');
+            }
             $this->mustBeAllowed($lead);
             if (! $this->isCallingHour($at->setTimezone(agency()->timezone))) {
                 throw new UserFacing('AI only calls between 10:00 and 19:00.');
@@ -98,6 +101,9 @@ class CallDesk
         if ($call->status !== 'scheduled' || $call->by !== 'ai') {
             throw new UserFacing('This call has already been made.');
         }
+        if ($this->ai->skipped('voice')) {
+            throw new UserFacing('AI calls are switched off.');
+        }
         // The sandbox rings nobody, so it may be tried at any hour.
         if ($this->ai->isLive('voice') && ! $this->isCallingHour(agency()->now())) {
             throw new UserFacing('AI only calls between 10:00 and 19:00.');
@@ -138,6 +144,9 @@ class CallDesk
     /** Plan an AI call for everyone who is waiting, ten minutes apart, inside calling hours. */
     public function runQueue(): int
     {
+        if ($this->ai->skipped('voice')) {
+            return 0;
+        }
         $at = $this->nextCallingTime(agency()->now()->addMinutes(5));
         $planned = 0;
         foreach ($this->waiting()->limit(50)->get() as $lead) {
@@ -155,7 +164,7 @@ class CallDesk
     /** Place the AI calls whose time has come. Called every five minutes. */
     public function placeDue(): int
     {
-        if (! $this->isCallingHour(agency()->now())) {
+        if ($this->ai->skipped('voice') || ! $this->isCallingHour(agency()->now())) {
             return 0;
         }
         $calls = Call::query()->with(['lead', 'customer'])->where('status', 'scheduled')->where('by', 'ai')->whereNull('started_at')->where('scheduled_for', '<=', now())->orderBy('scheduled_for')->limit(20)->get();

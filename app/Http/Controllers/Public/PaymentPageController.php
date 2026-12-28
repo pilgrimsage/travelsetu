@@ -153,6 +153,8 @@ class PaymentPageController extends Controller
     {
         $invoice = $this->links->record(Invoice::class, $token);
 
+        abort_unless(($this->gateways->current()[2] ?? null) === 'sandbox', 404);
+
         return [$invoice, $invoice->links()->where('gateway', 'sandbox')->where('external_id', $id)->firstOrFail()];
     }
 }

@@ -42,6 +42,7 @@ class Outbox
         $conversation->loadMissing(['lead', 'customer']);
 
         $meta = $options['meta'] ?? [];
+        $meta['testing'] = $integration->isSandbox();
         $template = $options['template'] ?? null;
         $isLate = ! $integration->isSandbox() && ! $conversation->isWithinReplyWindow();
         $isWrapped = false;
