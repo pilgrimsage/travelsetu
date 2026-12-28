@@ -24,6 +24,7 @@ return [
     'grace_days' => 7,
 
     // New owners must confirm their email before they can use the app.
+    'test_owner_email' => env('TRAVELSETU_TEST_OWNER_EMAIL'),
     'verify_email' => (bool) env('TRAVELSETU_VERIFY_EMAIL', true),
 
     'private_disk' => env('TRAVELSETU_PRIVATE_DISK', 'local'),
