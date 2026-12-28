@@ -297,7 +297,7 @@ class ItineraryController extends Controller
     {
         $like = '%'.addcslashes(mb_substr($text, 0, 80), '%_\\').'%';
 
-        return $query->where(fn ($q) => collect($columns)->each(fn (string $column) => $q->orWhere($column, 'ilike', $like)));
+        return $query->where(fn ($q) => collect($columns)->each(fn (string $column) => $q->orWhereLike($column, $like)));
     }
 
     /** "Bhutan classic 3N/4D" and "Bhutan classic 5N/6D" are one plan in two lengths. */

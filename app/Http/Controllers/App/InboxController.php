@@ -49,7 +49,7 @@ class InboxController extends Controller
         $range = DateRange::fromRequest($request, 'all');
         $filters = array_map(fn ($value) => is_string($value) ? $value : null, $request->only(self::FILTERS)) + array_fill_keys(self::FILTERS, null);
         $take = min(300, max(40, $request->integer('take')));
-        $chats = $this->query($range, $filters)->with(['lead', 'trip'])->orderByRaw('last_message_at desc nulls last')->limit($take + 1)->get();
+        $chats = $this->query($range, $filters)->with(['lead', 'trip'])->orderByRaw('last_message_at is null, last_message_at desc')->limit($take + 1)->get();
 
         $picked = $request->integer('c') ? Conversation::query()->find($request->integer('c')) : null;
         if ($picked?->unread_count > 0 && $request->user()->accessLevel('inbox')->value >= 2) {
@@ -256,9 +256,9 @@ class InboxController extends Controller
         }
         if (filled($filters['q'])) {
             $like = '%'.addcslashes(mb_substr($filters['q'], 0, 80), '%_\\').'%';
-            $query->where(fn (Builder $q) => $q->where('contact_name', 'ilike', $like)->orWhere('external_id', 'ilike', $like)
-                ->orWhereHas('lead', fn (Builder $l) => $l->where('name', 'ilike', $like)->orWhere('destination', 'ilike', $like)->orWhere('ref', 'ilike', $like))
-                ->orWhereHas('messages', fn (Builder $m) => $m->where('body', 'ilike', $like)));
+            $query->where(fn (Builder $q) => $q->whereLike('contact_name', $like)->orWhereLike('external_id', $like)
+                ->orWhereHas('lead', fn (Builder $l) => $l->whereLike('name', $like)->orWhereLike('destination', $like)->orWhereLike('ref', $like))
+                ->orWhereHas('messages', fn (Builder $m) => $m->whereLike('body', $like)));
         }
 
         return $query;
@@ -317,8 +317,8 @@ class InboxController extends Controller
     /** How each channel does, counted from leads and chats. */
     private function report(): array
     {
-        $chats = Conversation::query()->groupBy('channel')->selectRaw('channel, count(*) as total, count(*) filter (where unread_count > 0) as unread')->toBase()->get()->keyBy('channel');
-        $leads = Lead::query()->groupBy('channel')->selectRaw("channel, count(*) as total, count(*) filter (where status = 'won') as won, coalesce(sum(booked_amount) filter (where status = 'won'), 0) as revenue")->toBase()->get()->keyBy('channel');
+        $chats = Conversation::query()->groupBy('channel')->selectRaw('channel, count(*) as total, count(case when unread_count > 0 then 1 end) as unread')->toBase()->get()->keyBy('channel');
+        $leads = Lead::query()->groupBy('channel')->selectRaw("channel, count(*) as total, count(case when status = 'won' then 1 end) as won, coalesce(sum(case when status = 'won'), 0 then booked_amount end) as revenue")->toBase()->get()->keyBy('channel');
 
         return collect(Channel::inbox())->map(fn (Channel $c) => [
             'channel' => $c->value, 'chats' => (int) ($chats[$c->value]->total ?? 0), 'unread' => (int) ($chats[$c->value]->unread ?? 0), 'leads' => (int) ($leads[$c->value]->total ?? 0),

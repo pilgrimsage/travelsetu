@@ -135,6 +135,17 @@ class PlatformTest extends TestCase
             'travelsetu.billing.driver' => 'razorpay', 'travelsetu.billing.razorpay' => ['key' => 'k', 'secret' => 's', 'webhook_secret' => 'w'],
         ]);
         app(HealthCheck::class)->beat('scheduler');
+        // RefreshDatabase owns the tables. Even with all other checks green this must fail.
+        $this->artisan('platform:check')->expectsOutputToContain('Run tenancy:check')->expectsOutputToContain('Not ready: 1 to fix.')->assertFailed();
+
+        // Simulate the restricted runtime login for the positive path only.
+        $this->app->instance(HealthCheck::class, new class extends HealthCheck
+        {
+            protected function agenciesAreIsolated(): bool
+            {
+                return true;
+            }
+        });
         $this->artisan('platform:check')->expectsOutputToContain('Back that folder up')->expectsOutputToContain('Ready for real agencies')->assertSuccessful();
 
         rmdir("{$public}/storage");

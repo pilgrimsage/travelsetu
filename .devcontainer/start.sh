@@ -9,8 +9,8 @@ if [[ "${CODESPACES:-}" == true ]]; then
     sed -i "s|^APP_URL=.*|APP_URL=$address|; s|^TRUSTED_PROXIES=.*|TRUSTED_PROXIES=*|" .env
 fi
 
-sudo service postgresql start
-until pg_isready --quiet; do sleep 1; done
+sudo service mysql start
+until sudo mysqladmin ping --silent; do sleep 1; done
 php artisan migrate --force
 
 # Keeps a program running, also after it stopped. What already runs is left alone.

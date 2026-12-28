@@ -3,8 +3,7 @@
 namespace App\Models\Concerns;
 
 /**
- * PostgreSQL refuses to compare a number with letters. Without this a mistyped
- * address such as /leads/abc would end in an error page instead of "not found".
+ * Reject nonnumeric route IDs before MySQL can coerce them to numbers.
  */
 trait FoundByNumber
 {

@@ -4,7 +4,7 @@ This is a copy of the guide in Claude, made on 24 December 2026. Change both whe
 
 ## Start here
 
-TravelSetu runs a travel agency from the first enquiry to the review after the trip. Many agencies share one installation, and each one sees only its own data. This code replaces the browser prototype: every screen now works on a real PostgreSQL database.
+TravelSetu runs a travel agency from the first enquiry to the review after the trip. Many agencies share one installation, and each one sees only its own data. This code replaces the browser prototype: every screen now works on a real MySQL database.
 
 | Who uses it | Where | What they do there |
 | --- | --- | --- |
@@ -39,22 +39,24 @@ To look around first without installing anything, press the [start button in the
 
 **Install first**
 
-- PHP 8.3 or newer with the `pdo_pgsql`, `gd`, `intl`, `exif`, `mbstring` and `zip` extensions, and Composer 2
-- PostgreSQL 15 or newer (built and tested on 16)
+- PHP 8.3 or newer with the `pdo_mysql`, `gd`, `intl`, `exif`, `mbstring` and `zip` extensions, and Composer 2
+- MySQL 8.4 or MariaDB 11.8
 - Node.js 22.13 or newer
 
-**1. Make the database user and two databases.** Run this as a PostgreSQL administrator. The user must not be a superuser, because superusers skip the protection between agencies. `createdb` lets the tests run in parallel.
+**1. Make the database user and two databases.** Run this on an isolated development server as a database administrator. Use separate restricted credentials in production.
 
 ```sql
-create role travelsetu login password 'travelsetu' createdb;
-create database travelsetu owner travelsetu;
-create database travelsetu_test owner travelsetu;
+CREATE DATABASE IF NOT EXISTS travelsetu;
+CREATE DATABASE IF NOT EXISTS travelsetu_test;
+CREATE USER IF NOT EXISTS 'travelsetu'@'localhost' IDENTIFIED BY 'travelsetu';
+GRANT ALL ON travelsetu.* TO 'travelsetu'@'localhost';
+GRANT ALL ON `travelsetu\_test%`.* TO 'travelsetu'@'localhost';
 ```
 
 **2. Set up, fill and start the app.**
 
 ```bash
-git clone https://github.com/pilgrimsage/travelsetu.git && cd travelsetu
+git clone --branch feature/mysql-support https://github.com/pilgrimsage/travelsetu.git && cd travelsetu
 composer setup          # packages, .env, key, tables, storage link, front end
 php artisan db:seed     # the plans and one full sample agency
 composer dev            # web server, queue worker, scheduler, log viewer, Vite
@@ -83,13 +85,21 @@ The sample agency is connected to practice services. Everything works on screen 
 - **AI:** a small built-in writer answers instead of a language model.
 - **System emails,** such as invitations and password resets, are written to `storage/logs`. A new sign-up has to confirm its address, so look there for the link or set `TRAVELSETU_VERIFY_EMAIL=false`.
 
-To start again with fresh sample data, run `php artisan migrate:fresh --seed`. It deletes everything in the database.
+To start again with fresh sample data, run `php artisan migrate:fresh --drop-views --seed`. It deletes everything in the database.
 
 ## How it is built
 
-TravelSetu is one Laravel 13 application with Vue 3 pages and one PostgreSQL database. There is no separate API: [Inertia](https://inertiajs.com) hands data from a controller straight to a Vue page.
+TravelSetu is one Laravel 13 application with Vue 3 pages and one MySQL database. There is no separate API: [Inertia](https://inertiajs.com) hands data from a controller straight to a Vue page.
 
-![Pages, webhooks and background jobs all use the same services](images/architecture.png)
+```mermaid
+flowchart TD
+    Web[Web requests and webhooks] --> Services[Laravel services]
+    Scheduler --> Queue[Queue workers]
+    Queue --> Services
+    Services --> DB[MySQL or MariaDB tenant views]
+    Services --> Files[Public and private storage]
+    Services --> APIs[External services]
+```
 
 *How the parts fit together*
 
@@ -97,7 +107,7 @@ To change what the product does, start in the services. Controllers only check i
 
 ### The path of a request
 
-1. `SetTenant` finds the agency of the signed-in person and tells PostgreSQL about it.
+1. `SetTenant` finds the agency of the signed-in person and tells MySQL about it.
 2. `working` sends an agency whose plan has ended to the billing page. `page:leads,maker` checks the person’s rights and `feature:payments.gateway` checks the plan.
 3. The controller validates the input and calls a service.
 4. The service does the work. When something can’t be done, it throws `UserFacing` with a sentence the person can read.
@@ -133,15 +143,15 @@ To change what the product does, start in the services. Controllers only check i
 
 ## Keeping agencies apart
 
-All agencies share one database. Every row that belongs to an agency carries its `agency_id`, and PostgreSQL itself refuses to show or change a row of another agency.
+All agencies share one database. Every row that belongs to an agency carries its `agency_id`, and MySQL itself refuses to show or change a row of another agency.
 
 | Lock | How it works | What it stops |
 | --- | --- | --- |
 | Models | `TenantModel` adds the agency to every query and every new row | Normal code reaching another agency’s data |
-| Database | Forced row-level security on all 60 tenant tables | Raw SQL, a forgotten filter, a mistake in a model |
+| Database | 60 checked views and a restricted login | Raw SQL, a forgotten filter, a mistake in a model |
 | Links | Records in an address are looked up after the agency is known | Guessed ids. The record of another agency is “not found” |
 
-`TenantContext` holds the current agency and passes it to PostgreSQL in two session settings, `app.agency_id` and `app.bypass_rls`. With neither set, every tenant table looks empty. Forgetting to set the agency shows nothing instead of someone else’s data.
+`TenantContext` holds the current agency and passes it to MySQL in two session settings, `@ts_agency` and `@ts_system`. With neither set, every tenant table looks empty. Forgetting to set the agency shows nothing instead of someone else’s data.
 
 ### Where the agency comes from
 
@@ -167,16 +177,15 @@ Schema::create('vouchers', function (Blueprint $table) {
     $table->unique(['agency_id', 'code']);   // unique within one agency
 });
 
-Rls::protect('vouchers');                    // the lock in the database
 ```
 
-Give it a model that extends `TenantModel`, then run `php artisan tenancy:check`. The command fails when a table with an `agency_id` has no lock. The test suite runs it too.
+Use a TenantModel and register the view in MySqlTenancy::REQUIRED_VIEWS. Create the underlying ts_data_ table and its checked view before granting access. Run `php artisan tenancy:check` with the runtime login.
 
 ### Three things that surprise people
 
 - **`users` has no database lock,** because people sign in before their agency is known. When a form sends a user id, check the agency yourself: `Rule::exists('users', 'id')->where('agency_id', agency()->id)`. Other tables need no extra check.
-- **PgBouncer must run in session mode.** The two settings live on the database connection, and transaction mode hands connections around between requests.
-- **A plain `pg_dump` with the app’s user stops with an error,** because the lock also holds for backups. The working command is under Going live.
+- Keep session variables on the same connection throughout each request and job.
+- Use a dedicated backup login with access to every underlying table.
 
 ## Data model
 
@@ -832,10 +841,9 @@ The app already helps with encryption, the log of who opened a paper, erasure an
 
 ## Tests and code style
 
-The tests run against a real PostgreSQL, because the lock between agencies is part of the product. They never reach another company’s server.
+The tests run against a real MySQL, because the lock between agencies is part of the product. They never reach another company’s server.
 
 ```bash
-createdb -h 127.0.0.1 -U travelsetu travelsetu_test            # once
 php artisan test --parallel --exclude-group=slow               # less than a minute on 4 processes
 php artisan test --group=slow                                  # opens every page of the sample agency
 php artisan test --filter=WhatsAppTest                         # one file
@@ -890,12 +898,12 @@ A new page with a parameter in its address must be added to `openWith()` in `Dem
 
 ## Going live
 
-One server is enough to start: nginx, PHP-FPM, PostgreSQL, the scheduler and a queue worker. These steps were tried on Ubuntu 24.04 in production mode. Sign-up by email link, a 14 MB upload, PDFs, the timed work and a release all ran. File storage on S3 and a load balancer were not part of that trial.
+Use PHP-FPM, a web server, MySQL or MariaDB, a scheduler and a queue worker. See [the installation instructions](mysql.md) for permissions.
 
 ### What the server needs
 
 - PHP 8.3 or newer. `composer check-platform-reqs --no-dev` names every extension that is missing.
-- PostgreSQL 15 or newer. The app’s user must not be a superuser and must not have `BYPASSRLS`.
+- MySQL 8.4 or MariaDB 11.8. The runtime account must have access to tenant views and no access to underlying tenant tables.
 - Node.js 22.13 or newer, only to build the pages.
 - Outgoing connections on port 443, and on the mail ports 587, 465, 993 and 143. New passwords are checked against known leaks at `api.pwnedpasswords.com`, which gets only the first five characters of a hash.
 
@@ -923,6 +931,9 @@ npm ci && npm run build
 php artisan key:generate --force                  # once, then keep a copy of APP_KEY
 php artisan migrate --force
 php artisan db:seed --class=PlanSeeder --force    # the three plans, not the sample agency
+# Switch .env to the restricted runtime account before continuing.
+php artisan config:clear
+php artisan tenancy:check
 php artisan storage:link
 php artisan optimize
 php artisan platform:admin                        # your own account for /platform
@@ -993,17 +1004,15 @@ php artisan reload            # Supervisor starts the workers again with the new
 A full backup holds four things: the database, `APP_KEY`, the private disk and the public disk.
 
 ```bash
-PGOPTIONS='-c app.bypass_rls=on' pg_dump -Fc --enable-row-security \
-  -h HOST -U travelsetu travelsetu -f backup.dump
-
-pg_restore --no-owner -h HOST -U travelsetu -d EMPTY_DATABASE backup.dump
+mysqldump --single-transaction --routines --triggers -h HOST -u BACKUP_USER -p travelsetu > backup.sql
+mysql -h HOST -u RESTORE_USER -p EMPTY_DATABASE < backup.sql
 ```
 
-The first part opens every agency for the backup. Without it PostgreSQL stops with an error. A trial restore gave back every lead, message, payment and lock.
+Restore in isolation. Verify view definers, permissions, triggers and agency isolation before switching traffic.
 
 ### More than one web server
 
-- Sessions, cache and jobs are in PostgreSQL, so all servers share them. Redis can take over through `SESSION_DRIVER`, `CACHE_STORE` and `QUEUE_CONNECTION`, but this was not tried.
+- Sessions, cache and jobs are in MySQL, so all servers share them. Redis can take over through `SESSION_DRIVER`, `CACHE_STORE` and `QUEUE_CONNECTION`, but this was not tried.
 - Logos and photos are on the public disk. Share the folder `storage/app/public` between the servers.
 - The cron line may run on every server. `onOneServer()` lets only one of them do the work.
 

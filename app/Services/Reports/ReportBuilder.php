@@ -7,6 +7,7 @@ use App\Enums\InvoiceStatus;
 use App\Models\Invoice;
 use App\Models\User;
 use App\Support\DateRange;
+use App\Support\Sql;
 use Illuminate\Database\Eloquent\Builder;
 
 /**
@@ -67,9 +68,9 @@ class ReportBuilder
     public function team(DateRange $range, array $filters): array
     {
         $rows = $this->pool->query($range, $filters)->toBase()->whereNotNull('assigned_to')->groupBy('assigned_to')->selectRaw(
-            "assigned_to, count(*) as leads, count(*) filter (where status = 'won') as won, coalesce(sum(booked_amount) filter (where status = 'won'), 0) as revenue,
-             avg(extract(epoch from first_replied_at - created_at) / 60) filter (where first_replied_at is not null) as minutes,
-             count(*) filter (where next_follow_up_at < now() and status not in ('won', 'lost', 'dormant')) as overdue",
+            "assigned_to, count(*) as leads, count(case when status = 'won' then 1 end) as won, coalesce(sum(case when status = 'won' then booked_amount end), 0) as revenue,
+             ".Sql::replyMinutes()." as minutes,
+             count(case when next_follow_up_at < now() and status not in ('won', 'lost', 'dormant') then 1 end) as overdue",
         )->get()->keyBy('assigned_to');
 
         return User::query()->with('role')->where(fn ($q) => $q->where('is_active', true)->orWhereIn('id', $rows->keys()))->orderBy('id')->get()->map(fn (User $user) => $user->brief() + [
@@ -82,7 +83,7 @@ class ReportBuilder
 
     public function sources(DateRange $range, array $filters): array
     {
-        $rows = $this->pool->query($range, $filters)->toBase()->groupBy('channel')->selectRaw("channel, count(*) as leads, count(*) filter (where status = 'won') as won")->orderByDesc('leads')->get();
+        $rows = $this->pool->query($range, $filters)->toBase()->groupBy('channel')->selectRaw("channel, count(*) as leads, count(case when status = 'won' then 1 end) as won")->orderByDesc('leads')->get();
         $total = $rows->sum('leads');
 
         return $rows->map(fn ($row) => [
@@ -94,7 +95,7 @@ class ReportBuilder
     public function destinations(DateRange $range, array $filters, int $limit = 6): array
     {
         $rows = $this->pool->query($range, $filters)->toBase()->whereNotNull('destination')->groupBy('destination')
-            ->selectRaw("destination, count(*) as leads, count(*) filter (where status = 'won') as won, coalesce(sum(booked_amount) filter (where status = 'won'), 0) as revenue")
+            ->selectRaw("destination, count(*) as leads, count(case when status = 'won' then 1 end) as won, coalesce(sum(case when status = 'won' then booked_amount end), 0) as revenue")
             ->orderByDesc('revenue')->orderByDesc('leads')->limit($limit)->get();
         $top = max(1, (float) $rows->max('revenue'));
 
@@ -119,9 +120,8 @@ class ReportBuilder
     public function weekly(int $weeks = 8, array $filters = []): array
     {
         $start = agency()->today()->startOfWeek()->subWeeks($weeks - 1);
-        $zone = agency()->timezone;
         $rows = $this->pool->query(DateRange::of('custom', $start->toDateString()), $filters)->toBase()
-            ->selectRaw("to_char(date_trunc('week', leads.created_at at time zone 'UTC' at time zone ?), 'YYYY-MM-DD') as week, count(*) as leads, count(won_at) as won", [$zone])->groupByRaw('1')->get()->keyBy('week');
+            ->selectRaw(Sql::leadPeriod($start, $weeks, 7).' as week, count(*) as leads, count(won_at) as won')->groupByRaw('1')->get()->keyBy('week');
 
         return array_map(function (int $i) use ($start, $rows) {
             $week = $start->addWeeks($i);
@@ -132,7 +132,7 @@ class ReportBuilder
 
     private function measure(DateRange $range, array $filters): array
     {
-        $row = $this->pool->query($range, $filters)->toBase()->selectRaw("count(*) as leads, count(*) filter (where status = 'won') as sales, coalesce(sum(booked_amount) filter (where status = 'won'), 0) as revenue")->first();
+        $row = $this->pool->query($range, $filters)->toBase()->selectRaw("count(*) as leads, count(case when status = 'won' then 1 end) as sales, coalesce(sum(case when status = 'won' then booked_amount end), 0) as revenue")->first();
 
         return [
             'leads' => (int) $row->leads, 'sales' => (int) $row->sales, 'revenue' => (float) $row->revenue,
@@ -147,6 +147,6 @@ class ReportBuilder
     /** Leads that need someone today, the biggest first. */
     public function hotLeads(DateRange $range, array $filters, int $limit = 6): Builder
     {
-        return $this->pool->query($range, ['priority' => 'hot'] + $filters)->with('assignee')->orderByRaw('quoted_amount desc nulls last')->limit($limit);
+        return $this->pool->query($range, ['priority' => 'hot'] + $filters)->with('assignee')->orderByRaw('quoted_amount is null, quoted_amount desc')->limit($limit);
     }
 }

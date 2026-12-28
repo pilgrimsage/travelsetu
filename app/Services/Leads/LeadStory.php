@@ -56,7 +56,7 @@ class LeadStory
 
     public function next(Lead $lead): ?string
     {
-        $task = $lead->tasks()->pending()->where('kind', '<>', 'personal')->orderByRaw('due_at asc nulls last')->first();
+        $task = $lead->tasks()->pending()->where('kind', '<>', 'personal')->orderByRaw('due_at is null, due_at asc')->first();
         if ($task) {
             return $task->title.($task->due_at ? ', '.$task->due_at->setTimezone(agency()->timezone)->format('j M, g:i A') : '');
         }

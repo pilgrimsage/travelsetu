@@ -49,7 +49,7 @@ class PaymentBoard
             ->when($list, fn (Builder $q) => $q->whereRaw('('.self::LIST.') = ?', [$this->today(), $list]))
             ->when($search !== '', fn (Builder $q) => $q->where(fn (Builder $q) => $q->whereLike('title', "%{$search}%")->orWhereLike('ref', "%{$search}%")->orWhereHas('customer', fn (Builder $q) => $q->whereLike('name', "%{$search}%"))))
             // What needs attention first: the nearest open due date, then the newest trips.
-            ->orderByRaw("(select min(i.due_on) from invoices i where i.trip_id = trips.id and i.status in ('draft', 'sent')) asc nulls last")->orderByDesc('starts_on')
+            ->orderByRaw("(select min(i.due_on) from invoices i where i.trip_id = trips.id and i.status in ('draft', 'sent')) is null, (select min(i.due_on) from invoices i where i.trip_id = trips.id and i.status in ('draft', 'sent')) asc")->orderByDesc('starts_on')
             ->paginate(12)->withQueryString()->through($this->row(...));
     }
 

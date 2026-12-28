@@ -9,6 +9,7 @@ use App\Models\Message;
 use App\Models\Trip;
 use App\Models\User;
 use App\Support\Money;
+use App\Support\Sql;
 
 /**
  * One team member: what they may do, how their leads are going and, for the
@@ -30,9 +31,9 @@ class MemberRecord
     {
         $leads = Lead::query()->where('assigned_to', $member->id)->toBase()->selectRaw('
             count(*) as handled,
-            count(*) filter (where status = ?) as won,
-            count(*) filter (where status not in (?, ?, ?)) as open,
-            avg(extract(epoch from first_replied_at - created_at)) filter (where first_replied_at is not null) / 60 as reply_minutes
+            count(case when status = ? then 1 end) as won,
+            count(case when status not in (?, ?, ?) then 1 end) as open,
+            '.Sql::replyMinutes().' as reply_minutes
         ', [LeadStatus::Won->value, LeadStatus::Won->value, LeadStatus::Lost->value, LeadStatus::Dormant->value])->first();
         $trips = Trip::query()->where('owner_id', $member->id)->where('status', '<>', 'cancelled')->pluck('total');
 
@@ -46,7 +47,7 @@ class MemberRecord
 
     public function openLeads(User $member): array
     {
-        return Lead::query()->open()->where('assigned_to', $member->id)->orderByRaw('next_follow_up_at asc nulls last')->limit(50)->get()
+        return Lead::query()->open()->where('assigned_to', $member->id)->orderByRaw('next_follow_up_at is null, next_follow_up_at asc')->limit(50)->get()
             ->map(fn (Lead $lead) => ['id' => $lead->id, 'name' => $lead->name, 'destination' => $lead->destination, 'status' => $lead->status->value, 'next' => $lead->ai_suggestion, 'value' => $lead->value()])->all();
     }
 

@@ -1,4 +1,4 @@
-# What TravelSetu runs on in a codespace: Ubuntu 24.04 with PHP 8.3, PostgreSQL 16 and Node 22.
+# What TravelSetu runs on in a codespace: Ubuntu 24.04 with PHP 8.3, MySQL 8 and Node 22.
 FROM mcr.microsoft.com/devcontainers/base:ubuntu-24.04
 
 # The database is made during the installation and takes its language from here.
@@ -6,8 +6,8 @@ ENV LANG=C.UTF-8
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        composer php8.3-cli php8.3-curl php8.3-gd php8.3-intl php8.3-mbstring php8.3-pgsql php8.3-xml php8.3-zip \
-        postgresql unzip \
+        composer php8.3-cli php8.3-curl php8.3-gd php8.3-intl php8.3-mbstring php8.3-mysql php8.3-xml php8.3-zip \
+        mysql-server mysql-client unzip \
     && rm -rf /var/lib/apt/lists/*
 
 # The same upload sizes as in the developer guide, "Going live".

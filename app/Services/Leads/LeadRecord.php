@@ -146,7 +146,7 @@ class LeadRecord
 
     private function inbox(Lead $lead): array
     {
-        $chats = $lead->conversations()->orderByRaw('last_message_at desc nulls last')->get();
+        $chats = $lead->conversations()->orderByRaw('last_message_at is null, last_message_at desc')->get();
         $messages = Message::query()->with('user')->whereIn('conversation_id', $chats->modelKeys())->latest('id')->limit(60)->get()->sortBy(fn (Message $m) => ($m->sent_at ?? $m->created_at)->getTimestamp())->values();
 
         return ['conversations' => $chats->map(fn (Conversation $c) => Present::conversation($c))->all(), 'messages' => $messages->map(Present::message(...))->all()];
@@ -211,7 +211,7 @@ class LeadRecord
     {
         return [
             'appointments' => $lead->appointments()->with(['lead', 'customer', 'host'])->orderByDesc('starts_at')->limit(30)->get()->map(Present::appointment(...))->all(),
-            'tasks' => $lead->tasks()->visibleTo($user)->with(['assignee', 'lead', 'trip'])->orderByRaw('done_at is not null, due_at asc nulls last')->limit(50)->get()->map(Present::task(...))->all(),
+            'tasks' => $lead->tasks()->visibleTo($user)->with(['assignee', 'lead', 'trip'])->orderByRaw('done_at is not null, due_at is null, due_at asc')->limit(50)->get()->map(Present::task(...))->all(),
             'follow_ups' => $lead->followUps()->orderByDesc('due_at')->limit(12)->get()->map(fn ($f) => [
                 'id' => $f->id, 'label' => FollowUpLadder::rung($f->rung)['label'], 'mode' => $f->mode, 'status' => $f->status, 'reason' => $f->reason, 'at' => $f->due_at, 'done_at' => $f->completed_at,
             ])->all(),
@@ -263,7 +263,7 @@ class LeadRecord
                 'active' => $this->funnel->activeLane($lead, $lead->trip), 'people' => (object) $this->funnel->assigneeNames($plan),
             ],
             'notes' => $lead->noteList()->with('user')->latest('is_pinned')->latest()->get()->map(fn (Note $n) => Present::note($n))->all(),
-            'tasks' => $lead->tasks()->visibleTo($user)->with(['assignee', 'lead', 'trip'])->orderByRaw('done_at is not null, due_at asc nulls last')->limit(50)->get()->map(fn (Task $t) => Present::task($t))->all(),
+            'tasks' => $lead->tasks()->visibleTo($user)->with(['assignee', 'lead', 'trip'])->orderByRaw('done_at is not null, due_at is null, due_at asc')->limit(50)->get()->map(fn (Task $t) => Present::task($t))->all(),
         ];
     }
 }

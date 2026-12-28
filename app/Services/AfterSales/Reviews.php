@@ -117,7 +117,7 @@ class Reviews
 
     public function numbers(): array
     {
-        $row = Review::query()->submitted()->selectRaw('count(*) as total, avg(rating) as average, count(*) filter (where would_recommend) as recommend, count(would_recommend) as answered, count(*) filter (where rating = 5) as five, count(*) filter (where is_private) as private')->first();
+        $row = Review::query()->submitted()->selectRaw('count(*) as total, avg(rating) as average, count(case when would_recommend then 1 end) as recommend, count(would_recommend) as answered, count(case when rating = 5 then 1 end) as five, count(case when is_private then 1 end) as private')->first();
         $customers = Customer::query()->whereHas('trips', fn ($q) => $q->booked())->count();
         $repeat = Customer::query()->whereHas('trips', fn ($q) => $q->booked(), '>=', 2)->count();
 

@@ -53,7 +53,7 @@ class MarketingController extends Controller
         $range = DateRange::fromRequest($request, 'all');
         $platform = array_key_exists((string) $request->query('platform'), AdPlatforms::NAMES) ? $request->query('platform') : null;
         $view = $request->query('view') === 'rules' ? 'rules' : 'campaigns';
-        $campaigns = Campaign::query()->with('platforms')->orderByRaw("array_position(array['active','paused','draft','completed'], status::text)")->latest('id')->get();
+        $campaigns = Campaign::query()->with('platforms')->orderByRaw("case status when 'active' then 0 when 'paused' then 1 when 'draft' then 2 when 'completed' then 3 else 99 end")->latest('id')->get();
         $numbers = $this->numbers->byCampaign($range);
         $shown = $platform ? $campaigns->where('platform', $platform)->values() : $campaigns;
         $total = $this->numbers->total($shown->map(fn (Campaign $c) => $numbers[$c->id] ?? $this->numbers->empty()));

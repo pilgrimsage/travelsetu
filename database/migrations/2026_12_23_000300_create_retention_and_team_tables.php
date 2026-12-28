@@ -1,7 +1,7 @@
 <?php
 
-use App\Support\Tenancy\Rls;
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
@@ -68,7 +68,7 @@ return new class extends Migration
             $table->string('type', 5)->default('auto')->comment('auto, once');
             $table->string('name');
             $table->string('segment', 30)->nullable()->comment('empty means everyone who is back home');
-            $table->jsonb('trigger')->comment('after_trip with days, on_day with an occasion, quiet with months');
+            $table->json('trigger')->comment('after_trip with days, on_day with an occasion, quiet with months');
             $table->string('channel', 20);
             $table->text('message');
             $table->foreignId('template_id')->nullable()->constrained('message_templates')->nullOnDelete();
@@ -131,7 +131,7 @@ return new class extends Migration
             $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
             $table->text('body');
             $table->string('tag', 10)->nullable()->comment('urgent, fyi, approval');
-            $table->jsonb('mentions')->default('[]')->comment('Ids of the people named in it');
+            $table->json('mentions')->default(new Expression("('[]')"))->comment('Ids of the people named in it');
             $table->foreignId('lead_id')->nullable()->constrained()->nullOnDelete();
             $table->foreignId('task_id')->nullable()->constrained()->nullOnDelete();
             $table->string('approval', 10)->nullable()->comment('pending, approved, declined');
@@ -141,7 +141,6 @@ return new class extends Migration
             $table->index(['team_channel_id', 'created_at']);
         });
 
-        Rls::protect('reviews', 'referrals', 'message_templates', 'aftersales_rules', 'outreach', 'team_channels', 'team_channel_members', 'team_messages');
     }
 
     public function down(): void

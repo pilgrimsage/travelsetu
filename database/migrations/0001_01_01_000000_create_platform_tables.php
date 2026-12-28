@@ -1,7 +1,7 @@
 <?php
 
-use App\Support\Tenancy\Rls;
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
@@ -18,9 +18,9 @@ return new class extends Migration
             $table->decimal('price_monthly', 12, 2);
             $table->decimal('price_yearly', 12, 2)->nullable();
             $table->char('currency', 3)->default('INR');
-            $table->jsonb('highlights')->default('[]')->comment('Lines on the price page');
-            $table->jsonb('features')->default('[]')->comment('Keys of travelsetu.features');
-            $table->jsonb('limits')->default('{}')->comment('Keys of travelsetu.limits, null means no limit');
+            $table->json('highlights')->default(new Expression("('[]')"))->comment('Lines on the price page');
+            $table->json('features')->default(new Expression("('[]')"))->comment('Keys of travelsetu.features');
+            $table->json('limits')->default(new Expression("('{}')"))->comment('Keys of travelsetu.limits, null means no limit');
             $table->boolean('is_public')->default(true);
             $table->unsignedSmallInteger('sort')->default(0);
             $table->timestamps();
@@ -58,8 +58,8 @@ return new class extends Migration
             $table->string('taai', 40)->nullable();
             $table->string('logo_path')->nullable();
 
-            $table->jsonb('settings')->default('{}')->comment('Only what differs from travelsetu.defaults, read with Agency::setting()');
-            $table->jsonb('card')->default('{}')->comment('What the digital card shows');
+            $table->json('settings')->default(new Expression("('{}')"))->comment('Only what differs from travelsetu.defaults, read with Agency::setting()');
+            $table->json('card')->default(new Expression("('{}')"))->comment('What the digital card shows');
             $table->string('form_key', 40)->unique()->comment('Key of the enquiry form and the booking page');
             $table->timestamp('suspended_at')->nullable();
             $table->string('suspended_by', 20)->nullable()->comment('billing, platform');
@@ -74,7 +74,7 @@ return new class extends Migration
             $table->agency();
             $table->string('key', 40);
             $table->string('name');
-            $table->jsonb('rights')->default('{}')->comment('Page and level: 0 none, 1 viewer, 2 maker, 3 checker');
+            $table->json('rights')->default(new Expression("('{}')"))->comment('Page and level: 0 none, 1 viewer, 2 maker, 3 checker');
             $table->boolean('is_system')->default(false);
             $table->unsignedSmallInteger('sort')->default(0);
             $table->timestamps();
@@ -101,8 +101,8 @@ return new class extends Migration
             $table->boolean('is_active')->default(true);
             $table->boolean('takes_leads')->default(true)->comment('New leads may be given to this person');
             $table->timestamp('last_lead_at')->nullable()->comment('Keeps the turns fair when leads are shared out');
-            $table->jsonb('rights')->nullable()->comment('own rights, empty when the person follows the role');
-            $table->jsonb('preferences')->default('{}')->comment('Own choices, such as the look of a list');
+            $table->json('rights')->nullable()->comment('own rights, empty when the person follows the role');
+            $table->json('preferences')->default(new Expression("('{}')"))->comment('Own choices, such as the look of a list');
             $table->timestamp('last_seen_at')->nullable();
             $table->rememberToken();
             $table->timestamps();
@@ -137,7 +137,7 @@ return new class extends Migration
             $table->foreignId('invited_by')->nullable()->constrained('users')->nullOnDelete();
             $table->string('name')->nullable();
             $table->string('email');
-            $table->jsonb('rights')->nullable()->comment('Own rights, empty when the person follows the role');
+            $table->json('rights')->nullable()->comment('Own rights, empty when the person follows the role');
             $table->string('token_hash', 64)->unique();
             $table->timestamp('expires_at');
             $table->timestamp('accepted_at')->nullable();
@@ -192,7 +192,7 @@ return new class extends Migration
             $table->string('category', 20);
             $table->string('status', 20)->default('disconnected')->comment('disconnected, sandbox, connected, error');
             $table->text('credentials')->nullable()->comment('encrypted');
-            $table->jsonb('config')->default('{}')->comment('Switches and positions that are not secret, such as auto_reply');
+            $table->json('config')->default(new Expression("('{}')"))->comment('Switches and positions that are not secret, such as auto_reply');
             $table->string('webhook_key', 48)->unique()->comment('Part of the webhook address');
             $table->timestamp('checked_at')->nullable();
             $table->string('last_error', 500)->nullable();
@@ -248,7 +248,7 @@ return new class extends Migration
             $table->string('when_text');
             $table->string('then_text');
             $table->boolean('enabled')->default(true);
-            $table->jsonb('config')->default('{}')->comment('Numbers of the rule, such as days or an amount');
+            $table->json('config')->default(new Expression("('{}')"))->comment('Numbers of the rule, such as days or an amount');
             $table->unsignedInteger('runs')->default(0);
             $table->timestamp('last_run_at')->nullable();
             $table->unsignedSmallInteger('sort')->default(0);
@@ -288,7 +288,7 @@ return new class extends Migration
             $table->string('action', 60);
             $table->nullableMorphs('subject');
             $table->string('description', 500);
-            $table->jsonb('properties')->default('{}')->comment('What changed');
+            $table->json('properties')->default(new Expression("('{}')"))->comment('What changed');
             $table->string('ip', 45)->nullable();
             $table->timestamp('created_at')->useCurrent();
             $table->index(['agency_id', 'created_at']);
@@ -352,7 +352,7 @@ return new class extends Migration
             $table->agency();
             $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
             $table->string('name');
-            $table->jsonb('config')->comment('Columns, filters and period');
+            $table->json('config')->comment('Columns, filters and period');
             $table->timestamps();
         });
 
@@ -365,7 +365,7 @@ return new class extends Migration
             $table->string('provider', 30);
             $table->string('event_id', 191);
             $table->string('event_type', 80)->nullable();
-            $table->jsonb('payload')->comment('The event as it came in');
+            $table->json('payload')->comment('The event as it came in');
             $table->string('status', 20)->default('received')->comment('received, processed, ignored, failed');
             $table->string('error', 500)->nullable();
             $table->timestamp('processed_at')->nullable();
@@ -373,11 +373,6 @@ return new class extends Migration
             $table->unique(['agency_id', 'provider', 'event_id']);
         });
 
-        Rls::protect(
-            'roles', 'invitations', 'subscriptions', 'subscription_invoices', 'integrations', 'ai_services',
-            'ai_usages', 'automations', 'automation_runs', 'number_sequences', 'activity_logs', 'notification_reads',
-            'business_documents', 'bank_accounts', 'share_events', 'saved_reports', 'webhook_events',
-        );
     }
 
     public function down(): void

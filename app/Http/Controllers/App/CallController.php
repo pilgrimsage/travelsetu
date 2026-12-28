@@ -35,7 +35,7 @@ class CallController extends Controller
         return Inertia::render('calls/Index', [
             'filters' => $filters,
             'stages' => Call::STAGES,
-            'amounts' => fn () => Call::query()->where('status', 'done')->selectRaw('stage, by, count(*)::int as total')->groupBy('stage', 'by')->toBase()->get(),
+            'amounts' => fn () => Call::query()->where('status', 'done')->select('stage', 'by')->selectRaw('count(*) as total')->groupBy('stage', 'by')->toBase()->get(),
             'promises' => fn () => $this->openPromises(Call::query())->count(),
             'calls' => fn () => $this->filtered($filters)->with(['lead', 'customer', 'user'])->orderByDesc('started_at')->paginate(12)->withQueryString()->through($this->row(...)),
             'planned' => fn () => Call::query()->with(['lead', 'customer', 'user'])->where('status', 'scheduled')->orderBy('scheduled_for')->limit(30)->get()->map($this->row(...)),

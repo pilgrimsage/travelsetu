@@ -12,11 +12,7 @@ use Throwable;
 
 /**
  * Holds the agency the current request, job or command works for, and tells
- * PostgreSQL about it.
- *
- * Two session settings drive the row-level security policies:
- *   app.agency_id   the only agency whose rows may be read or written
- *   app.bypass_rls  "on" for platform work that spans agencies
+ * the database about it. MySQL views use @ts_agency and @ts_system.
  *
  * With neither set, every tenant table looks empty. Forgetting to set the
  * agency therefore shows nothing instead of someone else's data.
@@ -97,13 +93,10 @@ final class TenantContext
         $this->apply();
     }
 
-    /** Send the current values to PostgreSQL. Also called after a reconnect. */
+    /** Send the current values to the database. Also called after a reconnect. */
     public function apply(): void
     {
-        DB::select("select set_config('app.agency_id', ?, false), set_config('app.bypass_rls', ?, false)", [
-            (string) ($this->agency?->id ?? ''),
-            $this->system ? 'on' : 'off',
-        ]);
+        DB::statement('set @ts_agency = ?, @ts_system = ?', [$this->id(), (int) $this->system]);
     }
 
     private function within(?Agency $agency, bool $system, Closure $callback): mixed
@@ -121,8 +114,7 @@ final class TenantContext
             try {
                 $this->pop();
             } catch (QueryException) {
-                // PostgreSQL takes no commands in a failed transaction. Its rollback
-                // brings the old settings back, and the first error is the one to show.
+                // Preserve the original exception if the connection was lost.
             }
             throw $e;
         }

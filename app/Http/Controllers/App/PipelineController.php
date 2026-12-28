@@ -42,8 +42,8 @@ class PipelineController extends Controller
             'leads' => fn () => $this->live($range, $search)
                 ->when($stage, fn (Builder $q) => $q->where('stage', $stage), fn (Builder $q) => $q->where('stage', '<>', PipelineStage::Lost))
                 ->with(['assignee', 'followUps' => fn ($q) => $q->where('status', 'pending')->orderBy('due_at'), 'invoices' => fn ($q) => $q->unpaid()->with('payments')->orderBy('due_on'),
-                    'conversations' => fn ($q) => $q->select(['id', 'lead_id', 'last_message_at'])->orderByRaw('last_message_at desc nulls last')])
-                ->orderByRaw('next_follow_up_at asc nulls last')->orderByRaw('travel_date asc nulls last')->orderBy('id')
+                    'conversations' => fn ($q) => $q->select(['id', 'lead_id', 'last_message_at'])->orderByRaw('last_message_at is null, last_message_at desc')])
+                ->orderByRaw('next_follow_up_at is null, next_follow_up_at asc')->orderByRaw('travel_date is null, travel_date asc')->orderBy('id')
                 ->paginate(25)->withQueryString()->through(fn (Lead $lead) => $this->row($lead, $invoices)),
             'detail' => fn () => $picked ? $this->detail($picked, $record, $bookings) : null,
         ]);
@@ -104,7 +104,7 @@ class PipelineController extends Controller
             'proposal' => $lead->trip === null && ! $lead->status->isClosed() ? $bookings->proposal($lead) : null,
             'invoice' => $invoice ? Present::invoice($invoice) : null,
             'messages' => Message::query()->real()->with('user')->whereIn('conversation_id', $lead->conversations()->select('id'))->latest('id')->limit(4)->get()->reverse()->map(Present::message(...))->values(),
-            'chat' => $lead->conversations()->orderByRaw('last_message_at desc nulls last')->value('id'), 'lost_reasons' => LeadDesk::LOST_REASONS,
+            'chat' => $lead->conversations()->orderByRaw('last_message_at is null, last_message_at desc')->value('id'), 'lost_reasons' => LeadDesk::LOST_REASONS,
         ];
     }
 }

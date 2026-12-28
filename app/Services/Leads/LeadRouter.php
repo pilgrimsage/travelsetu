@@ -14,7 +14,7 @@ class LeadRouter
 {
     public function next(): ?User
     {
-        $team = User::query()->with('role')->where('is_active', true)->where('takes_leads', true)->orderByRaw('last_lead_at asc nulls first')->orderBy('id')->get()
+        $team = User::query()->with('role')->where('is_active', true)->where('takes_leads', true)->orderByRaw('last_lead_at is not null, last_lead_at asc')->orderBy('id')->get()
             ->filter(fn (User $user) => $user->canOpen(Page::Leads, 2));
 
         $user = match (agency()->setting('leads.routing')) {

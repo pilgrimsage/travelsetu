@@ -10,6 +10,7 @@ use App\Services\Reports\LeadPool;
 use App\Services\Reports\ReportBuilder;
 use App\Services\Trips\TripReadiness;
 use App\Support\DateRange;
+use App\Support\Sql;
 use Illuminate\Database\Eloquent\Builder;
 
 /** The Leads page: its rows, its numbers and its insights. */
@@ -69,9 +70,9 @@ class LeadTable
     public function sorted(Builder $query, ?string $sort): Builder
     {
         $query = match ($sort) {
-            'follow_up' => $query->orderByRaw('leads.next_follow_up_at asc nulls last'),
-            'travel' => $query->orderByRaw('leads.travel_date asc nulls last'),
-            'value' => $query->orderByRaw('coalesce(leads.booked_amount, leads.quoted_amount, leads.budget_per_person * (coalesce(leads.adults, 0) + leads.children)) desc nulls last'),
+            'follow_up' => $query->orderByRaw('leads.next_follow_up_at is null, leads.next_follow_up_at asc'),
+            'travel' => $query->orderByRaw('leads.travel_date is null, leads.travel_date asc'),
+            'value' => $query->orderByRaw('coalesce(leads.booked_amount, leads.quoted_amount, leads.budget_per_person * (coalesce(leads.adults, 0) + leads.children)) is null, coalesce(leads.booked_amount, leads.quoted_amount, leads.budget_per_person * (coalesce(leads.adults, 0) + leads.children)) desc'),
             'score' => $query->orderByDesc('leads.score'),
             'name' => $query->orderBy('leads.name'),
             default => $query,
@@ -85,22 +86,22 @@ class LeadTable
     {
         unset($filters['show'], $filters['stage']);
         $row = $this->query($range, $filters)->toBase()->selectRaw(
-            'count(*) as total, count(*) filter (where '.self::AI_REPLIED.') as ai, count(*) filter (where '.self::QUALIFIED.") as qualified,
-             count(*) filter (where leads.status = 'won') as booked, count(*) filter (where leads.status = 'lost') as lost,
-             count(*) filter (where leads.status in ('new', 'info_pending', 'ready_for_itinerary', 'itinerary_sent', 'negotiating') and ".self::CALL_NOW.') as call',
+            'count(*) as total, count(case when '.self::AI_REPLIED.' then 1 end) as ai, count(case when '.self::QUALIFIED." then 1 end) as qualified,
+             count(case when leads.status = 'won' then 1 end) as booked, count(case when leads.status = 'lost' then 1 end) as lost,
+             count(case when leads.status in ('new', 'info_pending', 'ready_for_itinerary', 'itinerary_sent', 'negotiating') and ".self::CALL_NOW.' then 1 end) as call_count',
         )->first();
         $soon = agency()->today()->addDays(30)->toDateString();
         $stages = $this->query($range, $filters)->toBase()->selectRaw(
             '('.self::STAGE.") as stage, count(*) as total,
-             count(*) filter (where leads.status = 'ready_for_itinerary') as to_quote,
-             count(*) filter (where leads.confirmed_at is not null and leads.won_at is null) as to_pay,
-             count(*) filter (where exists (select 1 from trips t where t.lead_id = leads.id and t.status in ('preparing', 'ready') and t.starts_on <= ?)) as leaving,
-             count(*) filter (where exists (select 1 from trips t where t.lead_id = leads.id and t.status = 'completed' and not exists (select 1 from reviews r where r.trip_id = t.id and r.submitted_at is not null))) as to_review", [$soon],
+             count(case when leads.status = 'ready_for_itinerary' then 1 end) as to_quote,
+             count(case when leads.confirmed_at is not null and leads.won_at is null then 1 end) as to_pay,
+             count(case when exists (select 1 from trips t where t.lead_id = leads.id and t.status in ('preparing', 'ready') and t.starts_on <= ?) then 1 end) as leaving,
+             count(case when exists (select 1 from trips t where t.lead_id = leads.id and t.status = 'completed' and not exists (select 1 from reviews r where r.trip_id = t.id and r.submitted_at is not null)) then 1 end) as to_review", [$soon],
         )->groupByRaw('1')->get()->keyBy('stage');
         $notes = [1 => ['to_quote', 'ready to quote'], 2 => ['to_pay', 'waiting for the advance'], 3 => ['leaving', 'leave within 30 days'], 4 => ['to_review', 'without a review yet']];
 
         return [
-            'total' => (int) $row->total, 'ai' => (int) $row->ai, 'qualified' => (int) $row->qualified, 'booked' => (int) $row->booked, 'lost' => (int) $row->lost, 'call' => (int) $row->call,
+            'total' => (int) $row->total, 'ai' => (int) $row->ai, 'qualified' => (int) $row->qualified, 'booked' => (int) $row->booked, 'lost' => (int) $row->lost, 'call' => (int) $row->call_count,
             'stages' => array_map(fn (int $stage) => [
                 'stage' => $stage, 'name' => LeadJourney::STAGES[$stage]['name'], 'team' => LeadJourney::STAGES[$stage]['team'],
                 'count' => (int) ($stages[$stage]->total ?? 0), 'note' => (int) ($stages[$stage]->{$notes[$stage][0]} ?? 0).' '.$notes[$stage][1],
@@ -150,10 +151,9 @@ class LeadTable
     {
         $pool = ['team' => is_numeric($filters['agent'] ?? null) ? $filters['agent'] : null, 'source' => $filters['channel'] ?? null, 'destination' => $filters['destination'] ?? null, 'q' => $filters['q'] ?? null];
         $steps = [['label' => 'Enquiries', 'stage' => null], ['label' => 'Answered', 'stage' => 'contacted'], ['label' => 'Quote sent', 'stage' => 'quoted'], ['label' => 'Booked', 'stage' => 'converted']];
-        $zone = agency()->timezone;
         $from = agency()->today()->subDays(13);
         $days = $this->pool->query(DateRange::of('custom', $from->toDateString(), agency()->today()->toDateString()), $pool)->toBase()
-            ->selectRaw("to_char(leads.created_at at time zone 'UTC' at time zone ?, 'YYYY-MM-DD') as day, channel, count(*) as total", [$zone])->groupByRaw('1, 2')->get()->groupBy('day');
+            ->selectRaw(Sql::leadPeriod($from, 14, 1).' as day, channel, count(*) as total')->groupByRaw('1, 2')->get()->groupBy('day');
 
         return [
             'sources' => $this->reports->sources($range, $pool),

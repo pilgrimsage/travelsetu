@@ -21,7 +21,7 @@ class CampaignNumbers
         $spend = $range->onDate(CampaignStat::query(), 'date')->groupBy('campaign_id')
             ->selectRaw('campaign_id, sum(spend) as spend, sum(impressions) as impressions, sum(clicks) as clicks')->toBase()->get()->keyBy('campaign_id');
         $leads = $range->onTime(Lead::query()->whereNotNull('campaign_id'), 'created_at')->groupBy('campaign_id')
-            ->selectRaw('campaign_id, count(*) as leads, count(last_inbound_at) as replied, count(quoted_amount) as quoted, count(won_at) as bookings, coalesce(sum(booked_amount) filter (where won_at is not null), 0) as revenue')
+            ->selectRaw('campaign_id, count(*) as leads, count(last_inbound_at) as replied, count(quoted_amount) as quoted, count(won_at) as bookings, coalesce(sum(case when won_at is not null then booked_amount end), 0) as revenue')
             ->toBase()->get()->keyBy('campaign_id');
 
         return $spend->keys()->merge($leads->keys())->unique()->mapWithKeys(fn ($id) => [$id => $this->ratios([
@@ -76,7 +76,7 @@ class CampaignNumbers
             ->groupBy('campaigns.name')->selectRaw('campaigns.name, sum(campaign_stats.spend) as spend')->toBase()->pluck('spend', 'name');
 
         return $range->onTime(Lead::query(), 'created_at')->groupBy('source')
-            ->selectRaw("coalesce(source, 'Unknown') as source, min(channel) as channel, count(*) as leads, count(won_at) as bookings, coalesce(sum(booked_amount) filter (where won_at is not null), 0) as revenue")
+            ->selectRaw("coalesce(source, 'Unknown') as source, min(channel) as channel, count(*) as leads, count(won_at) as bookings, coalesce(sum(case when won_at is not null then booked_amount end), 0) as revenue")
             ->orderByDesc('leads')->limit(20)->toBase()->get()->map(fn ($row) => [
                 'source' => $row->source, 'channel' => $row->channel, 'leads' => (int) $row->leads, 'bookings' => (int) $row->bookings,
                 'conversion' => (int) round($row->bookings / $row->leads * 100), 'spend' => (float) ($spend[$row->source] ?? 0), 'revenue' => (float) $row->revenue,

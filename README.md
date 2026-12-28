@@ -1,28 +1,32 @@
 # TravelSetu
 
+See [MySQL hosting instructions](docs/mysql.md) for MariaDB, MySQL and Hostinger.
+
 TravelSetu runs a travel agency from the first enquiry to the review after the trip. Many agencies share one installation, and each one sees only its own data.
 
-Built with Laravel 13, Inertia 3, Vue 3, Tailwind 4 and PostgreSQL.
+Built with Laravel 13, Inertia 3, Vue 3, Tailwind 4 and MySQL.
 
 ## Try it in the browser
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/pilgrimsage/travelsetu?quickstart=1)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/pilgrimsage/travelsetu?ref=feature%2Fmysql-support&quickstart=1)
 
 This button starts TravelSetu, with the sample agency in it, on a computer at GitHub. The first start takes a few minutes. Then TravelSetu opens in a second tab, and the terminal shows its address and the sign-in.
 
 - Only you can open that address. To show it to others, or to receive webhooks, set the port to Public under **Ports**. Everybody with the address can then sign in with the sample password, so enter no real keys there.
 - It stops after 30 minutes without use and keeps what you typed. Start it again at [github.com/codespaces](https://github.com/codespaces). GitHub deletes it after 30 days without use.
-- `php artisan migrate:fresh --seed` brings back the untouched sample data. After a change to the Vue code, run `npm run build`.
+- `php artisan migrate:fresh --drop-views --seed` brings back the untouched sample data. After a change to the Vue code, run `npm run build`.
 - GitHub gives personal accounts some free hours every month and [charges for more](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces).
 
 ## Start on your own computer
 
-You need PHP 8.3 or newer, Composer 2, PostgreSQL 15 or newer and Node.js 22.13 or newer. Run this once as a PostgreSQL administrator:
+You need PHP 8.3 or newer, Composer 2, MySQL 8.4 or MariaDB 11.8 and Node.js 22.13 or newer. Run this on an isolated development server as a database administrator. Use separate restricted credentials in production.
 
 ```sql
-create role travelsetu login password 'travelsetu' createdb;
-create database travelsetu owner travelsetu;
-create database travelsetu_test owner travelsetu;
+CREATE DATABASE IF NOT EXISTS travelsetu;
+CREATE DATABASE IF NOT EXISTS travelsetu_test;
+CREATE USER IF NOT EXISTS 'travelsetu'@'localhost' IDENTIFIED BY 'travelsetu';
+GRANT ALL ON travelsetu.* TO 'travelsetu'@'localhost';
+GRANT ALL ON `travelsetu\_test%`.* TO 'travelsetu'@'localhost';
 ```
 
 Then, in this folder:

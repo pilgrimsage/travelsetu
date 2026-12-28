@@ -15,6 +15,6 @@ class AgencyScope implements Scope
         if ($agencyId !== null) {
             $builder->where($model->qualifyColumn('agency_id'), $agencyId);
         }
-        // With no agency set, row-level security returns nothing on its own.
+        // With no agency set, the tenant views return no rows.
     }
 }

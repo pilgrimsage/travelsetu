@@ -20,6 +20,7 @@ use App\Models\TravellerDocument;
 use App\Models\Trip;
 use App\Models\TripFile;
 use App\Models\User;
+use App\Support\Tenancy\MySqlTenancy;
 use Database\Seeders\DemoSeeder;
 use Illuminate\Support\Facades\Route;
 use PHPUnit\Framework\Attributes\Group;
@@ -57,7 +58,9 @@ class DemoTest extends TestCase
         foreach (['minutes', 'hourly'] as $work) {
             $this->artisan('agencies:run', ['work' => $work])->assertSuccessful();
         }
-        $this->artisan('tenancy:check')->assertSuccessful();
+        // This test runs with the migration owner. IsolationTest checks that the command rejects it.
+        $this->assertSame([], MySqlTenancy::unprotected());
+        $this->assertTrue(MySqlTenancy::roleBypasses());
     }
 
     /** @return array<string, int|string> page => what went wrong */

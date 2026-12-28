@@ -24,8 +24,8 @@
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="BROADCAST_CONNECTION" value="null"/>
         <env name="CACHE_STORE" value="array"/>
-        <!-- Row-level security is part of the product, so tests need a real PostgreSQL. -->
-        <env name="DB_CONNECTION" value="pgsql"/>
+        <!-- Use an isolated, disposable database for the test suite. -->
+        <env name="DB_CONNECTION" value="mysql"/>
         <env name="DB_DATABASE" value="travelsetu_test"/>
         <env name="FILESYSTEM_DISK" value="local"/>
         <env name="MAIL_MAILER" value="array"/>

@@ -128,7 +128,7 @@ class SettingsController extends Controller
     public function pricing(): array
     {
         return [
-            'items' => PriceItem::query()->with('approver')->orderByRaw("array_position(array['draft','approved','archived'], status::text)")->orderBy('category')->orderBy('name')->limit(1000)->get()
+            'items' => PriceItem::query()->with('approver')->orderByRaw("case status when 'draft' then 0 when 'approved' then 1 when 'archived' then 2 else 99 end")->orderBy('category')->orderBy('name')->limit(1000)->get()
                 ->map(fn (PriceItem $item) => [
                     'id' => $item->id, 'name' => $item->name, 'category' => $item->category, 'destination' => $item->destination, 'nights' => $item->nights, 'hotel_category' => $item->hotel_category, 'season' => $item->season,
                     'valid_from' => $item->valid_from?->toDateString(), 'valid_to' => $item->valid_to?->toDateString(), 'unit' => $item->unit, 'price' => $item->price, 'supplier_cost' => $item->supplier_cost, 'notes' => $item->notes,

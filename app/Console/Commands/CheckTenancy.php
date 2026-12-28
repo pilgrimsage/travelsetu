@@ -2,7 +2,7 @@
 
 namespace App\Console\Commands;
 
-use App\Support\Tenancy\Rls;
+use App\Support\Tenancy\MySqlTenancy;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
@@ -12,19 +12,19 @@ use Illuminate\Console\Command;
  * not protected, or when the database user could read past the protection.
  */
 #[Signature('tenancy:check')]
-#[Description('Check that every table with an agency_id is protected by row-level security')]
+#[Description('Check that every table with an agency_id is protected by agency views')]
 class CheckTenancy extends Command
 {
     public function handle(): int
     {
-        $open = Rls::unprotected();
-        $bypass = Rls::roleBypasses();
+        $open = MySqlTenancy::unprotected();
+        $bypass = MySqlTenancy::roleBypasses();
 
         foreach ($open as $table) {
-            $this->error("Table {$table} has an agency_id but no row-level security. Add it to Rls::protect() in its migration.");
+            $this->error("Missing or unprotected tenant view for {$table}.");
         }
         if ($bypass) {
-            $this->error('The database user is a superuser or has BYPASSRLS. Use a normal user for the app.');
+            $this->error('Use a separate runtime login without access to the underlying tenant tables.');
         }
         if ($open === [] && ! $bypass) {
             $this->info('Every tenant table is protected.');

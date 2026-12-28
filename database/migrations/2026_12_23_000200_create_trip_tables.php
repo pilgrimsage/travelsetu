@@ -1,7 +1,7 @@
 <?php
 
-use App\Support\Tenancy\Rls;
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
@@ -48,7 +48,7 @@ return new class extends Migration
             $table->unsignedSmallInteger('nights');
             $table->string('hotel_category', 40)->nullable();
             $table->string('design', 20)->default('journal');
-            $table->jsonb('content')->comment('Days, hotels, included, excluded, notes, overview');
+            $table->json('content')->comment('Days, hotels, included, excluded, notes, overview');
             $table->boolean('is_admin_only')->default(false);
             $table->boolean('is_ready_made')->default(false)->comment('came with the account, does not count towards the plan');
             $table->boolean('is_favourite')->default(false);
@@ -81,8 +81,8 @@ return new class extends Migration
             $table->foreignId('itinerary_id')->constrained()->cascadeOnDelete();
             $table->unsignedSmallInteger('number');
             $table->string('status', 12)->default('draft')->comment('draft, sent, approved, replaced');
-            $table->jsonb('content')->comment('days, hotels, included, excluded, notes, overview');
-            $table->jsonb('options')->default('{}')->comment('which fields and sections print, design, branding');
+            $table->json('content')->comment('days, hotels, included, excluded, notes, overview');
+            $table->json('options')->default(new Expression("('{}')"))->comment('which fields and sections print, design, branding');
             $table->char('currency', 3)->default('INR');
             $table->unsignedSmallInteger('adults')->default(2);
             $table->unsignedSmallInteger('children')->default(0);
@@ -129,11 +129,11 @@ return new class extends Migration
             $table->decimal('total', 14, 2);
             $table->char('currency', 3)->default('INR');
             $table->string('status', 20)->default('awaiting_advance');
-            $table->jsonb('wants')->default('{}')->comment('What the traveller asked for, such as hotel and vehicle');
+            $table->json('wants')->default(new Expression("('{}')"))->comment('What the traveller asked for, such as hotel and vehicle');
             $table->text('requests')->nullable();
-            $table->jsonb('document_rules')->default('{}')->comment('Which papers are required and which are optional');
-            $table->jsonb('checklist')->default('{}')->comment('What the team ticked on the documents page');
-            $table->jsonb('emergency_contacts')->default('[]')->comment('Names and numbers on the trip page');
+            $table->json('document_rules')->default(new Expression("('{}')"))->comment('Which papers are required and which are optional');
+            $table->json('checklist')->default(new Expression("('{}')"))->comment('What the team ticked on the documents page');
+            $table->json('emergency_contacts')->default(new Expression("('[]')"))->comment('Names and numbers on the trip page');
             $table->string('profit_mode', 10)->default('package')->comment('package, items');
             $table->decimal('package_cost', 14, 2)->nullable();
             $table->decimal('package_sell', 14, 2)->nullable();
@@ -173,7 +173,7 @@ return new class extends Migration
             $table->decimal('cost', 14, 2)->default(0);
             $table->decimal('sell', 14, 2)->default(0);
             $table->string('status', 12)->default('pending')->comment('pending, requested, confirmed, cancelled');
-            $table->jsonb('details')->default('{}')->comment('The fields of its kind, see TripItemKind::fields()');
+            $table->json('details')->default(new Expression("('{}')"))->comment('The fields of its kind, see TripItemKind::fields()');
             $table->text('note')->nullable();
             $table->timestamp('requested_at')->nullable();
             $table->timestamp('confirmed_at')->nullable();
@@ -250,7 +250,7 @@ return new class extends Migration
             $table->string('audience', 12)->comment('traveller, team, other');
             $table->string('recipient');
             $table->string('channel', 20);
-            $table->jsonb('items')->default('[]')->comment('Names of what went along');
+            $table->json('items')->default(new Expression("('[]')"))->comment('Names of what went along');
             $table->text('message')->nullable();
             $table->timestamps();
         });
@@ -260,7 +260,7 @@ return new class extends Migration
             $table->id();
             $table->agency();
             $table->unsignedInteger('version');
-            $table->jsonb('lines')->comment('The clauses, in order');
+            $table->json('lines')->comment('The clauses, in order');
             $table->foreignId('published_by')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();
             $table->unique(['agency_id', 'version']);
@@ -283,7 +283,7 @@ return new class extends Migration
             $table->timestamp('sent_at')->nullable();
             $table->timestamp('paid_at')->nullable();
             $table->string('token', 48)->unique()->comment('Key of the payment page');
-            $table->jsonb('reminders')->default('[]')->comment('Days before the due date for which a reminder went out');
+            $table->json('reminders')->default(new Expression("('[]')"))->comment('Days before the due date for which a reminder went out');
             $table->string('note', 500)->nullable();
             $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();
@@ -314,10 +314,10 @@ return new class extends Migration
             $table->string('name');
             $table->decimal('amount', 14, 2);
             $table->string('method', 20)->nullable();
-            $table->jsonb('terms')->comment('The clauses as the traveller saw them');
+            $table->json('terms')->comment('The clauses as the traveller saw them');
             $table->string('ip', 45)->nullable();
             $table->text('user_agent')->nullable();
-            $table->jsonb('device')->default('{}')->comment('platform, screen, timezone, language');
+            $table->json('device')->default(new Expression("('{}')"))->comment('platform, screen, timezone, language');
             $table->string('checksum', 64)->comment('SHA-256 over everything that was agreed');
             $table->timestamp('agreed_at');
             $table->timestamps();
@@ -383,18 +383,13 @@ return new class extends Migration
             $table->string('number', 40);
             $table->date('issued_on');
             $table->decimal('amount', 14, 2);
-            $table->jsonb('snapshot')->comment('Figures, names and look on the day of issue');
+            $table->json('snapshot')->comment('Figures, names and look on the day of issue');
             $table->timestamp('voided_at')->nullable();
             $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();
             $table->unique(['agency_id', 'number']);
         });
 
-        Rls::protect(
-            'price_items', 'itinerary_templates', 'itineraries', 'itinerary_versions', 'trips', 'trip_items', 'travellers',
-            'traveller_documents', 'trip_files', 'deliveries', 'terms_versions', 'invoices', 'payment_links',
-            'payment_agreements', 'payments', 'ledger_entries', 'profit_lines', 'papers',
-        );
     }
 
     public function down(): void

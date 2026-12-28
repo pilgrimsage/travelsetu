@@ -122,9 +122,19 @@ class Funnel
             'referral' => Referral::query()->whereBetween('created_at', $when)->where('status', '<>', 'asked')->count(),
         ];
 
-        $ticked = DB::table('lead_plans')->join('leads', 'leads.id', '=', 'lead_plans.lead_id')->whereBetween('leads.created_at', $when)
-            ->crossJoin(DB::raw('lateral jsonb_each(lead_plans.lanes) lane'))->crossJoin(DB::raw('lateral jsonb_array_elements(lane.value) step'))
-            ->whereRaw("(step->>'done')::boolean")->selectRaw("step->>'id' as id, count(*) as total")->groupByRaw("step->>'id'")->pluck('total', 'id');
+        $plans = DB::table('lead_plans')->join('leads', 'leads.id', '=', 'lead_plans.lead_id')->whereBetween('leads.created_at', $when);
+        // JSON_TABLE cannot reliably reference a column of a merged tenant view.
+        $steps = [];
+        foreach ($plans->select('lead_plans.lanes')->cursor() as $plan) {
+            foreach (json_decode($plan->lanes, true, flags: JSON_THROW_ON_ERROR) as $lane) {
+                foreach ($lane as $step) {
+                    if ($step['done'] ?? false) {
+                        $steps[$step['id']] = ($steps[$step['id']] ?? 0) + 1;
+                    }
+                }
+            }
+        }
+        $ticked = collect($steps);
 
         return $counts + $ticked->map(fn ($n) => (int) $n)->all();
     }

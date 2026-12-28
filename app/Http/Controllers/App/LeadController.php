@@ -165,7 +165,7 @@ class LeadController extends Controller
             'campaigns' => Campaign::query()->orderByDesc('id')->limit(100)->pluck('name', 'id')->all(),
             'lostReasons' => LeadDesk::LOST_REASONS,
             // The ones that the agency's own rules gave.
-            'labels' => Lead::query()->selectRaw('distinct jsonb_array_elements_text(labels) as label')->toBase()->pluck('label')->diff([...array_keys(LeadDesk::LABELS), 'retarget', 'referral'])->sort()->values()->all(),
+            'labels' => Lead::query()->pluck('labels')->flatten()->unique()->diff([...array_keys(LeadDesk::LABELS), 'retarget', 'referral'])->sort()->values()->all(),
         ];
     }
 }
