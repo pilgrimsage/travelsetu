@@ -25,7 +25,7 @@ const names = computed(() => Object.fromEntries(props.data.conversations.map((c)
             v-if="!data.conversations.length"
             icon="message"
             title="No conversation yet"
-            text="Add a phone number or email, then you can write to them here."
+            text="Messages will appear here when a conversation starts on a connected channel."
         />
         <template v-else>
             <Thread :messages="data.messages" :name="lead.name" :channels="names" class="max-h-[56vh] min-h-48 rounded-2xl bg-soft p-4">

@@ -61,12 +61,12 @@ const word = (plan) =>
                         <Icon name="check" :size="15" class="mt-0.5 shrink-0 text-brand" />{{ line }}
                     </li>
                 </ul>
-                <p v-if="plan.why_not && !plan.current" class="mt-4 rounded-xl bg-amber-bg px-3 py-2 text-[12px]">{{ plan.why_not }}</p>
+                <p v-if="plan.why_not" class="mt-4 rounded-xl bg-amber-bg px-3 py-2 text-[12px]">{{ plan.why_not }}</p>
                 <button
                     type="button"
                     class="btn mt-5 w-full"
                     :class="plan.current ? 'btn-soft' : 'btn-solid'"
-                    :disabled="disabled || busy || isMine(plan) || Boolean(plan.why_not && !plan.current)"
+                    :disabled="disabled || busy || isMine(plan) || Boolean(plan.why_not)"
                     @click="emit('pick', plan, cycle)"
                 >
                     {{ word(plan) }}

@@ -16,6 +16,7 @@ use App\Models\Message;
 use App\Models\MessageTemplate;
 use App\Models\Traveller;
 use App\Models\User;
+use App\Services\Ai\AiRunner;
 use App\Services\Ai\InboxAssistant;
 use App\Services\Calendar\SlotFinder;
 use App\Services\Itineraries\ItineraryBuilder;
@@ -304,12 +305,15 @@ class InboxController extends Controller
     {
         $unread = Conversation::query()->where('unread_count', '>', 0)->groupBy('channel')->selectRaw('channel, count(*) as total')->toBase()->pluck('total', 'channel');
 
-        return array_map(function (Channel $channel) use ($unread) {
+        $ai = app(AiRunner::class);
+        $chatMode = $ai->skipped('chat') ? 'skip' : ($ai->isLive('chat') ? 'production' : 'testing');
+
+        return array_map(function (Channel $channel) use ($unread, $chatMode) {
             $integration = $this->channels->integration($channel);
 
             return [
                 'key' => $channel->value, 'label' => $channel->label(), 'unread' => (int) ($unread[$channel->value] ?? 0), 'status' => $integration?->status ?? 'disconnected',
-                'can_send' => $this->channels->canSend($channel), 'auto' => $this->channels->aiModeFor($channel) === 'auto',
+                'chat_mode' => $chatMode, 'can_send' => $this->channels->canSend($channel), 'auto' => $this->channels->aiModeFor($channel) === 'auto',
             ];
         }, Channel::inbox());
     }

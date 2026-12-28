@@ -18,7 +18,7 @@ import StatusBadge from '@/components/ui/StatusBadge.vue';
 import { can, CHECK, MAKE } from '@/lib/access';
 import { ago, date, daysUntil, money, nights, people, plural, symbol } from '@/lib/format';
 import { setQuery } from '@/lib/query';
-import { pipelineStage } from '@/lib/words';
+import { channels, pipelineStage } from '@/lib/words';
 
 const props = defineProps({ range: Object, q: String, stage: String, counts_by_stage: Object, leads: Object, detail: Object });
 const icons = { new: 'user-plus', engaged: 'sparkles', quoted: 'file-text', confirmed: 'circle-check', paid: 'receipt', lost: 'circle-x' };
@@ -147,7 +147,13 @@ const saveQuote = () =>
                         </td>
                         <td>
                             <ChannelBadge :channel="lead.channel" />
-                            <p class="hint mt-1 max-w-[140px] truncate" :title="lead.source">{{ lead.source }}</p>
+                            <p
+                                v-if="lead.source && lead.source !== (channels[lead.channel]?.label ?? lead.channel)"
+                                class="hint mt-1 max-w-[140px] truncate"
+                                :title="lead.source"
+                            >
+                                {{ lead.source }}
+                            </p>
                         </td>
                         <td>
                             <span v-if="lead.needs_human && lead.is_open" class="badge tone-red">Needs a person</span

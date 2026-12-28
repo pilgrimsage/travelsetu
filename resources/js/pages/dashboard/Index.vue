@@ -1,6 +1,6 @@
 <script setup>
-import { Head, Link, usePage } from '@inertiajs/vue3';
-import { computed } from 'vue';
+import { Head, Link, router, usePage } from '@inertiajs/vue3';
+import { computed, ref } from 'vue';
 import Bars from '@/components/charts/Bars.vue';
 import ChartCard from '@/components/charts/ChartCard.vue';
 import Donut from '@/components/charts/Donut.vue';
@@ -29,6 +29,28 @@ const props = defineProps({
     recent: Array,
     automations: Array,
 });
+const page = usePage();
+const savingSetup = ref(false);
+const reviewSetup = ref(false);
+const skipped = computed(() =>
+    props.onboarding.steps
+        .filter((step) => !step.done && page.props.auth.preferences?.setup_skipped?.includes(step.key))
+        .map((step) => step.key),
+);
+const remaining = computed(() => props.onboarding.steps.length - props.onboarding.done - skipped.value.length);
+function toggleStep(key) {
+    if (savingSetup.value) return;
+    const next = skipped.value.includes(key) ? skipped.value.filter((item) => item !== key) : [...skipped.value, key];
+    savingSetup.value = true;
+    router.patch(
+        route('preferences.update'),
+        { setup_skipped: next },
+        {
+            preserveScroll: true,
+            onFinish: () => (savingSetup.value = false),
+        },
+    );
+}
 const firstName = computed(() => usePage().props.auth.name.split(' ')[0]);
 const sourceItems = computed(() =>
     props.sources.map((s) => ({ label: channels[s.key]?.label ?? s.label, value: s.count, color: channels[s.key]?.color })),
@@ -44,30 +66,45 @@ const period = { week: 'Week', month: 'Month', last_30: '30 days', year: 'Year',
     </PageHead>
 
     <section v-if="can('settings') && onboarding.done < onboarding.steps.length" class="deep mb-4 rounded-[20px] p-5 sm:p-6">
-        <div class="flex flex-wrap items-end justify-between gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-                <h2 class="font-serif text-[22px]">Finish setting up your agency</h2>
-                <p class="text-[13px] text-g200">Six short jobs. Each one ticks itself when it is really done.</p>
+                <h2 class="font-serif text-[22px]">{{ remaining ? 'Finish setting up your agency' : 'Setup checklist reviewed' }}</h2>
+                <p class="text-[13px] text-g200">{{ onboarding.done }} done · {{ skipped.length }} skipped · {{ remaining }} remaining</p>
             </div>
-            <span class="text-[13px] font-semibold">{{ onboarding.done }} of {{ onboarding.steps.length }} done</span>
-        </div>
-        <div class="mt-4 grid grid-cols-2 gap-2.5 md:grid-cols-3 xl:grid-cols-6">
-            <Link
-                v-for="(step, i) in onboarding.steps"
-                :key="step.key"
-                :href="route('settings.show', step.tab)"
-                class="rounded-2xl bg-white/10 p-3.5 transition hover:bg-white/20"
+            <button
+                v-if="!remaining"
+                type="button"
+                class="text-sm underline"
+                :aria-expanded="reviewSetup"
+                @click="reviewSetup = !reviewSetup"
             >
-                <span
-                    class="mb-2 flex size-6 items-center justify-center rounded-lg text-[12px] font-bold"
-                    :class="step.done ? 'bg-g400 text-g900' : 'bg-white/20'"
-                    ><Icon v-if="step.done" name="check" :size="14" /><template v-else>{{ i + 1 }}</template></span
-                >
-                <span class="block text-[13px] font-semibold">{{ step.title }}</span>
-                <span class="block text-[11.5px] text-g200">{{ step.done ? 'Done' : step.text }}</span>
-            </Link>
+                {{ reviewSetup ? 'Close checklist' : 'Review skipped steps' }}
+            </button>
         </div>
-        <Bar class="mt-4 !bg-white/15" :value="onboarding.percent" color="var(--g400)" label="Setup done" />
+        <template v-if="remaining || reviewSetup">
+            <p class="mt-2 text-sm text-g200">Skipping affects only your checklist. You can set up any service later.</p>
+            <div class="mt-4 grid grid-cols-2 gap-2.5 md:grid-cols-3 xl:grid-cols-6">
+                <div v-for="step in onboarding.steps" :key="step.key" class="flex flex-col rounded-2xl bg-white/10 p-3.5">
+                    <Link :href="route('settings.show', step.tab)" class="flex-1 hover:underline">
+                        <span class="block text-[13px] font-semibold">{{ step.title }}</span>
+                        <span class="block text-[11.5px] text-g200">{{
+                            step.done ? 'Done' : skipped.includes(step.key) ? 'Skipped' : step.text
+                        }}</span>
+                    </Link>
+                    <button
+                        v-if="!step.done"
+                        type="button"
+                        class="mt-3 text-left text-xs underline"
+                        :disabled="savingSetup"
+                        :aria-label="(skipped.includes(step.key) ? 'Restore ' : 'Skip ') + step.title"
+                        @click="toggleStep(step.key)"
+                    >
+                        {{ skipped.includes(step.key) ? 'Restore' : 'Skip for now' }}
+                    </button>
+                </div>
+            </div>
+            <Bar class="mt-4 !bg-white/15" :value="onboarding.percent" color="var(--g400)" label="Setup done" />
+        </template>
     </section>
 
     <section class="card mb-4">

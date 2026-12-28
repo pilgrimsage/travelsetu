@@ -40,11 +40,71 @@ class IsolationTest extends TestCase
         $this->artisan('tenancy:check')->expectsOutput('Use a separate runtime login without access to the underlying tenant tables.')->assertFailed();
     }
 
+    public function test_setup_choices_are_private_to_the_user_and_reversible(): void
+    {
+        $owner = $this->owner();
+        $member = $this->member();
+        $this->actingAs($owner);
+        $url = route('preferences.update');
+        $this->patch($url, ['setup_skipped' => ['ai', 'ads']])->assertSessionHasNoErrors();
+        $this->assertSame(['ai', 'ads'], $owner->fresh()->preferences['setup_skipped']);
+        $this->assertArrayNotHasKey('setup_skipped', $member->fresh()->preferences ?? []);
+        $this->inside($this->theirs, fn () => $this->assertArrayNotHasKey('setup_skipped', $this->owner()->preferences ?? []));
+        $this->patch($url, ['setup_skipped' => ['unknown']])->assertSessionHasErrors('setup_skipped.0');
+        $this->patch($url, ['setup_skipped' => []])->assertSessionHasNoErrors();
+        $this->assertSame([], $owner->fresh()->preferences['setup_skipped']);
+    }
+
     public function test_models_only_return_the_current_agency(): void
     {
         $this->assertSame(['Our Traveller'], Lead::query()->pluck('name')->all());
         $this->assertNull(Lead::query()->find($this->theirLead->id));
         $this->assertSame([$this->ours->id], User::query()->pluck('agency_id')->unique()->values()->all());
+    }
+
+    public function test_an_owner_loaded_in_a_previous_context_cannot_be_edited_or_deleted(): void
+    {
+        $owner = $this->inside($this->theirs, fn () => $this->owner());
+        $name = $owner->name;
+        foreach (['saveQuietly', 'deleteQuietly'] as $operation) {
+            $owner->name = 'Wrong agency';
+            try {
+                $owner->{$operation}();
+                $this->fail('The previous agency must not be writable.');
+            } catch (LogicException $e) {
+                $this->assertSame('This record belongs to a different agency.', $e->getMessage());
+            }
+        }
+
+        $this->inside($this->theirs, fn () => $this->assertSame($name, $this->owner()->name));
+    }
+
+    public function test_a_partial_user_model_still_checks_ownership_in_sql(): void
+    {
+        $other = $this->inside($this->theirs, fn () => User::query()->select('id', 'name')->findOrFail($this->theirs->owner_id));
+        $name = $other->name;
+        $other->name = 'Wrong agency';
+        $other->saveQuietly();
+        $this->inside($this->theirs, fn () => $this->assertSame($name, $this->owner()->name));
+    }
+
+    public function test_a_missing_context_rejects_an_existing_tenant_model_write(): void
+    {
+        $customer = Customer::query()->firstOrFail();
+        $this->tenancy()->forget();
+        $this->expectException(LogicException::class);
+        $this->expectExceptionMessage('Select an agency before changing a record.');
+        $customer->deleteQuietly();
+    }
+
+    public function test_a_missing_context_does_not_prevent_sign_in_or_explicit_system_work(): void
+    {
+        $owner = $this->owner();
+        $this->tenancy()->forget();
+        $this->assertTrue(User::query()->where('email', $owner->email)->exists());
+        $this->assertSame(0, Lead::query()->count());
+        $this->assertSame(2, $this->tenancy()->system(fn () => Lead::query()->count()));
+        $this->assertSame(0, Lead::query()->count());
     }
 
     public function test_plain_sql_is_held_back_by_the_database(): void
