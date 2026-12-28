@@ -54,6 +54,16 @@ const box = reactive({
 const composer = ref(null);
 const mayWrite = computed(() => can('inbox', MAKE));
 const sandbox = computed(() => usePage().props.app.sandboxTools);
+const liveChannels = computed(() => props.channels.filter((c) => c.can_send && c.status === 'connected'));
+const liveAuto = computed(() => liveChannels.value.filter((c) => c.auto && c.chat_mode === 'production').length);
+function describeChannel(c) {
+    if (c.status === 'error') return 'Check the connection in Settings';
+    if (!c.can_send) return c.status === 'disconnected' ? 'Disconnected' : 'Unavailable on this plan';
+    if (c.chat_mode === 'skip') return 'AI is switched off';
+    if (c.status === 'sandbox') return 'Testing channel · simulated delivery';
+    if (c.chat_mode !== 'production') return 'Live channel · built-in drafts only';
+    return c.auto ? 'Live channel · automatic replies enabled' : 'Live channel · drafts only';
+}
 const channel = computed(() => props.channels.find((c) => c.key === props.open?.channel));
 
 /* The list and the open chat */
@@ -136,7 +146,9 @@ const seen = () => router.post(route('sandbox.read'), { conversation_id: props.o
         <h1 class="title mr-auto">All Channels Inbox</h1>
         <DateRange :range="range" :options="{ all: 'All time', day: 'Today', week: 'Week', month: 'Month' }" />
         <button type="button" class="btn btn-ghost btn-sm" @click="box.auto = true">
-            <Icon name="sparkles" :size="15" />Auto reply {{ channels.filter((c) => c.auto).length }}/{{ channels.length }}
+            <Icon name="sparkles" :size="15" />{{
+                liveChannels.length ? `Auto reply ${liveAuto}/${liveChannels.length} live` : 'No live channels'
+            }}
         </button>
         <button type="button" class="btn btn-ghost btn-icon" aria-label="Channel report" title="Channel report" @click="openReport">
             <Icon name="chart-bar" :size="17" />
@@ -542,7 +554,7 @@ const seen = () => router.post(route('sandbox.read'), { conversation_id: props.o
     <Modal
         v-model:open="box.auto"
         title="Automatic replies"
-        sub="AI answers within a minute on the channels you switch on. It only uses prices you approved."
+        sub="Live automatic replies require a connected channel and production AI. Testing channels simulate delivery."
         width="480px"
     >
         <ul class="rows">
@@ -550,15 +562,20 @@ const seen = () => router.post(route('sandbox.read'), { conversation_id: props.o
                 <span class="flex items-center gap-3"
                     ><ChannelBadge :channel="c.key" icon-only class="!size-9" /><span
                         ><span class="block font-semibold">{{ c.label }}</span
-                        ><span class="hint">{{
-                            !c.can_send ? 'Not connected' : c.auto ? 'AI answers by itself' : 'AI writes a draft, a person sends it'
-                        }}</span></span
+                        ><span class="hint">{{ describeChannel(c) }}</span></span
                     ></span
                 ><Toggle
-                    :model-value="c.auto"
+                    :model-value="
+                        c.can_send && c.chat_mode !== 'skip' && (c.status === 'sandbox' || c.chat_mode === 'production') && c.auto
+                    "
                     :label="`Automatic replies on ${c.label}`"
                     bare
-                    :disabled="!can('inbox', CHECK)"
+                    :disabled="
+                        !can('inbox', CHECK) ||
+                        !c.can_send ||
+                        c.chat_mode === 'skip' ||
+                        (c.status !== 'sandbox' && c.chat_mode !== 'production')
+                    "
                     @update:model-value="(on) => setAuto(c.key, on)"
                 />
             </li>

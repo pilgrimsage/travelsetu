@@ -20,6 +20,8 @@ class PreferenceController extends Controller
             'menu' => ['sometimes', Rule::in(['full', 'icons', 'hidden'])],
             'favourites' => ['sometimes', 'array', 'max:8'],
             'favourites.*' => [Rule::enum(Page::class)],
+            'setup_skipped' => ['sometimes', 'array', 'list', 'max:6'],
+            'setup_skipped.*' => ['string', 'distinct', Rule::in(['whatsapp', 'ai', 'pricing', 'hours', 'ads', 'team'])],
             'bubble' => ['sometimes', 'boolean'],
         ]);
 
