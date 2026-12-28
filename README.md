@@ -8,7 +8,7 @@ Built with Laravel 13, Inertia 3, Vue 3, Tailwind 4 and MySQL.
 
 ## Try it in the browser
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/pilgrimsage/travelsetu?ref=feature%2Fmysql-support&quickstart=1)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/pilgrimsage/travelsetu?ref=main&quickstart=1)
 
 This button starts TravelSetu, with the sample agency in it, on a computer at GitHub. The first start takes a few minutes. Then TravelSetu opens in a second tab, and the terminal shows its address and the sign-in.
 

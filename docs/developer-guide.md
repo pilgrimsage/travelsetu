@@ -56,7 +56,7 @@ GRANT ALL ON `travelsetu\_test%`.* TO 'travelsetu'@'localhost';
 **2. Set up, fill and start the app.**
 
 ```bash
-git clone --branch feature/mysql-support https://github.com/pilgrimsage/travelsetu.git && cd travelsetu
+git clone --branch main https://github.com/pilgrimsage/travelsetu.git && cd travelsetu
 composer setup          # packages, .env, key, tables, storage link, front end
 php artisan db:seed     # the plans and one full sample agency
 composer dev            # web server, queue worker, scheduler, log viewer, Vite
