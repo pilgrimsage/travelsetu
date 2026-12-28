@@ -23,7 +23,9 @@ const blank = () => Object.fromEntries(props.card.fields.map((field) => [field.k
 const form = useForm(blank());
 const open = () => (form.defaults(blank()), form.reset(), form.clearErrors(), (editing.value = true));
 const save = () =>
-    form.post(route('settings.integrations.connect', props.card.id), { preserveScroll: true, onSuccess: () => (editing.value = false) });
+    form
+        .transform((fields) => ({ ...fields, mode: 'production' }))
+        .post(route('settings.integrations.connect', props.card.id), { preserveScroll: true, onSuccess: () => (editing.value = false) });
 const send = (method, name, data = {}) =>
     router.visit(route(name, props.card.id), {
         method,
@@ -33,14 +35,13 @@ const send = (method, name, data = {}) =>
         onStart: () => (busy.value = true),
         onFinish: () => (busy.value = false),
     });
-const practise = () => send('post', 'settings.integrations.connect', { practise: true });
+const practise = () => send('post', 'settings.integrations.connect', { mode: 'testing' });
 const readFile = async (key, file) => (form[key] = await file.text());
 async function off() {
     const text = isOn.value
         ? (look.value.off ?? 'The saved keys are deleted. Messages and payments through it stop until you connect it again.')
         : 'You can switch it on again at any time.';
-    if (await ask(`Switch off ${props.card.name}?`, { text, action: 'Switch off', danger: true }))
-        send('delete', 'settings.integrations.disconnect');
+    if (await ask(`Skip ${props.card.name}?`, { text, action: 'Skip', danger: true })) send('delete', 'settings.integrations.disconnect');
 }
 </script>
 
@@ -199,6 +200,8 @@ async function off() {
             <p v-if="card.status === 'sandbox'" class="mt-3 rounded-xl bg-amber-bg px-3 py-2 text-[12.5px] text-ink2">
                 {{ look.practice ?? 'You are practising. Everything works on screen, and nothing leaves TravelSetu.' }}
             </p>
+            <p v-if="!card.live" class="hint mt-2">Testing only. Production is unavailable for this provider.</p>
+            <p v-else-if="isOn" class="hint mt-2">To test instead, skip this connection first. Skipping removes its saved keys.</p>
             <slot />
             <footer class="mt-auto flex flex-wrap items-center gap-2 pt-4">
                 <template v-if="!card.in_plan"
@@ -207,17 +210,17 @@ async function off() {
                 >
                 <template v-else-if="disabled"><span class="hint">Ask someone with checker rights to change this.</span></template>
                 <template v-else>
-                    <button v-if="card.status !== 'connected'" type="button" class="btn btn-solid btn-sm" @click="open">
-                        {{ card.status === 'error' ? 'Renew the keys' : 'Connect your account' }}
+                    <button v-if="card.live && card.status !== 'connected'" type="button" class="btn btn-solid btn-sm" @click="open">
+                        {{ card.status === 'error' ? 'Renew the keys' : 'Production' }}
                     </button>
                     <button
-                        v-if="card.status === 'disconnected'"
+                        v-if="card.status === 'disconnected' && card.provider !== 'website_form'"
                         type="button"
                         class="btn btn-ghost btn-sm"
                         :disabled="busy"
                         @click="practise"
                     >
-                        Practise first
+                        Testing
                     </button>
                     <button
                         v-if="isOn"
@@ -230,7 +233,7 @@ async function off() {
                     </button>
                     <button v-if="card.status === 'connected'" type="button" class="btn btn-ghost btn-sm" @click="open">Change keys</button>
                     <button v-if="card.status !== 'disconnected'" type="button" class="btn btn-plain btn-sm" :disabled="busy" @click="off">
-                        Switch off
+                        Skip
                     </button>
                     <span v-if="isOn && card.checked_at" class="hint ml-auto">Checked {{ ago(card.checked_at) }}</span>
                 </template>

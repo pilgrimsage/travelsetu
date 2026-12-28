@@ -16,10 +16,11 @@ const { form, save, error } = useSection('ai', props.desk.values);
 const usual = { anthropic: 'claude-opus-5-6' };
 const editing = ref(null);
 const open = ref(false);
-const key = useForm({ vendor: '', model: '', api_key: '', rate: 0 });
+const key = useForm({ mode: 'skip', vendor: '', model: '', api_key: '', rate: 0 });
 function edit(service) {
     editing.value = service;
     key.defaults({
+        mode: !service.enabled ? 'skip' : service.has_key ? 'production' : 'testing',
         vendor: service.takes_key ? service.vendor : '',
         model: service.takes_key ? service.model : '',
         api_key: '',
@@ -29,11 +30,26 @@ function edit(service) {
     key.clearErrors();
     open.value = true;
 }
-const clean = (data) => (editing.value.takes_key ? data : { rate: data.rate });
-const saveKey = () =>
-    key
-        .transform(clean)
-        .patch(route('settings.ai.update', editing.value.id), { preserveScroll: true, onSuccess: () => (open.value = false) });
+async function saveKey() {
+    const service = editing.value;
+    const remove = service.has_key && key.mode === 'testing';
+    if (
+        remove &&
+        !(await ask('Switch to testing?', {
+            text: 'This deletes the saved key. You will need it again for production.',
+            action: 'Delete key and test',
+            danger: true,
+        }))
+    )
+        return;
+    key.transform((data) => {
+        const fields = { rate: data.rate, mode: data.mode };
+        if (service.key === 'whatsapp') return { rate: data.rate };
+        if (!service.takes_key) return fields;
+        if (data.mode === 'production') return data;
+        return { ...fields, vendor: service.vendor, model: service.model, remove_key: remove };
+    }).patch(route('settings.ai.update', service.id), { preserveScroll: true, onSuccess: () => (open.value = false) });
+}
 const patch = (service, data) =>
     router.patch(
         route('settings.ai.update', service.id),
@@ -51,12 +67,12 @@ async function forget() {
 }
 const state = (service) =>
     !service.enabled
-        ? { tone: 'gray', label: 'Off' }
+        ? { tone: 'gray', label: 'Skipped' }
         : service.error
           ? { tone: 'red', label: 'Needs attention' }
           : service.has_key
-            ? { tone: 'green', label: 'Connected' }
-            : { tone: 'amber', label: 'Practice' };
+            ? { tone: 'green', label: 'Production' }
+            : { tone: 'amber', label: service.key === 'whatsapp' ? 'Tracking' : 'Testing' };
 const used = computed(() => (props.desk.values.monthly_budget ? (props.desk.month / props.desk.values.monthly_budget) * 100 : 0));
 </script>
 
@@ -114,11 +130,17 @@ const used = computed(() => (props.desk.values.monthly_budget ? (props.desk.mont
                             </td>
                             <td class="stay">
                                 <div v-if="checks" class="flex items-center justify-end gap-1">
-                                    <button v-if="service.has_key" type="button" class="btn btn-ghost btn-sm" @click="test(service)">
+                                    <button
+                                        v-if="service.has_key && service.enabled"
+                                        type="button"
+                                        class="btn btn-ghost btn-sm"
+                                        @click="test(service)"
+                                    >
                                         Test</button
                                     ><button type="button" class="btn btn-ghost btn-sm" @click="edit(service)">
-                                        {{ service.takes_key ? (service.has_key ? 'Change' : 'Add a key') : 'Rate' }}</button
+                                        {{ service.key === 'whatsapp' ? 'Rate' : 'Mode and rate' }}</button
                                     ><Toggle
+                                        v-if="service.key === 'whatsapp'"
                                         bare
                                         class="ml-1"
                                         :model-value="service.enabled"
@@ -177,7 +199,17 @@ const used = computed(() => (props.desk.values.monthly_budget ? (props.desk.mont
 
     <Modal v-model:open="open" :title="editing?.label" :sub="editing?.use">
         <form id="ai-form" class="flex flex-col gap-4" @submit.prevent="saveKey">
-            <template v-if="editing?.takes_key">
+            <Field v-if="editing && editing.key !== 'whatsapp'" v-slot="{ id }" label="Mode" :error="key.errors.mode">
+                <select :id="id" v-model="key.mode" class="input">
+                    <option value="testing">Testing</option>
+                    <option v-if="editing.takes_key" value="production">Production</option>
+                    <option value="skip">Skip</option>
+                </select>
+            </Field>
+            <p v-if="editing?.key === 'whatsapp'" class="hint">Set WhatsApp delivery in Connections. This row tracks costs only.</p>
+            <p v-else-if="key.mode === 'testing'" class="hint">Uses the built-in simulator. Delivery channels have their own modes.</p>
+            <p v-else-if="key.mode === 'skip'" class="hint">Stops this service and keeps any saved key.</p>
+            <template v-if="editing?.takes_key && key.mode === 'production'">
                 <Field v-slot="{ id }" label="Provider" :error="key.errors.vendor"
                     ><select :id="id" v-model="key.vendor" class="input" @change="key.model = usual[key.vendor] ?? ''">
                         <option v-for="(label, code) in desk.vendors" :key="code" :value="code">{{ label }}</option>
@@ -193,6 +225,7 @@ const used = computed(() => (props.desk.values.monthly_budget ? (props.desk.mont
                         type="password"
                         class="input"
                         autocomplete="off"
+                        :required="!editing.has_key"
                         :placeholder="editing.has_key ? 'Saved. Type here only to replace it' : 'Paste your key'"
                 /></Field>
             </template>

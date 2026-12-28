@@ -32,7 +32,11 @@ class IntegrationController extends Controller
     {
         $name = $integration->definition()['name'];
 
-        if ($request->boolean('practise')) {
+        $mode = $request->validate(['mode' => ['sometimes', Rule::in(['testing', 'production', 'skip'])]])['mode'] ?? null;
+        if ($mode === 'skip') {
+            return $this->disconnect($request, $integration);
+        }
+        if ($mode === 'testing' || ($mode === null && $request->boolean('practise'))) {
             $this->connector->practise($integration, $request->user());
 
             return $this->done("{$name} is on.");

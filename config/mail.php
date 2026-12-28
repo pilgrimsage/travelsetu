@@ -14,7 +14,14 @@ return [
     |
     */
 
-    'default' => env('MAIL_MAILER', 'log'),
+    // Unset keeps existing deployments on their configured Laravel transport.
+    'default' => match (env('TRAVELSETU_MAIL_MODE')) {
+        null => env('MAIL_MAILER', 'log'),
+        'testing' => 'log',
+        'production' => env('MAIL_MAILER', 'smtp'),
+        'skip' => 'array',
+        default => throw new InvalidArgumentException('Invalid TRAVELSETU_MAIL_MODE. Use testing, production or skip.'),
+    },
 
     /*
     |--------------------------------------------------------------------------

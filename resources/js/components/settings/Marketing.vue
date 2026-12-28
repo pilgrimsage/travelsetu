@@ -84,8 +84,9 @@ const listStatus = {
             <span class="hint">{{ on }} of {{ plural(desk.platforms.length, 'platform') }} on</span>
         </div>
         <p class="sub">
-            You post these ads yourself and type in what they cost. Their leads still come in here, by the link of the campaign or by the
-            address in <Link :href="route('settings.show', 'ads')" class="link">Settings, New leads</Link>.
+            Turn on testing for manual tracking, or leave it off to skip. These providers have no production API connection. You post these
+            ads yourself and type in what they cost. Their leads still come in here, by the link of the campaign or by the address in
+            <Link :href="route('settings.show', 'ads')" class="link">Settings, New leads</Link>.
         </p>
         <ul class="mt-3 grid gap-x-8 lg:grid-cols-2">
             <li v-for="platform in desk.platforms" :key="platform.key" class="flex items-center gap-3 border-t border-line py-3">

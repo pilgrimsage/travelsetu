@@ -38,6 +38,11 @@ class AiRunner
         return AiService::query()->where('key', $key)->first();
     }
 
+    public function skipped(string $key): bool
+    {
+        return ! $this->service($key)?->enabled;
+    }
+
     public function isLive(string $key): bool
     {
         $service = $this->service($key);
@@ -85,6 +90,10 @@ class AiRunner
     /** Count use of a paid service. Cost is the agency's own rate for it. */
     public function record(AiService $service, string $purpose, float $units, int $input = 0, int $output = 0, ?Lead $lead = null, ?bool $isPaid = null): void
     {
+        if (! $service->enabled) {
+            return;
+        }
+
         $isPaid ??= $service->isLive();
 
         AiUsage::query()->create([

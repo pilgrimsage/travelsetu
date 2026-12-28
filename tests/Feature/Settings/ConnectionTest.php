@@ -5,7 +5,10 @@ namespace Tests\Feature\Settings;
 use App\Models\AiService;
 use App\Models\Integration;
 use App\Models\MessageTemplate;
+use App\Services\Ai\AiRunner;
+use App\Services\Billing\BillingDesk;
 use App\Services\Connections\Connector;
+use App\Services\Payments\GatewayManager;
 use Illuminate\Http\Client\Factory;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
@@ -26,6 +29,54 @@ class ConnectionTest extends TestCase
     private function connect(array $data, string $provider = 'whatsapp')
     {
         return $this->post(route('settings.integrations.connect', Integration::for($provider)), $data);
+    }
+
+    public function test_testing_and_skip_are_local_and_independent_for_each_connection(): void
+    {
+        Http::fake();
+        foreach (['email', 'whatsapp', 'razorpay'] as $provider) {
+            $this->connect(['mode' => 'testing'], $provider)->assertSessionHasNoErrors();
+            $this->assertTrue(Integration::for($provider)->isSandbox());
+        }
+        $this->assertSame('sandbox', app(GatewayManager::class)->current()[2]);
+        $this->connect(['mode' => 'skip'], 'razorpay')->assertSessionHasNoErrors();
+        $this->assertNull(app(GatewayManager::class)->current());
+        $this->assertTrue(Integration::for('email')->isSandbox());
+        $this->connect(['mode' => 'unknown'], 'email')->assertSessionHasErrors('mode');
+        $this->assertTrue(Integration::for('email')->isSandbox());
+        Http::assertNothingSent();
+    }
+
+    public function test_skip_stops_ai_and_keeps_the_provider_key(): void
+    {
+        $service = AiService::query()->where('key', 'chat')->sole();
+        $service->update(['api_key' => 'test-key']);
+        $data = ['rate' => 1, 'vendor' => $service->vendor, 'model' => $service->model];
+        $url = route('settings.ai.update', $service);
+        $this->patch($url, $data + ['mode' => 'skip'])->assertSessionHasNoErrors();
+        $this->assertTrue(app(AiRunner::class)->skipped('chat'));
+        $this->assertSame('test-key', $service->fresh()->api_key);
+        $this->patch($url, $data + ['mode' => 'testing'])->assertSessionHasErrors('form');
+        $this->patch($url, $data + ['mode' => 'testing', 'remove_key' => true])->assertSessionHasNoErrors();
+        $this->assertFalse(app(AiRunner::class)->skipped('chat'));
+        $this->assertFalse(app(AiRunner::class)->isLive('chat'));
+        $this->patch($url, $data + ['mode' => 'production'])->assertSessionHasErrors('form');
+    }
+
+    public function test_skipped_checkout_cannot_create_an_invoice_or_activate_a_plan(): void
+    {
+        config(['travelsetu.billing.driver' => 'skip']);
+        $billing = app(BillingDesk::class);
+        $subscription = $billing->subscription();
+        $count = $subscription->invoices()->count();
+        try {
+            $billing->checkout(agency()->plan, 'monthly', $this->owner());
+            $this->fail('Checkout should be disabled.');
+        } catch (\App\Exceptions\UserFacing $e) {
+            $this->assertStringContainsString('switched off', $e->getMessage());
+        }
+        $this->assertSame($count, $subscription->invoices()->count());
+        $this->assertSame($subscription->status, $subscription->fresh()->status);
     }
 
     private function metaSaysYes(): void

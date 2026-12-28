@@ -24,7 +24,11 @@ return [
     'grace_days' => 7,
 
     // New owners must confirm their email before they can use the app.
-    'verify_email' => (bool) env('TRAVELSETU_VERIFY_EMAIL', true),
+    'verify_email' => match (env('TRAVELSETU_MAIL_MODE')) {
+        'production' => true,
+        'testing', 'skip' => ! (bool) env('TRAVELSETU_SKIP_EMAIL_VERIFICATION', false),
+        default => (bool) env('TRAVELSETU_VERIFY_EMAIL', true),
+    },
 
     'private_disk' => env('TRAVELSETU_PRIVATE_DISK', 'local'),
 
@@ -43,7 +47,12 @@ return [
     ],
 
     'billing' => [
-        'driver' => env('TRAVELSETU_BILLING_DRIVER', 'sandbox'),
+        'driver' => match (env('TRAVELSETU_BILLING_MODE', env('TRAVELSETU_BILLING_DRIVER', 'sandbox'))) {
+            'sandbox', 'testing' => 'sandbox',
+            'razorpay', 'production' => 'razorpay',
+            'skip' => 'skip',
+            default => throw new InvalidArgumentException('Invalid TRAVELSETU_BILLING_MODE. Use testing, production or skip.'),
+        },
         // GST on the plans, 18 in India once your company is registered. 0 adds nothing.
         'tax_percent' => (float) env('TRAVELSETU_TAX_PERCENT', 0),
         // Printed on the bills agencies get from us.
